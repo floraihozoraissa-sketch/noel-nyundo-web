@@ -18,6 +18,8 @@ import { supabase } from '../services/supabaseClient';
 import { getManageNotices } from '../services/noticesApi';
 import { getContactMessages } from '../services/contactApi';
 import ContactMessagesManagement from '../components/ContactMessagesManagement';
+import type { Session } from '@supabase/supabase-js';
+import AdminSettings from '../components/AdminSettings';
 import {
   getAdminProfile,
   type StaffProfile,
@@ -59,6 +61,7 @@ export default function StaffDashboardPage() {
   const [messagesCount, setMessagesCount] = useState<number | null>(null);
   const [isLoadingMessages, setIsLoadingMessages] = useState(true);
   const [messagesError, setMessagesError] = useState('');
+  const [session, setSession] = useState<Session | null>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -80,8 +83,9 @@ export default function StaffDashboardPage() {
         }
 
         if (isMounted) {
-          setAccessToken(session.access_token);
-        }
+  setSession(session);
+  setAccessToken(session.access_token);
+}
 
         const adminProfile = await getAdminProfile(session.access_token);
 
@@ -474,7 +478,13 @@ export default function StaffDashboardPage() {
         ) : activeSection === 'Messages' ? (
            <ContactMessagesManagement accessToken={accessToken} />
           
-        ) : (
+        ) : activeSection === 'Settings' && session ? (
+                  <AdminSettings
+            profile={profile}
+            session={session}
+            onSignOut={handleSignOut}
+            isSigningOut={isSigningOut}
+          /> ): (
           <section className="mt-8 rounded-xl border border-slate-200 bg-white p-8">
             <h3 className="text-lg font-bold text-slate-900">
               {activeSection}
