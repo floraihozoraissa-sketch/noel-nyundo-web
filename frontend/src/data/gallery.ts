@@ -116,6 +116,66 @@ export const galleryPhotos: GalleryPhoto[] = [
     alt: 'Debate and leadership activity',
     category: 'community',
   },
+  {
+    id: 'campus-campus-4',
+    src: '/images/gallery/campus_4.jpg',
+    alt: 'C.S. Noël Nyundo School campus grounds',
+    category: 'campus',
+  },
+  {
+    id: 'campus-campus-5',
+    src: '/images/gallery/campus_5.jpg',
+    alt: 'School building exterior at C.S. Noël Nyundo',
+    category: 'campus',
+  },
+  {
+    id: 'campus-interior-6',
+    src: '/images/gallery/interior_6.jpg',
+    alt: 'School interior hallway at C.S. Noël Nyundo',
+    category: 'campus',
+  },
+  {
+    id: 'campus-interior-7',
+    src: '/images/gallery/interior_7.jpg',
+    alt: 'School interior common area at C.S. Noël Nyundo',
+    category: 'campus',
+  },
+  {
+    id: 'academics-classroom-2',
+    src: '/images/gallery/academics_classroom_2.jpg',
+    alt: 'Students learning in a modern classroom',
+    category: 'academics',
+  },
+  {
+    id: 'faith-prayer-2',
+    src: '/images/gallery/faith_prayer_2.jpg',
+    alt: 'Morning prayer at C.S. Noël Nyundo School',
+    category: 'faith',
+  },
+  {
+    id: 'sports-athletics-2',
+    src: '/images/gallery/sports_athletics_2.jpg',
+    alt: 'Athletics and physical education on the school field',
+    category: 'sports',
+  },
+  {
+    id: 'arts-music-2',
+    src: '/images/gallery/arts_music_2.jpg',
+    alt: 'Music and performing arts at school',
+    category: 'arts',
+  },
+  {
+    id: 'community-assembly-2',
+    src: '/images/gallery/community_assembly_2.jpg',
+    alt: 'School community gathered together',
+    category: 'community',
+  },
+  {
+    id: 'community-debate-2',
+    src: '/images/gallery/community_debate_2.jpg',
+    alt: 'Debate and leadership activity',
+    category: 'community',
+  },
 ]
 
 export const galleryPage = {
@@ -124,7 +184,7 @@ export const galleryPage = {
   description:
     'A look at the facilities, learning, faith, and activities that make up life at C.S Noël Nyundo.',
   imagesPendingNotice:
-    'Approved school photographs are being prepared. Placeholders shown below will be replaced as official images are added.',
+    'Official school photographs have been added. Browse the categories below to explore our campus and community.',
   emptyStateTitle: 'No photos in this category yet',
   emptyStateDescription:
     'Approved photographs for this category will be added once available.',

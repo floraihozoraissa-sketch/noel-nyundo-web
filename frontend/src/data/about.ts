@@ -121,9 +121,12 @@ export const facilities = {
   description:
     'Take a look at the modern environment that supports our student\u2019s academic and physical development.',
   images: [
-    { src: '/images/gallery/campus_1.jpg', alt: 'School facility 1' },
-    { src: '/images/gallery/campus_2.jpg', alt: 'School facility 2' },
-    { src: '/images/gallery/campus_3.jpg', alt: 'School facility 3' },
+    { src: '/images/gallery/campus_4.jpg', alt: 'C.S. Noël Nyundo School campus grounds' },
+    { src: '/images/gallery/campus_5.jpg', alt: 'School building exterior at C.S. Noël Nyundo' },
+    { src: '/images/gallery/academics_classroom_2.jpg', alt: 'Modern classroom at C.S. Noël Nyundo' },
+    { src: '/images/gallery/interior_6.jpg', alt: 'School interior hallway' },
+    { src: '/images/gallery/interior_7.jpg', alt: 'School interior common area' },
+    { src: '/images/gallery/sports_athletics_2.jpg', alt: 'Sports field and athletics facilities' },
   ],
   ctaLabel: 'Explore Full Gallery',
   ctaTo: '/gallery',

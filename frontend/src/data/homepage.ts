@@ -163,9 +163,9 @@ export const announcements = [
 
 // School Life gallery images.
 export const galleryImages = [
-  { src: '/images/gallery/campus_1.jpg', alt: 'School life photograph 1' },
-  { src: '/images/gallery/campus_2.jpg', alt: 'School life photograph 2' },
-  { src: '/images/gallery/campus_3.jpg', alt: 'School life photograph 3' },
+  { src: '/images/gallery/campus_4.jpg', alt: 'C.S. Noël Nyundo School campus grounds' },
+  { src: '/images/gallery/campus_5.jpg', alt: 'School building exterior at C.S. Noël Nyundo' },
+  { src: '/images/gallery/academics_classroom_2.jpg', alt: 'Students learning in a modern classroom' },
 ]
 
 // Final CTA banner.
@@ -179,7 +179,7 @@ export const finalCta = {
 // Map section.
 export const mapSection = {
   title: 'Locate Us on Google Maps!',
-  image: '/images/gallery/campus_1.jpg',
+  image: '/images/gallery/campus_4.jpg',
 }
 
 export type { LucideIcon }

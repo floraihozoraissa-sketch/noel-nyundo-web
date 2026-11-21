@@ -48,18 +48,19 @@ export const contactPage = {
     offices: [
       {
         label: 'MAIN OFFICE',
-        phone: '+250 788 123 456',
-        placeholder: true,
+        phone: '+250 782 547 887',
+        email: 'centrescnoel2015@gmail.com',
+        placeholder: false,
       },
       {
         label: 'ADMISSIONS OFFICE',
-        email: 'admissions@gmail.com',
-        placeholder: true,
+        email: 'centrescnoel2015@gmail.com',
+        placeholder: false,
       },
       {
         label: 'VISIT US',
-        address: 'Rwanda, Western Province, Rubavu, Rugerero',
-        placeholder: true,
+        address: 'Rwanda, Western Province, Rubavu District, Nyundo Sector, Muhira Cell\nNear Nyundo Cathedral and Maman Catherine Health Post\nB.P. 85 Gisenyi',
+        placeholder: false,
       },
     ],
     hours: [
@@ -100,11 +101,11 @@ export const contactPage = {
 
   location: {
     title: 'Find Our School',
-    description: 'C.S. Noël Nyundo is located in the Rubavu district of Rwanda\'s Western Province, near Lake Kivu.',
-    address: 'Rwanda, Western Province, Rubavu, Rugerero',
+    description: 'C.S. Noël Nyundo is located in the Nyundo Sector of Rubavu District in Rwanda\'s Western Province, near Nyundo Cathedral and Maman Catherine Health Post.',
+    address: 'Rwanda, Western Province, Rubavu District, Nyundo Sector, Muhira Cell\nNear Nyundo Cathedral and Maman Catherine Health Post\nB.P. 85 Gisenyi',
     coordinates: { lat: -1.6741, lng: 29.3771 },
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=C.S.+No%C3%ABl+Nyundo+School+Rubavu+Rwanda',
-    placeholder: true,
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=C.S.+No%C3%ABl+Nyundo+School+Nyundo+Rubavu+Rwanda',
+    placeholder: false,
   },
 
   faqs: {
@@ -114,22 +115,22 @@ export const contactPage = {
       {
         question: 'How can I ask about admissions?',
         answer: 'You can visit our <a href="/admissions" className="text-school-gold underline">Admissions page</a> for detailed information, or use the contact form above and select "Admissions" as the subject.',
-        placeholder: true,
+        placeholder: false,
       },
       {
         question: 'How can I request information about academic programs?',
         answer: 'Visit our <a href="/academics" className="text-school-gold underline">Academics page</a> for program details, or use the contact form and select "Academics" as the subject to send us a specific inquiry.',
-        placeholder: true,
+        placeholder: false,
       },
       {
         question: 'How can I arrange a school visit?',
         answer: 'Use the contact form and mention "Campus Visit" in your message. Our team will help schedule a convenient time for your visit.',
-        placeholder: true,
+        placeholder: false,
       },
       {
         question: 'How can alumni get in touch?',
         answer: 'Alumni are welcome to contact us through the form above (select "General Inquiry"). We love hearing from our graduates and staying connected.',
-        placeholder: true,
+        placeholder: false,
       },
     ] as ContactFAQ[],
   },
