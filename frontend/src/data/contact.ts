@@ -1,7 +1,7 @@
 // Contact page content data.
-// All contact details, office hours, and official information are marked as
-// UNVERIFIED placeholders until confirmed by the school. Replace the
-// `placeholder` values below with verified data before publishing.
+//
+// Verified address from Statut du Centre Scolaire Noël Nyundo (December 2019):
+// Secteur RUGERERO, District de RUBAVU, Province de l'OUEST, République du Rwanda.
 
 export type ContactOffice = {
   label: string
@@ -34,43 +34,43 @@ export type LocationData = {
 
 export const contactPage = {
   hero: {
-    eyebrow: 'WE\'RE HERE TO HELP',
-    title: 'Get in Touch with C.S. Noël Nyundo',
-    description: 'Have a question about admissions, academics, or school life? We\'d be happy to help you find the information you need.',
-    ctaLabel: 'Contact the School',
+    eyebrow: 'NOUS SOMMES LÀ POUR VOUS AIDER',
+    title: 'Contactez le Centre Scolaire Noël Nyundo',
+    description: 'Une question sur les admissions, les programmes ou la vie scolaire ? Nous serons ravis de vous aider.',
+    ctaLabel: 'Contacter l\'École',
     ctaHref: '#contact-form',
     bgImage: '/images/contact/hero_image.jpg',
   },
 
   contactInfo: {
-    title: 'Contact Information',
-    description: 'Reach out to us through any of the channels below. Our team is ready to assist you.',
+    title: 'Informations de Contact',
+    description: 'Joignez-nous via les canaux ci-dessous. Notre équipe est prête à vous assister.',
     offices: [
       {
-        label: 'MAIN OFFICE',
+        label: 'SECRÉTARIAT',
         phone: '+250 782 547 887',
         email: 'centrescnoel2015@gmail.com',
         placeholder: false,
       },
       {
-        label: 'ADMISSIONS OFFICE',
+        label: 'BUREAU DES ADMISSIONS',
         email: 'centrescnoel2015@gmail.com',
         placeholder: false,
       },
       {
-        label: 'VISIT US',
-        address: 'Rwanda, Western Province, Rubavu District, Nyundo Sector, Muhira Cell\nNear Nyundo Cathedral and Maman Catherine Health Post\nB.P. 85 Gisenyi',
+        label: 'NOUS RENDRE VISITE',
+        address: 'Rwanda, Province de l\'Ouest, District de Rubavu, Secteur Rugerero\nB.P. 85 Gisenyi',
         placeholder: false,
       },
     ],
     hours: [
-      { days: 'Monday-Friday', hours: '08:00 AM - 17:00 PM' },
-      { days: 'Saturday', hours: '09:00 AM - 12:00 PM' },
-      { days: 'Sunday & Public Holidays', hours: 'Closed' },
+      { days: 'Lundi-Vendredi', hours: '08:00 - 17:00' },
+      { days: 'Samedi', hours: '09:00 - 12:00' },
+      { days: 'Dimanche & Jours fériés', hours: 'Fermé' },
     ],
     actions: [
-      { label: 'Schedule a Campus Visit', to: '/contact#contact-form' },
-      { label: 'View all Downloads', to: '/admissions#downloads' },
+      { label: 'Planifier une Visite', to: '/contact#contact-form' },
+      { label: 'Voir les Téléchargements', to: '/admissions#downloads' },
     ],
   } as {
     title: string
@@ -81,64 +81,64 @@ export const contactPage = {
   },
 
   form: {
-    title: 'Send Us a Message',
-    description: 'Fill out the form below and we\'ll get back to you as soon as possible. Fields marked with * are required.',
+    title: 'Envoyez-nous un Message',
+    description: 'Remplissez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais. Les champs marqués * sont obligatoires.',
     subjects: [
       { value: 'admissions', label: 'Admissions' },
-      { value: 'academics', label: 'Academics' },
-      { value: 'general', label: 'General Inquiry' },
-      { value: 'other', label: 'Other' },
+      { value: 'academics', label: 'Programmes Scolaires' },
+      { value: 'general', label: 'Information Générale' },
+      { value: 'other', label: 'Autre' },
     ] as ContactFormSubject[],
-    submitLabel: 'Send Message',
-    submittingLabel: 'Sending...',
-    successTitle: 'Message Received',
-    successDescription: 'Thank you for contacting us. We have received your message and will respond within 1-2 business days.',
-    errorTitle: 'Unable to Send Message',
-    errorDescription: 'We couldn\'t send your message at this time. Please try again later or contact us directly by phone or email.',
+    submitLabel: 'Envoyer le Message',
+    submittingLabel: 'Envoi en cours...',
+    successTitle: 'Message Reçu',
+    successDescription: 'Merci de nous avoir contactés. Nous avons bien reçu votre message et vous répondrons sous 1-2 jours ouvrés.',
+    errorTitle: 'Échec de l\'Envoi',
+    errorDescription: 'Nous n\'avons pas pu envoyer votre message pour le moment. Veuillez réessayer plus tard ou nous contacter directement par téléphone ou email.',
     backendAvailable: true,
     placeholder: false,
   },
 
   location: {
-    title: 'Find Our School',
-    description: 'C.S. Noël Nyundo is located in the Nyundo Sector of Rubavu District in Rwanda\'s Western Province, near Nyundo Cathedral and Maman Catherine Health Post.',
-    address: 'Rwanda, Western Province, Rubavu District, Nyundo Sector, Muhira Cell\nNear Nyundo Cathedral and Maman Catherine Health Post\nB.P. 85 Gisenyi',
+    title: 'Localisez Notre École',
+    description: 'Le Centre Scolaire Noël Nyundo est situé dans le Secteur Rugerero, District de Rubavu, Province de l\'Ouest, Rwanda.',
+    address: 'Rwanda, Province de l\'Ouest, District de Rubavu, Secteur Rugerero\nB.P. 85 Gisenyi',
     coordinates: { lat: -1.6741, lng: 29.3771 },
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=C.S.+No%C3%ABl+Nyundo+School+Nyundo+Rubavu+Rwanda',
+    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Centre+Scolaire+No%C3%ABl+Nyundo+Rugerero+Rubavu+Rwanda',
     placeholder: false,
   },
 
   faqs: {
-    title: 'Frequently Asked Questions',
-    description: 'Quick answers to common questions about contacting our school.',
+    title: 'Questions Fréquentes',
+    description: 'Réponses rapides aux questions courantes sur le contact de notre école.',
     items: [
       {
-        question: 'How can I ask about admissions?',
-        answer: 'You can visit our <a href="/admissions" className="text-school-gold underline">Admissions page</a> for detailed information, or use the contact form above and select "Admissions" as the subject.',
+        question: 'Comment m\'informer sur les admissions ?',
+        answer: 'Consultez notre <a href="/admissions" className="text-school-gold underline">page Admissions</a> pour les détails, ou utilisez le formulaire ci-dessus en sélectionnant "Admissions" comme sujet.',
         placeholder: false,
       },
       {
-        question: 'How can I request information about academic programs?',
-        answer: 'Visit our <a href="/academics" className="text-school-gold underline">Academics page</a> for program details, or use the contact form and select "Academics" as the subject to send us a specific inquiry.',
+        question: 'Comment obtenir des informations sur les programmes scolaires ?',
+        answer: 'Visitez notre <a href="/academics" className="text-school-gold underline">page Programmes</a> pour les détails, ou utilisez le formulaire en sélectionnant "Programmes Scolaires" comme sujet.',
         placeholder: false,
       },
       {
-        question: 'How can I arrange a school visit?',
-        answer: 'Use the contact form and mention "Campus Visit" in your message. Our team will help schedule a convenient time for your visit.',
+        question: 'Comment organiser une visite de l\'école ?',
+        answer: 'Utilisez le formulaire de contact en mentionnant "Visite de l\'école" dans votre message. Notre équipe vous aidera à planifier une visite.',
         placeholder: false,
       },
       {
-        question: 'How can alumni get in touch?',
-        answer: 'Alumni are welcome to contact us through the form above (select "General Inquiry"). We love hearing from our graduates and staying connected.',
+        question: 'Comment les anciens élèves peuvent-ils nous contacter ?',
+        answer: 'Les anciens élèves sont les bienvenus pour nous contacter via le formulaire (sélectionnez "Information Générale"). Nous aimons rester en contact avec nos diplômés.',
         placeholder: false,
       },
     ] as ContactFAQ[],
   },
 
   finalCta: {
-    title: 'We Look Forward to Hearing From You',
-    description: 'Whether you\'re a prospective parent, current student, alumnus, or visitor, our doors are always open. Reach out today and let us know how we can help.',
-    primaryCta: { label: 'Send a Message', to: '#contact-form' },
-    secondaryCta: { label: 'View Contact Details', to: '#contact-info' },
+    title: 'Nous Nous Réjouissons de Vous Entendre',
+    description: 'Que vous soyez parent d\'élève, élève actuel, ancien élève ou visiteur, nos portes vous sont ouvertes. Contactez-nous dès aujourd\'hui.',
+    primaryCta: { label: 'Envoyer un Message', to: '#contact-form' },
+    secondaryCta: { label: 'Voir les Coordonnées', to: '#contact-info' },
   },
 }

@@ -11,85 +11,81 @@ import {
 
 // Homepage content data.
 //
-// All statistics, announcements, and official information are marked as
-// UNVERIFIED placeholders until confirmed by the school. Replace the
-// `placeholder` values below with verified data before publishing.
+// Verified information from Statut du Centre Scolaire Noël Nyundo (December 2019).
+// Statistics remain placeholders pending official school data.
 
 export const hero = {
-  eyebrow: 'C.S. Noël Nyundo School',
-  title: 'Nurturing Faith.\nInspiring Excellence.\nBuilding Patriots.',
+  eyebrow: 'Centre Scolaire Noël Nyundo',
+  title: 'Foi.\nExcellence.\nPatriotisme.',
   description:
-    'Providing a holistic Catholic education that empowers students to lead with integrity, achieve academic mastery, and serve their nation with pride.',
-  primaryCta: { label: 'Apply for admission', to: '/admissions/apply' },
-  secondaryCta: { label: 'Discover Our School', to: '/about' },
-  // Hero background image. Replace with a real school photograph.
+    'Éducation pour un développement intégral des enfants et des jeunes dans une orientation chrétienne. Niveaux maternel, primaire et secondaire.',
+  primaryCta: { label: 'Admission', to: '/admissions/apply' },
+  secondaryCta: { label: 'Découvrir l\'École', to: '/about' },
   bgImage: '/images/home/hero_image.jpg',
 }
 
 // Statistics shown on the dark navy strip below the hero.
-// All figures are UNVERIFIED placeholders.
+// All figures are UNVERIFIED placeholders pending official data.
 export const statistics = [
   {
     icon: Users,
-    value: '800+',
-    label: 'Students',
-    unit: 'Years of Excellence',
+    value: '—',
+    label: 'Élèves',
+    unit: 'Données en attente',
     placeholder: true,
   },
   {
     icon: GraduationCap,
-    value: '100%',
-    label: 'PLE Pass Rate',
-    unit: 'Alumni Worldwide',
+    value: '—',
+    label: 'Taux de réussite',
+    unit: 'Données en attente',
     placeholder: true,
   },
   {
     icon: Globe,
-    value: '500+',
-    label: 'Alumni Worldwide',
-    unit: '500+',
+    value: '—',
+    label: 'Anciens élèves',
+    unit: 'Données en attente',
     placeholder: true,
   },
   {
     icon: Badge,
-    value: '50+',
-    label: 'Years of Excellence',
-    placeholder: true,
+    value: '5+',
+    label: 'Années d\'existence',
+    placeholder: false,
   },
 ]
 
 // Principal / school message.
-// The principal's name is a placeholder and must be confirmed.
 export const principalMessage = {
-  name: '[Principal Name TBD]',
-  title: 'Head of School',
-  signatureLabel: 'OFFICIAL SIGNATURE',
+  name: 'Monseigneur Anaclet MWUMVANEZA',
+  title: 'Évêque et Représentant Légal du Diocèse de Nyundo',
+  signatureLabel: 'SIGNATURE OFFICIELLE',
   body: [
-    'Welcome to C.S. Noël Nyundo. Our institution stands as a beacon of rigor and spiritual growth. We believe that education is not merely the acquisition of knowledge, but the formation of character.',
-    'Inspired by our motto: Faith, Excellence, Patriotism, we strive to create an environment where every student feels valued and prepared to contribute meaningfully to our nation.',
-    'I invite you to explore our campus and discover the transformative journey that awaits your child here at Nyundo.',
+    'Le Centre Scolaire Noël de Nyundo a été fondé pour répondre aux besoins des parents de la zone environnante d\'avoir une école assurant une éducation de qualité.',
+    'Notre mission est de contribuer au développement national et régional en dispensant une éducation de qualité aux niveaux maternel, primaire et secondaire, dans une orientation chrétienne.',
+    'Nous visons l\'excellence dans la formation intellectuelle et l\'éducation de la conscience, en intégrant les dimensions physiques, affectives, intellectuelles, morales et spirituelles de chaque élève.',
   ],
-  cta: { label: 'Read Full Message', to: '/about' },
-  // School photograph placeholder.
+  cta: { label: 'Lire le Message Complet', to: '/about' },
   image: '/images/home/hero_image.jpg',
 }
 
-// Core pillars.
+// Core pillars (Devise: FOI, EXCELLENCE, PATRIOTISME).
 export const pillars = [
   {
     icon: Cross,
-    title: 'Faith',
-    description: 'Deepening spiritual roots through Catholic traditions and daily prayer.',
+    title: 'Foi',
+    description: 'Une éducation ancrée dans les valeurs chrétiennes et la formation spirituelle.',
   },
   {
     icon: Trophy,
     title: 'Excellence',
-    description: 'Striving for the highest score in academics, sports and arts.',
+    description: 'Viser les plus hauts standards dans l\'enseignement, le sport et les arts.',
   },
   {
     icon: Flag,
-    title: 'Patriotism',
-    description: 'Cultivating a sense of duty and love for our country.',
+    title: 'Patriotisme',
+    description: 'Cultiver le sens du devoir et l\'amour pour la patrie rwandaise.',
   },
 ]
 
@@ -98,22 +94,22 @@ export const whyChooseCards = [
   {
     title: 'Catholic Education',
     description: 'Nurturing spiritual growth through strong Catholic values and traditions.',
-    image: '/images/gallery/faith-prayer.jpg',
+    image: '/images/gallery/faith_prayer_4.jpg',
   },
   {
     title: 'Qualified Teachers',
     description: 'Our staff are highly trained professionals dedicated to every child\u2019s success.',
-    image: '/images/gallery/academics-classroom.jpg',
+    image: '/images/gallery/academics_classroom_3.jpg',
   },
   {
     title: 'Strong Discipline',
     description: 'Cultivating character and responsibility through clear guidelines and mentorship.',
-    image: '/images/gallery/community-assembly.jpg',
+    image: '/images/gallery/community_debate_3.jpg',
   },
   {
     title: 'Excellent Academic Performance',
     description: 'Consistently achieving top marks in national examinations and PLE.',
-    image: '/images/gallery/academics-classroom.jpg',
+    image: '/images/gallery/academics_classroom_2.jpg',
   },
 ]
 
@@ -164,8 +160,11 @@ export const announcements = [
 // School Life gallery images.
 export const galleryImages = [
   { src: '/images/gallery/campus_4.jpg', alt: 'C.S. Noël Nyundo School campus grounds' },
-  { src: '/images/gallery/campus_5.jpg', alt: 'School building exterior at C.S. Noël Nyundo' },
-  { src: '/images/gallery/academics_classroom_2.jpg', alt: 'Students learning in a modern classroom' },
+  { src: '/images/gallery/academics_classroom_3.jpg', alt: 'Students engaged in classroom learning' },
+  { src: '/images/gallery/faith_prayer_4.jpg', alt: 'Students attending Catholic mass' },
+  { src: '/images/gallery/sports_athletics_3.jpg', alt: 'Students playing in the school playground' },
+  { src: '/images/gallery/arts_music_3.jpg', alt: 'Nursery children in creative arts area' },
+  { src: '/images/gallery/community_assembly_3.jpg', alt: 'Nursery children sharing breakfast together' },
 ]
 
 // Final CTA banner.

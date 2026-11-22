@@ -1,116 +1,144 @@
 // About page content data.
 //
-// All school history dates, leadership names, achievements, and official
-// information are marked as UNVERIFIED placeholders until confirmed by the
-// school. Replace the `placeholder` values below with verified data.
+// Verified information from Statut du Centre Scolaire Noël Nyundo (December 2019).
+// Founding date: 10 December 2019. Legal representative: Monseigneur Anaclet MWUMVANEZA.
 
 export const aboutHero = {
-  title: 'About C. S Noël Nyundo',
-  subtitle: 'Growing Faith, Knowledge, and Responsible Citizens for Rwanda.',
+  title: 'About Centre Scolaire Noël Nyundo',
+  subtitle: 'Éducation pour un développement intégral dans une orientation chrétienne.',
   bgImage: '/images/about/hero_image.jpg',
 }
 
 // Heritage block.
-// "SINCE 2016" and "11+ YEARS OF HISTORY" are design placeholders only.
 export const heritage = {
-  badge: 'Our Heritage',
-  foundingYear: '[Year TBD]',
-  foundingYearLabel: 'SINCE [YEAR]',
-  yearsOfHistory: '11+',
-  yearsOfHistoryLabel: 'YEARS OF HISTORY',
-  title: 'A Legacy of Excellence',
-  placeholder: true,
+  badge: 'Notre Histoire',
+  foundingYear: '2019',
+  foundingYearLabel: 'FONDÉ EN',
+  yearsOfHistory: '5+',
+  yearsOfHistoryLabel: 'ANS D\'EXISTENCE',
+  title: 'Un Engagement pour l\'Éducation de Qualité',
+  placeholder: false,
 }
 
 // Timeline entries.
 export const timeline = [
   {
-    heading: 'Our Beginning',
-    body: 'Founded by the Catholic Diocese of Nyundo, the school began as a small initiative to provide quality education in the Western Province. From our first cohort of students, the mission was clear: Integrate academic mastery with unwavering faith.',
-    placeholder: true,
+    heading: 'Fondation',
+    body: 'Le Centre Scolaire Noël de Nyundo a été fondé le 10 décembre 2019 par Monseigneur Anaclet MWUMVANEZA, Évêque et Représentant Légal du Diocèse Catholique de Nyundo, pour répondre aux besoins des parents de la zone environnante d\'avoir une école assurant une éducation de qualité.',
+    placeholder: false,
   },
   {
-    heading: 'Our Growth',
-    body: 'Over the years, C.S Noël Nyundo has expanded into a leading institution. With modern laboratories, a comprehensive library, and sports facilities, we have evolved to meet the changing demands of the 21st-century learner while staying true to our roots.',
-    placeholder: true,
+    heading: 'Mission Educative',
+    body: 'L\'école a pour mission de contribuer au développement national et régional en dispensant une éducation de qualité, couvrant les niveaux maternel, primaire et secondaire, dans une orientation chrétienne.',
+    placeholder: false,
   },
   {
-    heading: 'Our Future',
-    body: 'As we look forward, our focus remains on innovation and community leadership. We are committed to fostering Rwanda\u2019s next generation of thinkers, innovators, and moral leaders who will contribute meaningfully to the nation\u2019s vision.',
-    placeholder: true,
+    heading: 'Objectifs',
+    body: 'Exceller dans la formation intellectuelle et l\'éducation de la conscience, préparer les enfants de la maternelle à la primaire, assurer un enseignement primaire et secondaire de qualité, et intégrer les dimensions physiques, affectives, intellectuelles, morales et spirituelles des élèves.',
+    placeholder: false,
   },
 ]
 
 // Mission and Vision statements.
-// These are design placeholders and must be confirmed.
 export const missionVision = {
   mission: {
     icon: 'target',
-    label: 'OUR MISSION',
-    text: 'To provide a holistic and rigorous Catholic education that empowers students with academic excellence, spiritual maturity, and a profound sense of patriotism to serve the Rwanda community and the world.',
-    placeholder: true,
+    label: 'NOTRE MISSION',
+    text: 'Contribuer au développement national et régional en dispensant une éducation de qualité aux niveaux maternel, primaire et secondaire dans une orientation chrétienne.',
+    placeholder: false,
   },
   vision: {
     icon: 'eye',
-    label: 'OUR VISION',
-    text: 'To provide a holistic and rigorous Catholic education that empowers students with academic excellence, spiritual maturity, and a profound sense of patriotism to serve the Rwanda community and the world.',
-    placeholder: true,
+    label: 'NOTRE VISION',
+    text: 'Une éducation pour un développement intégral des enfants et des jeunes dans une orientation chrétienne.',
+    placeholder: false,
   },
 }
 
 // Catholic identity values.
 export const catholicIdentity = {
-  title: 'Our Catholic Identity',
+  title: 'Notre Identité Chrétienne',
   description:
-    'Spiritual growth is at the heart of our curriculum. We nurture students\u2019 souls through traditional Catholic practices and moral guidance.',
+    'L\'éducation intégrale au CSNN intègre les dimensions spirituelles et morales, conformément à la vision du Diocèse Catholique de Nyundo.',
   values: [
-    { icon: 'church', label: 'MORNING PRAYER' },
-    { icon: 'bible', label: 'MORAL LESSON' },
+    { icon: 'church', label: 'FOI CHRÉTIENNE' },
+    { icon: 'bible', label: 'ÉDUCATION MORALE' },
     { icon: 'scales', label: 'DISCIPLINE' },
     { icon: 'heart', label: 'RESPECT' },
     { icon: 'hands', label: 'SERVICE' },
-    { icon: 'users', label: 'COMMUNITY' },
+    { icon: 'users', label: 'COMMUNAUTÉ' },
   ],
 }
 
 // Core values.
 export const coreValues = {
-  title: 'Our Core Values',
+  title: 'Nos Valeurs Fondamentales',
   description:
-    'These four pillars guide every decision we make, from the boardroom to the classroom.',
+    'La devise du Centre Scolaire Noël Nyundo guide chaque décision, de la direction à la salle de classe.',
   values: [
-    { icon: 'cross', title: 'Faith', description: 'Trusting in Divine guidance and maintaining strong Catholic traditions in all endeavors.' },
-    { icon: 'trophy', title: 'Excellence', description: 'Striving for the highest standards in academics, sports and arts.' },
-    { icon: 'flag', title: 'Patriotism', description: 'Cultivating a sense of duty and love for our country.' },
-    { icon: 'heart', title: 'Respect', description: 'Fostering dignity, empathy, and mutual respect within our community.' },
+    { icon: 'cross', title: 'Foi', description: 'Une éducation ancrée dans les valeurs chrétiennes et la formation spirituelle.' },
+    { icon: 'trophy', title: 'Excellence', description: 'Viser les plus hauts standards dans l\'enseignement, le sport et les arts.' },
+    { icon: 'flag', title: 'Patriotisme', description: 'Cultiver le sens du devoir et l\'amour pour la patrie rwandaise.' },
+    { icon: 'heart', title: 'Respect', description: 'Favoriser la dignité, l\'empathie et le respect mutuel au sein de la communauté.' },
   ],
 }
 
-// Leadership team.
-// All names and titles are placeholders and must be confirmed.
+// Leadership team structure (from Statuts Article 17).
 export const leadership = [
   {
-    name: '[Headmistress Name TBD]',
-    title: 'Headmistress',
-    phone: '[Phone TBD]',
-    email: '[Email TBD]',
-    image: '/images/gallery/campus_1.jpg',
+    name: 'Monseigneur Anaclet MWUMVANEZA',
+    title: 'Évêque et Représentant Légal du Diocèse de Nyundo (Promoteur)',
+    phone: '+250 782 547 887',
+    email: 'centrescnoel2015@gmail.com',
+    image: '/images/gallery/campus_4.jpg',
+    placeholder: false,
+  },
+  {
+    name: 'Délégué de l\'Évêque',
+    title: 'Délégué de l\'Évêque du Diocèse de Nyundo',
+    phone: '+250 782 547 887',
+    email: 'centrescnoel2015@gmail.com',
+    image: '/images/gallery/campus_5.jpg',
     placeholder: true,
   },
   {
-    name: '[Director of Studies Name TBD]',
-    title: 'Director of Studies',
-    phone: '[Phone TBD]',
-    email: '[Email TBD]',
-    image: '/images/gallery/campus_2.jpg',
+    name: 'Directeur(trice) de l\'École',
+    title: 'Directeur(trice) de l\'École',
+    phone: '+250 782 547 887',
+    email: 'centrescnoel2015@gmail.com',
+    image: '/images/gallery/academics_classroom_3.jpg',
     placeholder: true,
   },
   {
-    name: '[Dean of Discipline Name TBD]',
-    title: 'Dean of Discipline',
-    phone: '[Phone TBD]',
-    email: '[Email TBD]',
-    image: '/images/gallery/campus_3.jpg',
+    name: 'Préfet(e) des Études',
+    title: 'Préfet(e) des Études',
+    phone: '+250 782 547 887',
+    email: 'centrescnoel2015@gmail.com',
+    image: '/images/gallery/interior_8.jpg',
+    placeholder: true,
+  },
+  {
+    name: 'Préfet(e) de Discipline',
+    title: 'Préfet(e) de Discipline',
+    phone: '+250 782 547 887',
+    email: 'centrescnoel2015@gmail.com',
+    image: '/images/gallery/sports_athletics_3.jpg',
+    placeholder: true,
+  },
+  {
+    name: 'Comptable de l\'École',
+    title: 'Comptable',
+    phone: '+250 782 547 887',
+    email: 'centrescnoel2015@gmail.com',
+    image: '/images/gallery/arts_music_3.jpg',
+    placeholder: true,
+  },
+  {
+    name: 'Secrétaire de l\'École',
+    title: 'Secrétaire',
+    phone: '+250 782 547 887',
+    email: 'centrescnoel2015@gmail.com',
+    image: '/images/gallery/community_assembly_3.jpg',
     placeholder: true,
   },
 ]
@@ -123,10 +151,12 @@ export const facilities = {
   images: [
     { src: '/images/gallery/campus_4.jpg', alt: 'C.S. Noël Nyundo School campus grounds' },
     { src: '/images/gallery/campus_5.jpg', alt: 'School building exterior at C.S. Noël Nyundo' },
-    { src: '/images/gallery/academics_classroom_2.jpg', alt: 'Modern classroom at C.S. Noël Nyundo' },
-    { src: '/images/gallery/interior_6.jpg', alt: 'School interior hallway' },
-    { src: '/images/gallery/interior_7.jpg', alt: 'School interior common area' },
-    { src: '/images/gallery/sports_athletics_2.jpg', alt: 'Sports field and athletics facilities' },
+    { src: '/images/gallery/school_gatefront.jpg', alt: 'School gate and main entrance' },
+    { src: '/images/gallery/academics_classroom_3.jpg', alt: 'Modern classroom at C.S. Noël Nyundo' },
+    { src: '/images/gallery/interior_8.jpg', alt: 'School interior hallway and classrooms' },
+    { src: '/images/gallery/interior_9.jpg', alt: 'School interior corridor and learning spaces' },
+    { src: '/images/gallery/sports_athletics_3.jpg', alt: 'School playground and sports facilities' },
+    { src: '/images/gallery/arts_music_3.jpg', alt: 'Creative arts area for nursery students' },
   ],
   ctaLabel: 'Explore Full Gallery',
   ctaTo: '/gallery',

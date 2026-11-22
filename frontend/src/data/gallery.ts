@@ -176,6 +176,90 @@ export const galleryPhotos: GalleryPhoto[] = [
     alt: 'Debate and leadership activity',
     category: 'community',
   },
+  {
+    id: 'academics-classroom-3',
+    src: '/images/gallery/academics_classroom_3.jpg',
+    alt: 'Students in a classroom at C.S. Noël Nyundo',
+    category: 'academics',
+  },
+  {
+    id: 'faith-prayer-3',
+    src: '/images/gallery/faith_prayer_3.jpg',
+    alt: 'Catholic faith formation in the classroom',
+    category: 'faith',
+  },
+  {
+    id: 'faith-prayer-4',
+    src: '/images/gallery/faith_prayer_4.jpg',
+    alt: 'Students attending Catholic mass',
+    category: 'faith',
+  },
+  {
+    id: 'faith-prayer-5',
+    src: '/images/gallery/faith_prayer_5.jpg',
+    alt: 'Sacraments day celebration at C.S. Noël Nyundo',
+    category: 'faith',
+  },
+  {
+    id: 'sports-athletics-3',
+    src: '/images/gallery/sports_athletics_3.jpg',
+    alt: 'Students playing in the school playground',
+    category: 'sports',
+  },
+  {
+    id: 'sports-athletics-4',
+    src: '/images/gallery/sports_athletics_4.jpg',
+    alt: 'Children enjoying the play area',
+    category: 'sports',
+  },
+  {
+    id: 'sports-athletics-5',
+    src: '/images/gallery/sports_athletics_5.jpg',
+    alt: 'Students lined up for physical education',
+    category: 'sports',
+  },
+  {
+    id: 'arts-music-3',
+    src: '/images/gallery/arts_music_3.jpg',
+    alt: 'Nursery children in creative arts area',
+    category: 'arts',
+  },
+  {
+    id: 'community-assembly-3',
+    src: '/images/gallery/community_assembly_3.jpg',
+    alt: 'Nursery children sharing breakfast together',
+    category: 'community',
+  },
+  {
+    id: 'community-debate-3',
+    src: '/images/gallery/community_debate_3.jpg',
+    alt: 'Student confidently speaking at graduation',
+    category: 'community',
+  },
+  {
+    id: 'community-debate-4',
+    src: '/images/gallery/community_debate_4.jpg',
+    alt: 'Public speaking during graduation ceremony',
+    category: 'community',
+  },
+  {
+    id: 'campus-interior-8',
+    src: '/images/gallery/interior_8.jpg',
+    alt: 'School interior hallway and classrooms',
+    category: 'campus',
+  },
+  {
+    id: 'campus-interior-9',
+    src: '/images/gallery/interior_9.jpg',
+    alt: 'School interior corridor and learning spaces',
+    category: 'campus',
+  },
+  {
+    id: 'campus-interior-10',
+    src: '/images/gallery/interior_10.jpg',
+    alt: 'School interior common area',
+    category: 'campus',
+  },
 ]
 
 export const galleryPage = {
