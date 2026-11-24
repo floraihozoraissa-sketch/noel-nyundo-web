@@ -1,10 +1,10 @@
 import { PageContainer } from '../components/ui/PageContainer'
 import { SchoolImage } from '../components/ui/SchoolImage'
+import { Link } from 'react-router'
 
 type PrincipalMessageProps = {
   name: string
   title: string
-  signatureLabel: string
   body: string[]
   cta: { label: string; to: string }
   image: string
@@ -13,14 +13,13 @@ type PrincipalMessageProps = {
 export function PrincipalMessage({
   name,
   title,
-  signatureLabel,
   body,
   cta,
   image,
 }: PrincipalMessageProps) {
   return (
     <section
-      aria-label="Principal message"
+      aria-label="Founder message"
       className="bg-white py-16 sm:py-20"
     >
       <PageContainer>
@@ -28,21 +27,16 @@ export function PrincipalMessage({
           <div className="relative">
             <div className="overflow-hidden rounded-lg shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)]">
               <SchoolImage
-                alt="School photograph"
+                alt="School founder"
                 className="aspect-[4/5] w-full object-cover"
                 src={image}
               />
-            </div>
-            <div className="absolute -bottom-5 right-5 rounded-md bg-school-gold px-5 py-3 shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)]">
-              <span className="block text-sm font-semibold text-school-navy">
-                {cta.label}
-              </span>
             </div>
           </div>
 
           <div>
             <h2 className="text-3xl font-bold leading-tight text-school-navy sm:text-4xl lg:text-5xl">
-              Leading with Purpose and Prayer
+              A Message from Our Founder
             </h2>
             <div className="mt-6 space-y-4 text-lg leading-relaxed text-slate-700">
               {body.map((paragraph, index) => (
@@ -68,9 +62,12 @@ export function PrincipalMessage({
                 <p className="text-sm text-slate-500">{title}</p>
               </div>
             </div>
-            <p className="mt-4 text-sm font-medium uppercase tracking-wide text-slate-500">
-              {signatureLabel}
-            </p>
+            <Link
+              className="mt-6 inline-flex min-h-11 items-center justify-center rounded-md bg-school-gold px-8 py-3 text-base font-semibold text-school-navy transition-colors hover:bg-school-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-gold"
+              to={cta.to}
+            >
+              {cta.label}
+            </Link>
           </div>
         </div>
       </PageContainer>

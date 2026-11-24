@@ -1,7 +1,7 @@
 export const admissionsHero = {
   badge: 'ENROLLMENT 2026',
   title: 'Admissions &\nEnrollment',
-  description: 'Join a community dedicated to Faith, Excellence, and Patriotism. We are currently accepting application from Nursery to Primary 6. Start your child\'s transformative journey with us today.',
+  description: 'Join a community dedicated to Faith, Excellence, and Patriotism. We are currently accepting applications from Nursery to Primary 6. Start your child\'s transformative journey with us today.',
   primaryCta: { label: 'Apply for Admission', to: '/admissions/apply' },
   secondaryCta: { label: 'Download Admission Form', to: '#downloads' },
   bgImage: '/images/admissions/hero_image.jpg',
@@ -68,7 +68,7 @@ export const generalRequirements = {
     },
     {
       title: 'Residency',
-      description: 'Preference is given to students residing within commutable distance or applying for boarding.',
+      description: 'Preference is given to students residing within commutable distance of the school.',
       icon: 'map-pin',
       placeholder: true,
     },

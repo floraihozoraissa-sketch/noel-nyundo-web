@@ -50,7 +50,6 @@ export const standardizedExcellence = {
 }
 
 // Grade levels.
-// Grade level names and structure are design placeholders.
 export const gradeLevels = [
   {
     level: 'PRE-PRIMARY / NURSERY (N1-N3)',
@@ -128,6 +127,27 @@ export const alumniTestimonial = {
   placeholder: true,
 }
 
+// Promotions section.
+export const promotions = {
+  title: 'Promotions',
+  description:
+    'Celebrating our graduating classes and their achievements.',
+  image: '/images/gallery/graduation_with_teachers.jpg',
+  imageAlt: 'Graduation ceremony with teachers and students',
+  placeholder: true,
+}
+
+// Alumni section for future content.
+export const alumniSection = {
+  title: 'Alumni',
+  description:
+    'Our alumni community represents the living legacy of a Nyundo education. We are proud of their achievements and ongoing connection to the school.',
+  image: '/images/gallery/campus_1.jpg',
+  imageAlt: 'Alumni gathering (placeholder)',
+  speech: 'Alumni speech and testimonials will be added once approved by the school administration.',
+  placeholder: true,
+}
+
 // Learning facilities.
 export const learningFacilities = {
   title: 'Our Learning Facilities',
@@ -138,12 +158,12 @@ export const learningFacilities = {
       name: 'Science Laboratory',
       description:
         'Equipped for practical experiments and hands-on discovery in biology, chemistry, and physics.',
-      image: '/images/school/science_lab.jpg',
+      image: '/images/gallery/playground_football.jpg',
     },
     {
       name: 'Modern Library',
       description:
-        'A quiet space housing over 5,000 volumes, including resources and research databases.',
+        'A quiet space housing resources and research databases for student learning.',
       image: '/images/school/library.jpg',
     },
     {
@@ -164,17 +184,17 @@ export const beyondClassroom = {
     {
       eyebrow: 'PHYSICAL FITNESS',
       title: 'Athletics & Sports',
-      image: '/images/gallery/sports-athletics.jpg',
+      image: '/images/gallery/students_in_playground.jpg',
     },
     {
       eyebrow: 'CREATIVE EXPRESSION',
       title: 'Arts & Music',
-      image: '/images/gallery/arts-music.jpg',
+      image: '/images/gallery/nursery_school_creative_area.jpg',
     },
     {
       eyebrow: 'COMMUNICATION',
       title: 'Debate & Leadership',
-      image: '/images/gallery/community-debate.jpg',
+      image: '/images/gallery/confident_student_speaker.jpg',
     },
   ],
 }
@@ -209,7 +229,7 @@ export const academicResources = {
 export const academicsFinalCta = {
   title: 'Empower Your Child Today',
   description:
-    'Admissions for the upcoming academic session are now open. Join a community where faith and excellence meet to create tomorrow’s leaders.',
+    'Admissions for the upcoming academic session are now open. Join a community where faith and excellence meet to create tomorrow\'s leaders.',
   primaryCta: { label: 'Apply for admission', to: '/admissions/apply' },
   secondaryCta: { label: 'Schedule a Visit', to: '/contact' },
 }

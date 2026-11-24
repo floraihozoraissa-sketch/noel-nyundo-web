@@ -16,11 +16,11 @@ import {
 
 export const hero = {
   eyebrow: 'Centre Scolaire Noël Nyundo',
-  title: 'Foi.\nExcellence.\nPatriotisme.',
+  title: 'Faith.\nExcellence.\nPatriotism.',
   description:
-    'Éducation pour un développement intégral des enfants et des jeunes dans une orientation chrétienne. Niveaux maternel, primaire et secondaire.',
-  primaryCta: { label: 'Admission', to: '/admissions/apply' },
-  secondaryCta: { label: 'Découvrir l\'École', to: '/about' },
+    'Education for the integral development of children and youth in a Christian orientation. Nursery, primary and secondary levels.',
+  primaryCta: { label: 'Admissions', to: '/admissions/apply' },
+  secondaryCta: { label: 'Discover the School', to: '/about' },
   bgImage: '/images/home/hero_image.jpg',
 }
 
@@ -30,28 +30,28 @@ export const statistics = [
   {
     icon: Users,
     value: '—',
-    label: 'Élèves',
-    unit: 'Données en attente',
+    label: 'Students',
+    unit: 'Data pending',
     placeholder: true,
   },
   {
     icon: GraduationCap,
     value: '—',
-    label: 'Taux de réussite',
-    unit: 'Données en attente',
+    label: 'Pass Rate',
+    unit: 'Data pending',
     placeholder: true,
   },
   {
     icon: Globe,
     value: '—',
-    label: 'Anciens élèves',
-    unit: 'Données en attente',
+    label: 'Alumni',
+    unit: 'Data pending',
     placeholder: true,
   },
   {
     icon: Badge,
     value: '5+',
-    label: 'Années d\'existence',
+    label: 'Years of Existence',
     placeholder: false,
   },
 ]
@@ -59,33 +59,33 @@ export const statistics = [
 // Principal / school message.
 export const principalMessage = {
   name: 'Monseigneur Anaclet MWUMVANEZA',
-  title: 'Évêque et Représentant Légal du Diocèse de Nyundo',
-  signatureLabel: 'SIGNATURE OFFICIELLE',
+  title: 'Bishop and Legal Representative of the Diocese of Nyundo',
+  signatureLabel: 'OFFICIAL SIGNATURE',
   body: [
-    'Le Centre Scolaire Noël de Nyundo a été fondé pour répondre aux besoins des parents de la zone environnante d\'avoir une école assurant une éducation de qualité.',
-    'Notre mission est de contribuer au développement national et régional en dispensant une éducation de qualité aux niveaux maternel, primaire et secondaire, dans une orientation chrétienne.',
-    'Nous visons l\'excellence dans la formation intellectuelle et l\'éducation de la conscience, en intégrant les dimensions physiques, affectives, intellectuelles, morales et spirituelles de chaque élève.',
+    'Centre Scolaire Noël Nyundo was founded to meet the needs of parents in the surrounding area for a school providing quality education.',
+    'Our mission is to contribute to national and regional development by providing quality education at nursery, primary and secondary levels, in a Christian orientation.',
+    'We aim for excellence in intellectual formation and education of conscience, integrating the physical, affective, intellectual, moral and spiritual dimensions of each student.',
   ],
-  cta: { label: 'Lire le Message Complet', to: '/about' },
-  image: '/images/home/hero_image.jpg',
+  cta: { label: 'Read Full Message', to: '/about' },
+  image: '/images/about/founder.jpg',
 }
 
-// Core pillars (Devise: FOI, EXCELLENCE, PATRIOTISME).
+// Core pillars (Motto: FAITH, EXCELLENCE, PATRIOTISM).
 export const pillars = [
   {
     icon: Cross,
-    title: 'Foi',
-    description: 'Une éducation ancrée dans les valeurs chrétiennes et la formation spirituelle.',
+    title: 'Faith',
+    description: 'An education rooted in Christian values and spiritual formation.',
   },
   {
     icon: Trophy,
     title: 'Excellence',
-    description: 'Viser les plus hauts standards dans l\'enseignement, le sport et les arts.',
+    description: 'Striving for the highest standards in teaching, sports and the arts.',
   },
   {
     icon: Flag,
-    title: 'Patriotisme',
-    description: 'Cultiver le sens du devoir et l\'amour pour la patrie rwandaise.',
+    title: 'Patriotism',
+    description: 'Cultivating a sense of duty and love for the Rwandan homeland.',
   },
 ]
 
@@ -98,7 +98,7 @@ export const whyChooseCards = [
   },
   {
     title: 'Qualified Teachers',
-    description: 'Our staff are highly trained professionals dedicated to every child\u2019s success.',
+    description: 'Our staff are highly trained professionals dedicated to every child\'s success.',
     image: '/images/gallery/academics_classroom_3.jpg',
   },
   {

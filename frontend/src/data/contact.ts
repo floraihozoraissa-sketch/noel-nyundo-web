@@ -34,43 +34,43 @@ export type LocationData = {
 
 export const contactPage = {
   hero: {
-    eyebrow: 'NOUS SOMMES LÀ POUR VOUS AIDER',
-    title: 'Contactez le Centre Scolaire Noël Nyundo',
-    description: 'Une question sur les admissions, les programmes ou la vie scolaire ? Nous serons ravis de vous aider.',
-    ctaLabel: 'Contacter l\'École',
+    eyebrow: 'WE ARE HERE TO HELP',
+    title: 'Contact Centre Scolaire Noël Nyundo',
+    description: 'Have a question about admissions, programs, or school life? We\'d be happy to help.',
+    ctaLabel: 'Contact the School',
     ctaHref: '#contact-form',
     bgImage: '/images/contact/hero_image.jpg',
   },
 
   contactInfo: {
-    title: 'Informations de Contact',
-    description: 'Joignez-nous via les canaux ci-dessous. Notre équipe est prête à vous assister.',
+    title: 'Contact Information',
+    description: 'Reach out to us through the channels below. Our team is ready to assist you.',
     offices: [
       {
-        label: 'SECRÉTARIAT',
+        label: 'SECRETARIAT',
         phone: '+250 782 547 887',
         email: 'centrescnoel2015@gmail.com',
         placeholder: false,
       },
       {
-        label: 'BUREAU DES ADMISSIONS',
+        label: 'ADMISSIONS OFFICE',
         email: 'centrescnoel2015@gmail.com',
         placeholder: false,
       },
       {
-        label: 'NOUS RENDRE VISITE',
-        address: 'Rwanda, Province de l\'Ouest, District de Rubavu, Secteur Rugerero\nB.P. 85 Gisenyi',
+        label: 'VISIT US',
+        address: 'Rwanda, Western Province, Rubavu District, Rugerero Sector\nP.O. Box 85 Gisenyi',
         placeholder: false,
       },
     ],
     hours: [
-      { days: 'Lundi-Vendredi', hours: '08:00 - 17:00' },
-      { days: 'Samedi', hours: '09:00 - 12:00' },
-      { days: 'Dimanche & Jours fériés', hours: 'Fermé' },
+      { days: 'Monday-Friday', hours: '08:00 - 17:00' },
+      { days: 'Saturday', hours: '09:00 - 12:00' },
+      { days: 'Sunday & Public Holidays', hours: 'Closed' },
     ],
     actions: [
-      { label: 'Planifier une Visite', to: '/contact#contact-form' },
-      { label: 'Voir les Téléchargements', to: '/admissions#downloads' },
+      { label: 'Schedule a Visit', to: '/contact#contact-form' },
+      { label: 'View Downloads', to: '/admissions#downloads' },
     ],
   } as {
     title: string
@@ -81,64 +81,64 @@ export const contactPage = {
   },
 
   form: {
-    title: 'Envoyez-nous un Message',
-    description: 'Remplissez le formulaire ci-dessous et nous vous répondrons dans les plus brefs délais. Les champs marqués * sont obligatoires.',
+    title: 'Send Us a Message',
+    description: 'Fill out the form below and we\'ll get back to you as soon as possible. Fields marked * are required.',
     subjects: [
       { value: 'admissions', label: 'Admissions' },
-      { value: 'academics', label: 'Programmes Scolaires' },
-      { value: 'general', label: 'Information Générale' },
-      { value: 'other', label: 'Autre' },
+      { value: 'academics', label: 'Academic Programs' },
+      { value: 'general', label: 'General Information' },
+      { value: 'other', label: 'Other' },
     ] as ContactFormSubject[],
-    submitLabel: 'Envoyer le Message',
-    submittingLabel: 'Envoi en cours...',
-    successTitle: 'Message Reçu',
-    successDescription: 'Merci de nous avoir contactés. Nous avons bien reçu votre message et vous répondrons sous 1-2 jours ouvrés.',
-    errorTitle: 'Échec de l\'Envoi',
-    errorDescription: 'Nous n\'avons pas pu envoyer votre message pour le moment. Veuillez réessayer plus tard ou nous contacter directement par téléphone ou email.',
+    submitLabel: 'Send Message',
+    submittingLabel: 'Sending...',
+    successTitle: 'Message Received',
+    successDescription: 'Thank you for contacting us. We have received your message and will respond within 1-2 business days.',
+    errorTitle: 'Failed to Send',
+    errorDescription: 'We were unable to send your message at this time. Please try again later or contact us directly by phone or email.',
     backendAvailable: true,
     placeholder: false,
   },
 
   location: {
-    title: 'Localisez Notre École',
-    description: 'Le Centre Scolaire Noël Nyundo est situé dans le Secteur Rugerero, District de Rubavu, Province de l\'Ouest, Rwanda.',
-    address: 'Rwanda, Province de l\'Ouest, District de Rubavu, Secteur Rugerero\nB.P. 85 Gisenyi',
+    title: 'Locate Our School',
+    description: 'Centre Scolaire Noël Nyundo is located in Rugerero Sector, Rubavu District, Western Province, Rwanda.',
+    address: 'Rwanda, Western Province, Rubavu District, Rugerero Sector\nP.O. Box 85 Gisenyi',
     coordinates: { lat: -1.6741, lng: 29.3771 },
     mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Centre+Scolaire+No%C3%ABl+Nyundo+Rugerero+Rubavu+Rwanda',
     placeholder: false,
   },
 
   faqs: {
-    title: 'Questions Fréquentes',
-    description: 'Réponses rapides aux questions courantes sur le contact de notre école.',
+    title: 'Frequently Asked Questions',
+    description: 'Quick answers to common questions about contacting our school.',
     items: [
       {
-        question: 'Comment m\'informer sur les admissions ?',
-        answer: 'Consultez notre <a href="/admissions" className="text-school-gold underline">page Admissions</a> pour les détails, ou utilisez le formulaire ci-dessus en sélectionnant "Admissions" comme sujet.',
+        question: 'How can I learn about admissions?',
+        answer: 'Visit our <a href="/admissions" className="text-school-gold underline">Admissions page</a> for details, or use the form above selecting "Admissions" as the subject.',
         placeholder: false,
       },
       {
-        question: 'Comment obtenir des informations sur les programmes scolaires ?',
-        answer: 'Visitez notre <a href="/academics" className="text-school-gold underline">page Programmes</a> pour les détails, ou utilisez le formulaire en sélectionnant "Programmes Scolaires" comme sujet.',
+        question: 'How can I get information about academic programs?',
+        answer: 'Visit our <a href="/academics" className="text-school-gold underline">Academics page</a> for details, or use the form selecting "Academic Programs" as the subject.',
         placeholder: false,
       },
       {
-        question: 'Comment organiser une visite de l\'école ?',
-        answer: 'Utilisez le formulaire de contact en mentionnant "Visite de l\'école" dans votre message. Notre équipe vous aidera à planifier une visite.',
+        question: 'How do I arrange a school visit?',
+        answer: 'Use the contact form mentioning "School Visit" in your message. Our team will help you plan a visit.',
         placeholder: false,
       },
       {
-        question: 'Comment les anciens élèves peuvent-ils nous contacter ?',
-        answer: 'Les anciens élèves sont les bienvenus pour nous contacter via le formulaire (sélectionnez "Information Générale"). Nous aimons rester en contact avec nos diplômés.',
+        question: 'How can alumni contact us?',
+        answer: 'Alumni are welcome to contact us via the form (select "General Information"). We love staying in touch with our graduates.',
         placeholder: false,
       },
     ] as ContactFAQ[],
   },
 
   finalCta: {
-    title: 'Nous Nous Réjouissons de Vous Entendre',
-    description: 'Que vous soyez parent d\'élève, élève actuel, ancien élève ou visiteur, nos portes vous sont ouvertes. Contactez-nous dès aujourd\'hui.',
-    primaryCta: { label: 'Envoyer un Message', to: '#contact-form' },
-    secondaryCta: { label: 'Voir les Coordonnées', to: '#contact-info' },
+    title: 'We Look Forward to Hearing from You',
+    description: 'Whether you\'re a current parent, student, alumnus, or visitor, our doors are open. Contact us today.',
+    primaryCta: { label: 'Send a Message', to: '#contact-form' },
+    secondaryCta: { label: 'View Contact Details', to: '#contact-info' },
   },
 }

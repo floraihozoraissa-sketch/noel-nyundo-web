@@ -49,7 +49,7 @@ export function HomePage() {
         ctaTo="/gallery"
       />
       <FinalCtaBanner {...finalCta} />
-      <MapSection {...mapSection} />
+      <MapSection title={mapSection.title} mapsUrl="https://www.google.com/maps/search/?api=1&query=Centre+Scolaire+No%C3%ABl+Nyundo+Rugerero+Rubavu+Rwanda" />
     </div>
   )
 }

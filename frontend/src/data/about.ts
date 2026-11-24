@@ -5,36 +5,36 @@
 
 export const aboutHero = {
   title: 'About Centre Scolaire Noël Nyundo',
-  subtitle: 'Éducation pour un développement intégral dans une orientation chrétienne.',
+  subtitle: 'Education for integral development in a Christian orientation.',
   bgImage: '/images/about/hero_image.jpg',
 }
 
 // Heritage block.
 export const heritage = {
-  badge: 'Notre Histoire',
+  badge: 'Our History',
   foundingYear: '2019',
-  foundingYearLabel: 'FONDÉ EN',
+  foundingYearLabel: 'FOUNDED IN',
   yearsOfHistory: '5+',
-  yearsOfHistoryLabel: 'ANS D\'EXISTENCE',
-  title: 'Un Engagement pour l\'Éducation de Qualité',
+  yearsOfHistoryLabel: 'YEARS OF EXISTENCE',
+  title: 'A Commitment to Quality Education',
   placeholder: false,
 }
 
 // Timeline entries.
 export const timeline = [
   {
-    heading: 'Fondation',
-    body: 'Le Centre Scolaire Noël de Nyundo a été fondé le 10 décembre 2019 par Monseigneur Anaclet MWUMVANEZA, Évêque et Représentant Légal du Diocèse Catholique de Nyundo, pour répondre aux besoins des parents de la zone environnante d\'avoir une école assurant une éducation de qualité.',
+    heading: 'Foundation',
+    body: 'Centre Scolaire Noël Nyundo was founded on 10 December 2019 by Monseigneur Anaclet MWUMVANEZA, Bishop and Legal Representative of the Catholic Diocese of Nyundo, to meet the needs of parents in the surrounding area for a school providing quality education.',
     placeholder: false,
   },
   {
-    heading: 'Mission Educative',
-    body: 'L\'école a pour mission de contribuer au développement national et régional en dispensant une éducation de qualité, couvrant les niveaux maternel, primaire et secondaire, dans une orientation chrétienne.',
+    heading: 'Educational Mission',
+    body: 'The school\'s mission is to contribute to national and regional development by providing quality education, covering nursery, primary and secondary levels, in a Christian orientation.',
     placeholder: false,
   },
   {
-    heading: 'Objectifs',
-    body: 'Exceller dans la formation intellectuelle et l\'éducation de la conscience, préparer les enfants de la maternelle à la primaire, assurer un enseignement primaire et secondaire de qualité, et intégrer les dimensions physiques, affectives, intellectuelles, morales et spirituelles des élèves.',
+    heading: 'Objectives',
+    body: 'To excel in intellectual formation and education of conscience, prepare children from nursery to primary, ensure quality primary and secondary education, and integrate the physical, affective, intellectual, moral and spiritual dimensions of students.',
     placeholder: false,
   },
 ]
@@ -43,43 +43,43 @@ export const timeline = [
 export const missionVision = {
   mission: {
     icon: 'target',
-    label: 'NOTRE MISSION',
-    text: 'Contribuer au développement national et régional en dispensant une éducation de qualité aux niveaux maternel, primaire et secondaire dans une orientation chrétienne.',
+    label: 'OUR MISSION',
+    text: 'To contribute to national and regional development by providing quality education at nursery, primary and secondary levels in a Christian orientation.',
     placeholder: false,
   },
   vision: {
     icon: 'eye',
-    label: 'NOTRE VISION',
-    text: 'Une éducation pour un développement intégral des enfants et des jeunes dans une orientation chrétienne.',
+    label: 'OUR VISION',
+    text: 'Education for the integral development of children and youth in a Christian orientation.',
     placeholder: false,
   },
 }
 
 // Catholic identity values.
 export const catholicIdentity = {
-  title: 'Notre Identité Chrétienne',
+  title: 'Our Christian Identity',
   description:
-    'L\'éducation intégrale au CSNN intègre les dimensions spirituelles et morales, conformément à la vision du Diocèse Catholique de Nyundo.',
+    'Integral education at CSNN integrates spiritual and moral dimensions, in accordance with the vision of the Catholic Diocese of Nyundo.',
   values: [
-    { icon: 'church', label: 'FOI CHRÉTIENNE' },
-    { icon: 'bible', label: 'ÉDUCATION MORALE' },
+    { icon: 'church', label: 'CHRISTIAN FAITH' },
+    { icon: 'bible', label: 'MORAL EDUCATION' },
     { icon: 'scales', label: 'DISCIPLINE' },
     { icon: 'heart', label: 'RESPECT' },
     { icon: 'hands', label: 'SERVICE' },
-    { icon: 'users', label: 'COMMUNAUTÉ' },
+    { icon: 'users', label: 'COMMUNITY' },
   ],
 }
 
 // Core values.
 export const coreValues = {
-  title: 'Nos Valeurs Fondamentales',
+  title: 'Our Core Values',
   description:
-    'La devise du Centre Scolaire Noël Nyundo guide chaque décision, de la direction à la salle de classe.',
+    'The motto of Centre Scolaire Noël Nyundo guides every decision, from leadership to the classroom.',
   values: [
-    { icon: 'cross', title: 'Foi', description: 'Une éducation ancrée dans les valeurs chrétiennes et la formation spirituelle.' },
-    { icon: 'trophy', title: 'Excellence', description: 'Viser les plus hauts standards dans l\'enseignement, le sport et les arts.' },
-    { icon: 'flag', title: 'Patriotisme', description: 'Cultiver le sens du devoir et l\'amour pour la patrie rwandaise.' },
-    { icon: 'heart', title: 'Respect', description: 'Favoriser la dignité, l\'empathie et le respect mutuel au sein de la communauté.' },
+    { icon: 'cross', title: 'Faith', description: 'An education rooted in Christian values and spiritual formation.' },
+    { icon: 'trophy', title: 'Excellence', description: 'Striving for the highest standards in teaching, sports and the arts.' },
+    { icon: 'flag', title: 'Patriotism', description: 'Cultivating a sense of duty and love for the Rwandan homeland.' },
+    { icon: 'heart', title: 'Respect', description: 'Fostering dignity, empathy and mutual respect within the community.' },
   ],
 }
 
@@ -87,55 +87,39 @@ export const coreValues = {
 export const leadership = [
   {
     name: 'Monseigneur Anaclet MWUMVANEZA',
-    title: 'Évêque et Représentant Légal du Diocèse de Nyundo (Promoteur)',
+    title: 'Bishop and Legal Representative of the Diocese of Nyundo (Promoter)',
     phone: '+250 782 547 887',
     email: 'centrescnoel2015@gmail.com',
-    image: '/images/gallery/campus_4.jpg',
+    image: '/images/gallery/school_leadership.jpg',
     placeholder: false,
   },
   {
-    name: 'Délégué de l\'Évêque',
-    title: 'Délégué de l\'Évêque du Diocèse de Nyundo',
+    name: 'Bishop\'s Delegate',
+    title: 'Delegate of the Bishop of the Diocese of Nyundo',
     phone: '+250 782 547 887',
     email: 'centrescnoel2015@gmail.com',
     image: '/images/gallery/campus_5.jpg',
     placeholder: true,
   },
   {
-    name: 'Directeur(trice) de l\'École',
-    title: 'Directeur(trice) de l\'École',
+    name: 'School Director',
+    title: 'Director of the School',
     phone: '+250 782 547 887',
     email: 'centrescnoel2015@gmail.com',
     image: '/images/gallery/academics_classroom_3.jpg',
     placeholder: true,
   },
   {
-    name: 'Préfet(e) des Études',
-    title: 'Préfet(e) des Études',
-    phone: '+250 782 547 887',
-    email: 'centrescnoel2015@gmail.com',
-    image: '/images/gallery/interior_8.jpg',
-    placeholder: true,
-  },
-  {
-    name: 'Préfet(e) de Discipline',
-    title: 'Préfet(e) de Discipline',
-    phone: '+250 782 547 887',
-    email: 'centrescnoel2015@gmail.com',
-    image: '/images/gallery/sports_athletics_3.jpg',
-    placeholder: true,
-  },
-  {
-    name: 'Comptable de l\'École',
-    title: 'Comptable',
+    name: 'School Accountant',
+    title: 'Accountant',
     phone: '+250 782 547 887',
     email: 'centrescnoel2015@gmail.com',
     image: '/images/gallery/arts_music_3.jpg',
     placeholder: true,
   },
   {
-    name: 'Secrétaire de l\'École',
-    title: 'Secrétaire',
+    name: 'School Secretary',
+    title: 'Secretary',
     phone: '+250 782 547 887',
     email: 'centrescnoel2015@gmail.com',
     image: '/images/gallery/community_assembly_3.jpg',
@@ -147,16 +131,16 @@ export const leadership = [
 export const facilities = {
   title: 'Our Facilities',
   description:
-    'Take a look at the modern environment that supports our student\u2019s academic and physical development.',
+    'Take a look at the modern environment that supports our students\' academic and physical development.',
   images: [
-    { src: '/images/gallery/campus_4.jpg', alt: 'C.S. Noël Nyundo School campus grounds' },
-    { src: '/images/gallery/campus_5.jpg', alt: 'School building exterior at C.S. Noël Nyundo' },
+    { src: '/images/gallery/campus_main.jpg', alt: 'Main school building at C.S. Noël Nyundo' },
+    { src: '/images/gallery/library.jpg', alt: 'School library at C.S. Noël Nyundo' },
+    { src: '/images/gallery/playground_football.jpg', alt: 'School football playground' },
+    { src: '/images/gallery/play_area.jpg', alt: 'School play area for younger children' },
+    { src: '/images/gallery/basketball_field.jpg', alt: 'School basketball court' },
+    { src: '/images/gallery/school_area_with_flags.jpg', alt: 'School grounds with flags' },
     { src: '/images/gallery/school_gatefront.jpg', alt: 'School gate and main entrance' },
     { src: '/images/gallery/academics_classroom_3.jpg', alt: 'Modern classroom at C.S. Noël Nyundo' },
-    { src: '/images/gallery/interior_8.jpg', alt: 'School interior hallway and classrooms' },
-    { src: '/images/gallery/interior_9.jpg', alt: 'School interior corridor and learning spaces' },
-    { src: '/images/gallery/sports_athletics_3.jpg', alt: 'School playground and sports facilities' },
-    { src: '/images/gallery/arts_music_3.jpg', alt: 'Creative arts area for nursery students' },
   ],
   ctaLabel: 'Explore Full Gallery',
   ctaTo: '/gallery',
@@ -166,7 +150,7 @@ export const facilities = {
 export const aboutFinalCta = {
   title: 'Start Your Journey with Nyundo',
   description:
-    'We are now accepting admissions for the next academic year. Secure your child\u2019s future today in an environment built on faith and excellence.',
+    'We are now accepting admissions for the next academic year. Secure your child\'s future today in an environment built on faith and excellence.',
   primaryCta: { label: 'Apply for admission', to: '/admissions/apply' },
   secondaryCta: { label: 'Schedule a Visit', to: '/contact' },
 }

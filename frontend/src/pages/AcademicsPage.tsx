@@ -9,20 +9,24 @@ import { LearningFacilitiesSection } from '../sections/academics/LearningFacilit
 import { BeyondClassroomSection } from '../sections/academics/BeyondClassroomSection'
 import { AcademicResourcesSection } from '../sections/academics/AcademicResourcesSection'
 import { FinalCtaBanner } from '../sections/FinalCtaBanner'
+import { PromotionsSection } from '../sections/academics/PromotionsSection'
+import { AlumniSection } from '../sections/academics/AlumniSection'
 import {
   academicResources,
   academicsFinalCta,
   academicsHero,
   academicPhilosophy,
   alumniTestimonial,
+  alumniSection,
   beyondClassroom,
   curriculumHighlights,
   continuousAssessment,
   gradeLevels,
   learningFacilities,
   nesaResults,
-  subjects,
+  promotions,
   standardizedExcellence,
+  subjects,
 } from '../data/academics'
 
 export function AcademicsPage() {
@@ -43,6 +47,8 @@ export function AcademicsPage() {
         subjects={subjects}
       />
       <NesaResultsSection {...nesaResults} />
+      <PromotionsSection {...promotions} />
+      <AlumniSection {...alumniSection} />
       <AlumniTestimonialSection {...alumniTestimonial} />
       <LearningFacilitiesSection {...learningFacilities} />
       <BeyondClassroomSection {...beyondClassroom} />

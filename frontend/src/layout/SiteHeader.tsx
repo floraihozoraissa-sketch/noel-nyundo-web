@@ -33,7 +33,7 @@ export function SiteHeader() {
           <img
             src="/images/school/logo-clean.svg"
             alt="C.S. Noël Nyundo School Logo"
-            className="h-9 w-auto shrink-0 sm:h-11"
+            className="h-12 w-auto shrink-0 sm:h-14"
             aria-hidden="true"
           />
           <span className="text-sm font-semibold leading-snug sm:text-base">

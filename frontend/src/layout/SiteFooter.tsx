@@ -9,7 +9,7 @@ export function SiteFooter() {
           <img
             src="/images/school/logo-clean.svg"
             alt="Centre Scolaire Noël Nyundo Logo"
-            className="h-16 w-auto mb-4 sm:h-20"
+            className="h-24 w-auto mb-4 sm:h-28"
             aria-hidden="true"
           />
           <p className="font-semibold text-lg">Centre Scolaire Noël Nyundo</p>
@@ -18,36 +18,36 @@ export function SiteFooter() {
           </p>
         </div>
         <div>
-          <h4 className="font-semibold text-school-gold mb-3">Nous Contacter</h4>
+          <h4 className="font-semibold text-school-gold mb-3">Contact Us</h4>
           <address className="not-italic text-sm text-white/85 space-y-2">
-            <p>Rwanda, Province de l'Ouest</p>
-            <p>District de Rubavu, Secteur Rugerero</p>
+            <p>Rwanda, Western Province</p>
+            <p>Rubavu District, Rugerero Sector</p>
             <p className="mt-2">
               <a href="tel:+250782547887" className="text-school-gold hover:underline">+250 782 547 887</a>
             </p>
             <p>
               <a href="mailto:centrescnoel2015@gmail.com" className="text-school-gold hover:underline">centrescnoel2015@gmail.com</a>
             </p>
-            <p className="mt-2">B.P. 85 Gisenyi</p>
+            <p className="mt-2">P.O. Box 85 Gisenyi</p>
           </address>
         </div>
         <div>
-          <h4 className="font-semibold text-school-gold mb-3">Liens Rapides</h4>
+          <h4 className="font-semibold text-school-gold mb-3">Quick Links</h4>
           <nav className="space-y-2 text-sm">
-            <Link className="text-white/85 hover:text-school-gold transition-colors block" to="/about">À Propos</Link>
+            <Link className="text-white/85 hover:text-school-gold transition-colors block" to="/about">About Us</Link>
             <Link className="text-white/85 hover:text-school-gold transition-colors block" to="/admissions">Admissions</Link>
-            <Link className="text-white/85 hover:text-school-gold transition-colors block" to="/academics">Programmes</Link>
-            <Link className="text-white/85 hover:text-school-gold transition-colors block" to="/gallery">Galerie</Link>
+            <Link className="text-white/85 hover:text-school-gold transition-colors block" to="/academics">Academics</Link>
+            <Link className="text-white/85 hover:text-school-gold transition-colors block" to="/gallery">Gallery</Link>
             <Link className="text-white/85 hover:text-school-gold transition-colors block" to="/contact">Contact</Link>
           </nav>
         </div>
         <div>
-          <h4 className="font-semibold text-school-gold mb-3">Mentions Légales</h4>
+          <h4 className="font-semibold text-school-gold mb-3">Legal</h4>
           <nav className="space-y-2 text-sm">
-            <Link className="text-white/85 hover:text-school-gold transition-colors block" to="/privacy">Politique de Confidentialité</Link>
+            <Link className="text-white/85 hover:text-school-gold transition-colors block" to="/privacy">Privacy Policy</Link>
           </nav>
           <p className="mt-6 text-xs text-white/50">
-            &copy; {new Date().getFullYear()} Centre Scolaire Noël Nyundo. Tous droits réservés.
+            &copy; {new Date().getFullYear()} Centre Scolaire Noël Nyundo. All rights reserved.
           </p>
         </div>
       </PageContainer>
