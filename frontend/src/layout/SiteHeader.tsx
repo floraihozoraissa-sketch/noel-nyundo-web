@@ -31,7 +31,7 @@ export function SiteHeader() {
           onClick={() => setIsMenuOpen(false)}
         >
           <img
-            src="/images/school/logo-clean.svg"
+            src="/images/school/logoRefined.png"
             alt="C.S. Noël Nyundo School Logo"
             className="h-12 w-auto shrink-0 sm:h-14"
             aria-hidden="true"

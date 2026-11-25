@@ -7,7 +7,7 @@ export function SiteFooter() {
       <PageContainer className="flex flex-col gap-8 py-10 sm:grid sm:grid-cols-2 sm:gap-8 lg:grid-cols-4">
         <div className="sm:col-span-2 lg:col-span-1">
           <img
-            src="/images/school/logo-clean.svg"
+            src="/images/school/logoRefined.png"
             alt="Centre Scolaire Noël Nyundo Logo"
             className="h-24 w-auto mb-4 sm:h-28"
             aria-hidden="true"
