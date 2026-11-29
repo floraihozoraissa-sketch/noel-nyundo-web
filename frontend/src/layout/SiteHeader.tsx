@@ -22,7 +22,7 @@ export function SiteHeader() {
   }, [isMenuOpen])
 
   return (
-    <header className="relative z-10 border-b border-slate-200 bg-white">
+    <header className="relative z-10 border-b border-school-border bg-white">
       <PageContainer className="flex min-h-20 items-center justify-between gap-4 py-3">
         <Link
           aria-label="C.S. Noël Nyundo School home"
@@ -43,14 +43,16 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-4 xl:flex xl:gap-6">
           <SiteNavigation />
-          <Button to="/admissions/apply">Apply Now</Button>
+          <Button variant="secondary" size="md" to="/admissions/apply" className="px-6">
+            Apply Now
+          </Button>
         </div>
 
         <button
           aria-controls="mobile-navigation"
           aria-expanded={isMenuOpen}
           aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="grid size-11 shrink-0 place-items-center rounded-md border border-slate-200 text-school-navy transition-colors hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-navy xl:hidden"
+          className="grid size-11 shrink-0 place-items-center rounded-md border border-school-border text-school-navy transition-colors hover:bg-school-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-gold xl:hidden"
           onClick={() => setIsMenuOpen((open) => !open)}
           type="button"
         >
@@ -59,7 +61,7 @@ export function SiteHeader() {
       </PageContainer>
 
       <div
-        className="border-t border-slate-200 bg-white py-4 xl:hidden"
+        className="border-t border-school-border bg-white py-4 xl:hidden"
         hidden={!isMenuOpen}
         id="mobile-navigation"
       >
@@ -67,6 +69,7 @@ export function SiteHeader() {
           <SiteNavigation onNavigate={() => setIsMenuOpen(false)} />
           <Button
             className="w-full"
+            variant="secondary"
             to="/admissions/apply"
             onClick={() => setIsMenuOpen(false)}
           >

@@ -16,10 +16,10 @@ import {
 
 export const hero = {
   eyebrow: 'Centre Scolaire Noël Nyundo',
-  title: 'Faith.\nExcellence.\nPatriotism.',
+  title: 'Nurturing Faith.\nInspiring Excellence.\nBuilding Patriots.',
   description:
-    'Education for the integral development of children and youth in a Christian orientation. Nursery, primary and secondary levels.',
-  primaryCta: { label: 'Admissions', to: '/admissions/apply' },
+    'A Catholic primary and secondary school in Rugerero Sector, Rubavu District, Western Province, Rwanda. We provide quality education rooted in Christian values, fostering academic excellence, character development, and service to the community.',
+  primaryCta: { label: 'Apply for Admission', to: '/admissions/apply' },
   secondaryCta: { label: 'Discover the School', to: '/about' },
   bgImage: '/images/home/hero_image.jpg',
 }
@@ -60,7 +60,6 @@ export const statistics = [
 export const principalMessage = {
   name: 'Monseigneur Anaclet MWUMVANEZA',
   title: 'Bishop and Legal Representative of the Diocese of Nyundo',
-  signatureLabel: 'OFFICIAL SIGNATURE',
   body: [
     'Centre Scolaire Noël Nyundo was founded to meet the needs of parents in the surrounding area for a school providing quality education.',
     'Our mission is to contribute to national and regional development by providing quality education at nursery, primary and secondary levels, in a Christian orientation.',
@@ -93,7 +92,7 @@ export const pillars = [
 export const whyChooseCards = [
   {
     title: 'Catholic Education',
-    description: 'Nurturing spiritual growth through strong Catholic values and traditions.',
+    description: 'Nurturing spiritual growth through strong Christian values and traditions.',
     image: '/images/gallery/faith_prayer_4.jpg',
   },
   {
@@ -107,53 +106,23 @@ export const whyChooseCards = [
     image: '/images/gallery/community_debate_3.jpg',
   },
   {
-    title: 'Excellent Academic Performance',
-    description: 'Consistently achieving top marks in national examinations and PLE.',
+    title: 'Academic Performance',
+    description: 'Committed to quality education and strong national examination results.',
     image: '/images/gallery/academics_classroom_2.jpg',
   },
 ]
 
-// Latest announcements. All dates and content are UNVERIFIED placeholders.
+// Latest announcements. Only verified notices from the existing notices system.
 export const announcements = [
   {
     id: '1',
     tag: 'OFFICIAL NOTICE',
     tagColor: 'bg-school-navy',
     date: 'May 19, 2026',
-    title: 'End of Term 2\nExamination Timetable',
+    title: 'End of Term 2 Examination Timetable',
     body: 'The examination timetable has been published. Please check and prepare accordingly.',
     cta: { label: 'Read More', to: '/notices/1' },
-    placeholder: true,
-  },
-  {
-    id: '2',
-    tag: 'ALUMNI',
-    tagColor: 'bg-[#2E7D32]',
-    date: '[Date TBD]',
-    title: '[Announcement Title TBD]',
-    body: 'Official alumni information will be added here once confirmed.',
-    cta: { label: 'Read More', to: '/notices/2' },
-    placeholder: true,
-  },
-  {
-    id: '3',
-    tag: 'UPCOMING EVENT',
-    tagColor: 'bg-[#4580D9]',
-    date: '[Date TBD]',
-    title: '[Event Title TBD]',
-    body: 'Official event information will be added here once confirmed.',
-    cta: { label: 'Read More', to: '/notices/3' },
-    placeholder: true,
-  },
-  {
-    id: '4',
-    tag: 'ADMISSIONS',
-    tagColor: 'bg-school-gold',
-    date: '[Date TBD]',
-    title: '[Admissions Title TBD]',
-    body: 'Official admissions information will be added here once confirmed.',
-    cta: { label: 'Read More', to: '/admissions' },
-    placeholder: true,
+    placeholder: false,
   },
 ]
 
@@ -171,14 +140,21 @@ export const galleryImages = [
 export const finalCta = {
   title: 'Ready to Shape Your Future?',
   description: 'Join a community where faith, knowledge and character come together.',
-  primaryCta: { label: 'Apply for admission', to: '/admissions/apply' },
+  primaryCta: { label: 'Apply for Admission', to: '/admissions/apply' },
   secondaryCta: { label: 'Schedule a Visit', to: '/contact' },
 }
 
 // Map section.
 export const mapSection = {
   title: 'Locate Us on Google Maps!',
-  image: '/images/gallery/campus_4.jpg',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Centre+Scolaire+No%C3%ABl+Nyundo+Rugerero+Rubavu+Rwanda',
+}
+
+// Admissions announcement bar.
+export const announcementBar = {
+  label: 'ADMISSIONS OPEN',
+  message: 'Applications are now open for Nursery to Primary 6. Apply today.',
+  link: '/admissions/apply',
 }
 
 export type { LucideIcon }

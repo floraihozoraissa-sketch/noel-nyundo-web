@@ -7,8 +7,10 @@ import { AnnouncementsSection } from '../sections/AnnouncementsSection'
 import { SchoolLifeGallery } from '../sections/SchoolLifeGallery'
 import { FinalCtaBanner } from '../sections/FinalCtaBanner'
 import { MapSection } from '../sections/MapSection'
+import { AnnouncementBar } from '../sections/AnnouncementBar'
 import {
   announcements,
+  announcementBar,
   finalCta,
   galleryImages,
   hero,
@@ -22,6 +24,7 @@ import {
 export function HomePage() {
   return (
     <div>
+      <AnnouncementBar {...announcementBar} />
       <HeroSection {...hero} />
       <StatsSection stats={statistics} />
       <PrincipalMessage {...principalMessage} />
