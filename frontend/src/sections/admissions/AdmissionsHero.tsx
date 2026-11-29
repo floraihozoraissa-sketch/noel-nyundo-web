@@ -33,10 +33,10 @@ export function AdmissionsHero({
           <span className="inline-flex w-fit items-center rounded-md bg-school-gold px-5 py-2 text-sm font-semibold uppercase tracking-wide text-school-navy">
             {badge}
           </span>
-          <h1 className="whitespace-pre-line text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight tracking-tight">
+          <h1 className="font-poppins whitespace-pre-line text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight tracking-tight">
             {title}
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+          <p className="font-inter max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
             {description}
           </p>
           <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">

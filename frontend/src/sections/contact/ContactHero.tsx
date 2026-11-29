@@ -33,10 +33,10 @@ export function ContactHero({
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-school-gold">
             {eyebrow}
           </p>
-          <h1 className="text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight tracking-tight">
+          <h1 className="font-poppins text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight tracking-tight">
             {title}
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+          <p className="font-inter max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
             {description}
           </p>
           <a

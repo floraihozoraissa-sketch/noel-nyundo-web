@@ -1,6 +1,5 @@
 import { AboutHero } from '../sections/about/AboutHero'
 import { HeritageSection } from '../sections/about/HeritageSection'
-import { TimelineSection } from '../sections/about/TimelineSection'
 import { MissionVisionSection } from '../sections/about/MissionVisionSection'
 import { CatholicIdentitySection } from '../sections/about/CatholicIdentitySection'
 import { CoreValuesSection } from '../sections/about/CoreValuesSection'
@@ -16,22 +15,13 @@ import {
   heritage,
   leadership,
   missionVision,
-  timeline,
 } from '../data/about'
 
 export function AboutPage() {
   return (
     <div>
       <AboutHero {...aboutHero} />
-      <HeritageSection
-        badge={heritage.badge}
-        foundingYearLabel={heritage.foundingYearLabel}
-        yearsOfHistory={heritage.yearsOfHistory}
-        yearsOfHistoryLabel={heritage.yearsOfHistoryLabel}
-        title={heritage.title}
-        placeholder={heritage.placeholder}
-      />
-      <TimelineSection entries={timeline} />
+      <HeritageSection {...heritage} />
       <MissionVisionSection
         mission={missionVision.mission}
         vision={missionVision.vision}
@@ -59,6 +49,7 @@ export function AboutPage() {
         ctaTo={facilities.ctaTo}
       />
       <FinalCtaBanner {...aboutFinalCta} />
+      <div className="h-12 sm:h-20" />
     </div>
   )
 }

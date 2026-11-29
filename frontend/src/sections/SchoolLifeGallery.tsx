@@ -25,38 +25,37 @@ export function SchoolLifeGallery({
   return (
     <section
       aria-label="School life gallery"
-      className="bg-school-bg/60 py-16 sm:py-20"
+      className="bg-school-bg-light py-16 sm:py-20"
     >
       <PageContainer>
         <div className="text-center">
-          <h2 className="text-3xl font-bold leading-tight text-school-navy sm:text-4xl lg:text-5xl">
+          <h2 className="font-poppins font-bold text-[40px] leading-[48px] sm:text-[48px] sm:leading-[56px] text-school-navy-dark mb-6">
             {title}
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-lg text-slate-600">
+          <p className="mx-auto mt-4 max-w-3xl font-inter text-[18px] leading-[28px] text-school-text-dark">
             {description}
           </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {images.map((image, index) => (
-            <figure key={image.src} className="group relative overflow-hidden rounded-lg shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)]">
+          {images.map((image) => (
+            <figure
+              key={image.src}
+              className="relative overflow-hidden rounded-[11px] shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)]"
+            >
               <SchoolImage
                 alt={image.alt}
-                className="aspect-[4/3] w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                className="w-full h-[228px] object-cover rounded-[11px]"
                 src={image.src}
+                wrapperClassName="aspect-none"
               />
-              <figcaption className="absolute inset-0 flex items-end bg-gradient-to-t from-school-navy/70 via-transparent to-transparent p-4">
-                <span className="text-sm font-medium text-white">
-                  School Life {index + 1}
-                </span>
-              </figcaption>
             </figure>
           ))}
         </div>
 
         <div className="mt-10 text-center">
           <Link
-            className="inline-flex min-h-11 items-center justify-center rounded-md bg-school-gold px-8 py-3 text-base font-semibold text-school-navy transition-colors hover:bg-school-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-gold"
+            className="inline-flex min-h-[68px] min-w-[263px] items-center justify-center rounded-lg bg-school-gold border-2 border-white text-white font-poppins font-semibold text-[16px] leading-[24px] px-8 py-3 hover:bg-school-gold-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-gold"
             to={ctaTo}
           >
             {ctaLabel}

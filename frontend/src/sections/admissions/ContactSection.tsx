@@ -37,10 +37,10 @@ export function ContactSection({
     >
       <PageContainer>
         <div className="text-center">
-          <h2 className="text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
+          <h2 className="font-poppins text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
             {title}
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
+          <p className="font-inter mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
             {description}
           </p>
         </div>
@@ -53,7 +53,7 @@ export function ContactSection({
                 className="flex flex-col overflow-hidden rounded-lg bg-white shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)]"
               >
                 <div className="flex aspect-[4/1] items-center justify-center bg-school-navy/5 px-6">
-                  <span className="text-sm font-semibold uppercase tracking-wide text-school-navy">
+                  <span className="font-poppins text-sm font-semibold uppercase tracking-wide text-school-navy">
                     {office.label}
                   </span>
                 </div>
@@ -66,7 +66,7 @@ export function ContactSection({
                       {office.placeholder ? (
                         <span className="text-slate-600">{office.phone} <span className="text-[10px] uppercase tracking-wide text-amber-600 ml-1">(Unverified)</span></span>
                       ) : (
-                        <a className="text-slate-600 hover:text-school-navy transition-colors" href={`tel:${office.phone}`}>
+                        <a className="font-inter text-slate-600 hover:text-school-navy transition-colors" href={`tel:${office.phone}`}>
                           {office.phone}
                         </a>
                       )}
@@ -81,7 +81,7 @@ export function ContactSection({
                       {office.placeholder ? (
                         <span className="text-slate-600">{office.email} <span className="text-[10px] uppercase tracking-wide text-amber-600 ml-1">(Unverified)</span></span>
                       ) : (
-                        <a className="text-slate-600 hover:text-school-navy transition-colors" href={`mailto:${office.email}`}>
+                        <a className="font-inter text-slate-600 hover:text-school-navy transition-colors" href={`mailto:${office.email}`}>
                           {office.email}
                         </a>
                       )}
@@ -93,7 +93,7 @@ export function ContactSection({
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" strokeLinecap="round" strokeLinejoin="round" />
                         <circle cx="12" cy="10" r="3" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
-                      <address className="not-italic text-slate-600">
+                      <address className="not-italic font-inter text-slate-600">
                         {office.address}
                       </address>
                     </div>
@@ -119,8 +119,8 @@ export function ContactSection({
                 <dl className="space-y-3">
                   {hours.map((hour) => (
                     <div key={hour.days} className="flex justify-between">
-                      <dt className="text-sm font-medium text-slate-700">{hour.days}</dt>
-                      <dd className="text-sm text-slate-600">{hour.hours}</dd>
+                      <dt className="font-inter text-sm font-medium text-slate-700">{hour.days}</dt>
+                      <dd className="font-inter text-sm text-slate-600">{hour.hours}</dd>
                     </div>
                   ))}
                 </dl>

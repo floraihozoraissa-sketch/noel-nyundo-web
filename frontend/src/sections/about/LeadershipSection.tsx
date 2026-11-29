@@ -28,16 +28,18 @@ export function LeadershipSection({
     >
       <PageContainer>
         <div className="text-center">
-          <h2 className="text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
+          <h2 className="font-poppins text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
             {title}
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
+          <p className="font-inter mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
             {description}
           </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {leaders.map((leader) => (
+          {leaders
+            .filter((leader) => !leader.placeholder)
+            .map((leader) => (
             <article
               key={leader.name}
               className="overflow-hidden rounded-lg bg-white shadow-[0_5.88px_17.65px_0px_rgba(0,0,0,0.08)]"
@@ -49,14 +51,14 @@ export function LeadershipSection({
                 wrapperClassName="aspect-[4/5] bg-school-navy/5 sm:aspect-[3/4]"
               />
               <div className="p-5 text-center sm:p-6">
-                <h3 className="text-lg font-semibold text-school-navy sm:text-xl">
+                <h3 className="font-poppins text-lg font-semibold text-school-navy sm:text-xl">
                   {leader.name}
                 </h3>
-                <p className="mt-1 text-sm font-medium text-slate-500">
+                <p className="font-inter mt-1 text-sm font-medium text-slate-500">
                   {leader.title}
                 </p>
                 <div className="mt-3 space-y-2 text-sm text-slate-600">
-                  <p className="inline-flex items-center justify-center gap-2">
+                  <p className="font-inter inline-flex items-center justify-center gap-2">
                     <svg
                       aria-hidden="true"
                       className="size-4 text-school-gold"
@@ -73,7 +75,7 @@ export function LeadershipSection({
                     </svg>
                     {leader.phone}
                   </p>
-                  <p className="inline-flex items-center justify-center gap-2">
+                  <p className="font-inter inline-flex items-center justify-center gap-2">
                     <svg
                       aria-hidden="true"
                       className="size-4 text-school-gold"

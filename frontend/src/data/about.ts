@@ -4,47 +4,53 @@
 // Founding date: 10 December 2019. Legal representative: Monseigneur Anaclet MWUMVANEZA.
 
 export const aboutHero = {
-  title: 'About Centre Scolaire Noël Nyundo',
-  subtitle: 'Education for integral development in a Christian orientation.',
+  title: 'About C. S Noël Nyundo',
+  subtitle: 'Growing Faith, Knowledge, and Responsible Citizens for Rwanda.',
   bgImage: '/images/about/hero_image.jpg',
 }
 
 // Heritage block.
+// Verified information from Statut du Centre Scolaire Noël Nyundo (December 2019).
+// Founding date: 10 December 2019. Legal representative: Monseigneur Anaclet MWUMVANEZA.
+//
+// NOTE: Figma reference shows "SINCE 2016" and "11+ YEARS OF HISTORY" but these
+// conflict with the verified 2019 founding date and "5+ YEARS OF EXISTENCE".
+// Staff verification is required before publishing either set of figures.
+// Only verified figures are used below.
+
 export const heritage = {
-  badge: 'Our History',
-  foundingYear: '2019',
+  badge: 'FOUNDED IN 2019',
+  heading: 'A Legacy of Excellence',
   foundingYearLabel: 'FOUNDED IN',
   yearsOfHistory: '5+',
   yearsOfHistoryLabel: 'YEARS OF EXISTENCE',
-  title: 'A Commitment to Quality Education',
+  title: 'A Legacy of Excellence',
+  timeline: [
+    {
+      heading: 'Our Beginning',
+      body: 'Centre Scolaire Noël Nyundo was founded on 10 December 2019 by Monseigneur Anaclet MWUMVANEZA, Bishop and Legal Representative of the Catholic Diocese of Nyundo, to meet the needs of parents in the surrounding area for a school providing quality education.',
+      placeholder: false,
+    },
+    {
+      heading: 'Our Growth',
+      body: "The school's mission is to contribute to national and regional development by providing quality education, covering nursery, primary and secondary levels, in a Christian orientation.",
+      placeholder: false,
+    },
+    {
+      heading: 'Our Future',
+      body: 'To excel in intellectual formation and education of conscience, prepare children from nursery to primary, ensure quality primary and secondary education, and integrate the physical, affective, intellectual, moral and spiritual dimensions of students.',
+      placeholder: false,
+    },
+  ],
   placeholder: false,
 }
-
-// Timeline entries.
-export const timeline = [
-  {
-    heading: 'Foundation',
-    body: 'Centre Scolaire Noël Nyundo was founded on 10 December 2019 by Monseigneur Anaclet MWUMVANEZA, Bishop and Legal Representative of the Catholic Diocese of Nyundo, to meet the needs of parents in the surrounding area for a school providing quality education.',
-    placeholder: false,
-  },
-  {
-    heading: 'Educational Mission',
-    body: 'The school\'s mission is to contribute to national and regional development by providing quality education, covering nursery, primary and secondary levels, in a Christian orientation.',
-    placeholder: false,
-  },
-  {
-    heading: 'Objectives',
-    body: 'To excel in intellectual formation and education of conscience, prepare children from nursery to primary, ensure quality primary and secondary education, and integrate the physical, affective, intellectual, moral and spiritual dimensions of students.',
-    placeholder: false,
-  },
-]
 
 // Mission and Vision statements.
 export const missionVision = {
   mission: {
     icon: 'target',
     label: 'OUR MISSION',
-    text: 'To contribute to national and regional development by providing quality education at nursery, primary and secondary levels in a Christian orientation.',
+    text: 'To contribute to national and regional development by providing quality education at the primary level in a Christian orientation.',
     placeholder: false,
   },
   vision: {
@@ -61,12 +67,12 @@ export const catholicIdentity = {
   description:
     'Integral education at CSNN integrates spiritual and moral dimensions, in accordance with the vision of the Catholic Diocese of Nyundo.',
   values: [
-    { icon: 'church', label: 'CHRISTIAN FAITH' },
-    { icon: 'bible', label: 'MORAL EDUCATION' },
-    { icon: 'scales', label: 'DISCIPLINE' },
-    { icon: 'heart', label: 'RESPECT' },
-    { icon: 'hands', label: 'SERVICE' },
-    { icon: 'users', label: 'COMMUNITY' },
+    { icon: 'church', label: 'Morning Prayer' },
+    { icon: 'bible', label: 'Moral Lesson' },
+    { icon: 'scales', label: 'Discipline' },
+    { icon: 'heart', label: 'Respect' },
+    { icon: 'hands', label: 'Service' },
+    { icon: 'users', label: 'Community' },
   ],
 }
 
@@ -77,9 +83,9 @@ export const coreValues = {
     'The motto of Centre Scolaire Noël Nyundo guides every decision, from leadership to the classroom.',
   values: [
     { icon: 'cross', title: 'Faith', description: 'An education rooted in Christian values and spiritual formation.' },
-    { icon: 'trophy', title: 'Excellence', description: 'Striving for the highest standards in teaching, sports and the arts.' },
     { icon: 'flag', title: 'Patriotism', description: 'Cultivating a sense of duty and love for the Rwandan homeland.' },
     { icon: 'heart', title: 'Respect', description: 'Fostering dignity, empathy and mutual respect within the community.' },
+    { icon: 'trophy', title: 'Excellence', description: 'Striving for the highest standards in teaching, sports and the arts.' },
   ],
 }
 
@@ -137,10 +143,8 @@ export const facilities = {
     { src: '/images/gallery/library.jpg', alt: 'School library at C.S. Noël Nyundo' },
     { src: '/images/gallery/playground_football.jpg', alt: 'School football playground' },
     { src: '/images/gallery/play_area.jpg', alt: 'School play area for younger children' },
-    { src: '/images/gallery/basketball_field.jpg', alt: 'School basketball court' },
     { src: '/images/gallery/school_area_with_flags.jpg', alt: 'School grounds with flags' },
     { src: '/images/gallery/school_gatefront.jpg', alt: 'School gate and main entrance' },
-    { src: '/images/gallery/academics_classroom_3.jpg', alt: 'Modern classroom at C.S. Noël Nyundo' },
   ],
   ctaLabel: 'Explore Full Gallery',
   ctaTo: '/gallery',

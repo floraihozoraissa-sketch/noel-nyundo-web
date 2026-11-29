@@ -23,9 +23,9 @@ export function SiteNavigation({ onNavigate }: SiteNavigationProps) {
           <li key={to}>
             <NavLink
               className={({ isActive }) =>
-                `flex min-h-11 items-center rounded px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-navy xl:min-h-0 xl:px-2 ${
+                `flex min-h-11 items-center rounded px-3 py-2 text-sm font-medium font-inter transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-navy xl:min-h-0 xl:px-2 ${
                   isActive
-                    ? 'text-school-navy'
+                    ? 'text-school-gold-light'
                     : 'text-slate-700 hover:text-school-navy'
                 }`
               }

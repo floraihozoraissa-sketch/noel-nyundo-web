@@ -22,8 +22,8 @@ export function SiteHeader() {
   }, [isMenuOpen])
 
   return (
-    <header className="relative z-10 border-b border-school-border bg-white">
-      <PageContainer className="flex min-h-20 items-center justify-between gap-4 py-3">
+    <header className="relative z-10 rounded-xl shadow-soft bg-white">
+      <PageContainer className="flex min-h-[105px] items-center justify-between gap-4 py-4">
         <Link
           aria-label="C.S. Noël Nyundo School home"
           className="flex min-w-0 items-center gap-3 text-school-navy"
@@ -36,14 +36,24 @@ export function SiteHeader() {
             className="h-12 w-auto shrink-0 sm:h-14"
             aria-hidden="true"
           />
-          <span className="text-sm font-semibold leading-snug sm:text-base">
-            C.S. Noël Nyundo School
-          </span>
+          <div className="flex flex-col">
+            <span className="text-sm font-semibold leading-snug sm:text-base">
+              C.S. Noël Nyundo School
+            </span>
+            <span className="hidden sm:inline text-[10px] font-inter font-medium uppercase tracking-wider text-school-gold">
+              Faith . Excellence . Patriotism
+            </span>
+          </div>
         </Link>
 
         <div className="hidden items-center gap-4 xl:flex xl:gap-6">
           <SiteNavigation />
-          <Button variant="secondary" size="md" to="/admissions/apply" className="px-6">
+          <Button
+            variant="primary"
+            size="md"
+            to="/admissions/apply"
+            className="px-6 text-white text-base font-semibold"
+          >
             Apply Now
           </Button>
         </div>
@@ -68,8 +78,9 @@ export function SiteHeader() {
         <PageContainer className="flex flex-col items-stretch gap-4">
           <SiteNavigation onNavigate={() => setIsMenuOpen(false)} />
           <Button
-            className="w-full"
-            variant="secondary"
+            className="w-full px-6 text-white text-base font-semibold"
+            variant="primary"
+            size="md"
             to="/admissions/apply"
             onClick={() => setIsMenuOpen(false)}
           >

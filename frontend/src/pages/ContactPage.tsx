@@ -17,6 +17,7 @@ export function ContactPage() {
       <LocationSection {...contactPage.location} />
       <FAQSection {...contactPage.faqs} />
       <FinalCtaBanner {...contactPage.finalCta} />
+      <div className="h-12 sm:h-20" />
     </div>
   )
 }

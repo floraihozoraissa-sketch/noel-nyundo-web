@@ -28,6 +28,11 @@ export function MissionVisionSection({ mission, vision }: MissionVisionProps) {
       className="bg-school-navy py-12 text-white sm:py-16"
     >
       <PageContainer>
+        <div className="text-center mb-10">
+          <h2 className="font-poppins font-bold text-[clamp(1.5rem,4vw,2.5rem)] leading-tight text-white mb-4">
+            Our Mission and Our Vision
+          </h2>
+        </div>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
           <article className="rounded-lg bg-white/5 p-6 shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)] sm:p-8">
             <span
@@ -36,10 +41,10 @@ export function MissionVisionSection({ mission, vision }: MissionVisionProps) {
             >
               <MissionIcon aria-hidden="true" size={24} />
             </span>
-            <h3 className="mt-4 text-lg font-semibold uppercase tracking-wide text-school-gold sm:mt-5 sm:text-xl">
+            <h3 className="font-poppins mt-4 text-lg font-semibold uppercase tracking-wide text-school-gold sm:mt-5 sm:text-xl">
               {mission.label}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-white/85 sm:mt-3 sm:text-base">
+            <p className="font-inter mt-2 text-sm leading-relaxed text-white/85 sm:mt-3 sm:text-base">
               {mission.text}
             </p>
             {mission.placeholder && (
@@ -56,10 +61,10 @@ export function MissionVisionSection({ mission, vision }: MissionVisionProps) {
             >
               <VisionIcon aria-hidden="true" size={24} />
             </span>
-            <h3 className="mt-4 text-lg font-semibold uppercase tracking-wide text-school-gold sm:mt-5 sm:text-xl">
+            <h3 className="font-poppins mt-4 text-lg font-semibold uppercase tracking-wide text-school-gold sm:mt-5 sm:text-xl">
               {vision.label}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-white/85 sm:mt-3 sm:text-base">
+            <p className="font-inter mt-2 text-sm leading-relaxed text-white/85 sm:mt-3 sm:text-base">
               {vision.text}
             </p>
             {vision.placeholder && (

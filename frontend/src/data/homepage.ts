@@ -15,12 +15,11 @@ import {
 // Statistics remain placeholders pending official school data.
 
 export const hero = {
-  eyebrow: 'Centre Scolaire Noël Nyundo',
   title: 'Nurturing Faith.\nInspiring Excellence.\nBuilding Patriots.',
   description:
-    'A Catholic primary and secondary school in Rugerero Sector, Rubavu District, Western Province, Rwanda. We provide quality education rooted in Christian values, fostering academic excellence, character development, and service to the community.',
-  primaryCta: { label: 'Apply for Admission', to: '/admissions/apply' },
-  secondaryCta: { label: 'Discover the School', to: '/about' },
+    'Providing a holistic Catholic education that empowers students to lead with integrity, achieve academic mastery, and serve their nation with pride.',
+  primaryCta: { label: 'Apply for admission', to: '/admissions/apply' },
+  secondaryCta: { label: 'Discover Our School', to: '/about' },
   bgImage: '/images/home/hero_image.jpg',
 }
 
@@ -70,34 +69,36 @@ export const principalMessage = {
 }
 
 // Core pillars (Motto: FAITH, EXCELLENCE, PATRIOTISM).
+// Descriptions match Figma design wording exactly.
 export const pillars = [
   {
     icon: Cross,
     title: 'Faith',
-    description: 'An education rooted in Christian values and spiritual formation.',
+    description: 'Deepening spiritual roots through Catholic traditions and daily prayer.',
   },
   {
     icon: Trophy,
     title: 'Excellence',
-    description: 'Striving for the highest standards in teaching, sports and the arts.',
+    description: 'Striving for the highest score in academics, sports and arts.',
   },
   {
     icon: Flag,
     title: 'Patriotism',
-    description: 'Cultivating a sense of duty and love for the Rwandan homeland.',
+    description: 'Cultivating a sense of duty and love for our country.',
   },
 ]
 
 // Why Families Choose Us cards.
+// Descriptions match Figma design wording exactly.
 export const whyChooseCards = [
   {
     title: 'Catholic Education',
-    description: 'Nurturing spiritual growth through strong Christian values and traditions.',
+    description: 'Nurturing spiritual growth through strong Catholic values and traditions.',
     image: '/images/gallery/faith_prayer_4.jpg',
   },
   {
     title: 'Qualified Teachers',
-    description: 'Our staff are highly trained professionals dedicated to every child\'s success.',
+    description: 'Our staff are highly trained professionals dedicated to every child’s success.',
     image: '/images/gallery/academics_classroom_3.jpg',
   },
   {
@@ -106,8 +107,8 @@ export const whyChooseCards = [
     image: '/images/gallery/community_debate_3.jpg',
   },
   {
-    title: 'Academic Performance',
-    description: 'Committed to quality education and strong national examination results.',
+    title: 'Excellent Academic Performance',
+    description: 'Consistently achieving top marks in national examinations and PLE.',
     image: '/images/gallery/academics_classroom_2.jpg',
   },
 ]
@@ -127,13 +128,11 @@ export const announcements = [
 ]
 
 // School Life gallery images.
+// Only 3 images are shown on the homepage per Figma design.
 export const galleryImages = [
   { src: '/images/gallery/campus_4.jpg', alt: 'C.S. Noël Nyundo School campus grounds' },
   { src: '/images/gallery/academics_classroom_3.jpg', alt: 'Students engaged in classroom learning' },
   { src: '/images/gallery/faith_prayer_4.jpg', alt: 'Students attending Catholic mass' },
-  { src: '/images/gallery/sports_athletics_3.jpg', alt: 'Students playing in the school playground' },
-  { src: '/images/gallery/arts_music_3.jpg', alt: 'Nursery children in creative arts area' },
-  { src: '/images/gallery/community_assembly_3.jpg', alt: 'Nursery children sharing breakfast together' },
 ]
 
 // Final CTA banner.

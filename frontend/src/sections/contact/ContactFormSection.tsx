@@ -183,11 +183,11 @@ export function ContactFormSection({
               <Check className="size-8" aria-hidden="true" />
             </div>
 
-            <h2 className="text-3xl font-bold text-school-navy sm:text-4xl">
+            <h2 className="font-poppins text-3xl font-bold text-school-navy sm:text-4xl">
               {successTitle}
             </h2>
 
-            <p className="mt-4 text-lg text-slate-600">
+            <p className="font-inter mt-4 text-lg text-slate-600">
               {successDescription}
             </p>
 
@@ -217,11 +217,11 @@ export function ContactFormSection({
               <AlertCircle className="size-8" aria-hidden="true" />
             </div>
 
-            <h2 className="text-3xl font-bold text-school-navy sm:text-4xl">
+            <h2 className="font-poppins text-3xl font-bold text-school-navy sm:text-4xl">
               {errorTitle}
             </h2>
 
-            <p className="mt-4 text-lg text-slate-600">
+            <p className="font-inter mt-4 text-lg text-slate-600">
               {submissionError || errorDescription}
             </p>
 
@@ -247,16 +247,16 @@ export function ContactFormSection({
       <PageContainer>
         <div className="max-w-2xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
+            <h2 className="font-poppins text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
               {title}
             </h2>
 
-            <p className="mt-4 text-base text-slate-600 sm:text-lg">
+            <p className="font-inter mt-4 text-base text-slate-600 sm:text-lg">
               {description}
             </p>
 
             {placeholder && (
-              <p className="mt-4 inline-block text-[10px] uppercase tracking-wide text-amber-600">
+              <p className="font-inter mt-4 inline-block text-[10px] uppercase tracking-wide text-amber-600">
                 Unverified placeholder
               </p>
             )}

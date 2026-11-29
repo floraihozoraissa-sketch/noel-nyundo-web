@@ -1,9 +1,7 @@
 import { PageContainer } from '../components/ui/PageContainer'
-import { Button } from '../components/ui/Button'
-import { SchoolImage } from '../components/ui/SchoolImage'
+import { Link } from 'react-router'
 
 type HeroSectionProps = {
-  eyebrow: string
   title: string
   description: string
   primaryCta: { label: string; to: string }
@@ -12,7 +10,6 @@ type HeroSectionProps = {
 }
 
 export function HeroSection({
-  eyebrow,
   title,
   description,
   primaryCta,
@@ -25,44 +22,36 @@ export function HeroSection({
       className="relative isolate overflow-hidden bg-school-navy"
     >
       <div className="absolute inset-0" style={{
-        backgroundImage: `linear-gradient(240deg, rgba(22, 58, 112, 0.95) 0%, rgba(22, 58, 112, 0.7) 50%, rgba(22, 58, 112, 0) 100%), url(${bgImage})`,
+        backgroundImage: `linear-gradient(240deg, rgba(51, 61, 78, 0.05) 0%, rgba(7, 36, 84, 1) 48%), url(${bgImage})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }} />
-      <div className="absolute inset-0 bg-school-navy/40" aria-hidden="true" />
 
-      <div className="relative">
-        <PageContainer className="flex min-h-[500px] flex-col lg:flex-row items-center justify-center gap-12 py-16 sm:py-20 lg:py-24">
-          <div className="flex-1 max-w-2xl text-center lg:text-left lg:pr-12">
-            <p className="text-sm font-medium uppercase tracking-[0.2em] text-school-gold font-poppins mb-4">
-              {eyebrow}
-            </p>
-            <h1 className="text-display text-4xl font-bold leading-[1.1] text-white sm:text-6xl lg:text-7xl xl:text-8xl mb-6 whitespace-pre-line">
+      <div className="relative z-10">
+        <PageContainer className="flex min-h-[587px] flex-col lg:flex-row items-center justify-between gap-12 py-16 sm:py-20 lg:py-24">
+          <div className="flex-1 max-w-2xl text-left lg:pr-12">
+            <h1 className="font-poppins font-bold text-[48px] leading-[56px] sm:text-[56px] sm:leading-[64px] lg:text-[64px] lg:leading-[72px] text-white mb-6 whitespace-pre-line">
               {title}
             </h1>
-            <p className="text-body-lg text-white/90 sm:text-xl mb-8 max-w-lg mx-auto lg:mx-0">
+            <p className="font-inter text-[16px] leading-[24px] sm:text-[18px] sm:leading-[28px] text-white mb-8 max-w-lg">
               {description}
             </p>
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-start lg:justify-start">
-              <Button variant="primary" size="lg" to={primaryCta.to} className="w-full sm:w-auto">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+              <Link
+                to={primaryCta.to}
+                className="inline-flex min-h-[68px] min-w-[263px] items-center justify-center rounded-lg bg-school-gold text-white font-poppins font-semibold text-[16px] leading-[24px] hover:bg-school-gold-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-gold"
+              >
                 {primaryCta.label}
-              </Button>
-              <Button variant="outline" size="lg" to={secondaryCta.to} className="w-full sm:w-auto">
+              </Link>
+              <Link
+                to={secondaryCta.to}
+                className="inline-flex min-h-[68px] min-w-[263px] items-center justify-center rounded-lg border-2 border-white bg-transparent text-white font-poppins font-semibold text-[16px] leading-[24px] hover:bg-white/10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
                 {secondaryCta.label}
-              </Button>
+              </Link>
             </div>
           </div>
 
-          <div className="flex-1 max-w-lg hidden lg:block">
-            <div className="relative overflow-hidden rounded-xl shadow-[0_20px_40px_0px_rgba(0,0,0,0.3)]">
-              <SchoolImage
-                alt="School campus"
-                className="h-full w-full object-cover"
-                src={bgImage}
-                wrapperClassName="aspect-[4/5]"
-              />
-            </div>
-          </div>
         </PageContainer>
       </div>
     </section>

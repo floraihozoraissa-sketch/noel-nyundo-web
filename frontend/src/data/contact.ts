@@ -35,8 +35,8 @@ export type LocationData = {
 export const contactPage = {
   hero: {
     eyebrow: 'WE ARE HERE TO HELP',
-    title: 'Contact Centre Scolaire Noël Nyundo',
-    description: 'Have a question about admissions, programs, or school life? We\'d be happy to help.',
+    title: 'Get in Touch',
+    description: 'Parents, prospective families, and visitors are welcome to contact us. We look forward to hearing from you.',
     ctaLabel: 'Contact the School',
     ctaHref: '#contact-form',
     bgImage: '/images/contact/hero_image.jpg',

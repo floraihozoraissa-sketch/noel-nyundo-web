@@ -21,24 +21,25 @@ export function AnnouncementCard({
   placeholder,
 }: Announcement) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-lg bg-white shadow-[0_3.53px_10.6px_0px_rgba(0,0,0,0.08)]">
-      <div className="flex h-48 items-center justify-center bg-school-navy/5">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl bg-white border border-slate-200 shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)]">
+      <div className="px-6 pt-6">
         <span
-          className={`rounded px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white ${tagColor}`}
+          className={`inline-block rounded-lg px-3 py-1.5 text-[14px] font-semibold leading-[21px] uppercase tracking-wide text-white ${tagColor}`}
+          aria-hidden="true"
         >
           {tag}
         </span>
       </div>
-      <div className="flex flex-1 flex-col p-5">
-        <span className="text-sm text-slate-500">{date}</span>
-        <h3 className="mt-2 whitespace-pre-line text-xl font-semibold leading-snug text-school-navy">
+      <div className="flex flex-1 flex-col p-6">
+        <span className="font-inter text-[14px] leading-[21px] text-school-text-dark">{date}</span>
+        <h3 className="mt-2.5 font-inter text-[24px] leading-[37px] text-school-text-dark whitespace-pre-line">
           {title}
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 flex-1 font-inter text-[16px] leading-[25px] text-school-text-dark">
           {body}
         </p>
         <Link
-          className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-school-gold transition-colors hover:text-school-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-gold"
+          className="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-school-gold transition-colors hover:text-school-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-gold"
           to={cta.to}
         >
           {cta.label}

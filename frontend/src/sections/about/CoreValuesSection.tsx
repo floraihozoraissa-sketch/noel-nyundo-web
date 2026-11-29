@@ -32,10 +32,10 @@ export function CoreValuesSection({
     >
       <PageContainer>
         <div className="text-center">
-          <h2 className="text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
+          <h2 className="font-poppins text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
             {title}
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
+          <p className="font-inter mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
             {description}
           </p>
         </div>
@@ -54,10 +54,10 @@ export function CoreValuesSection({
                 >
                   <Icon aria-hidden="true" size={24} />
                 </span>
-                <h3 className="mt-4 text-lg font-semibold text-school-navy sm:mt-6 sm:text-xl">
+                <h3 className="font-poppins mt-4 text-lg font-semibold text-school-navy sm:mt-6 sm:text-xl">
                   {value.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:mt-3">
+                <p className="font-inter mt-2 text-sm leading-relaxed text-slate-600 sm:mt-3">
                   {value.description}
                 </p>
               </article>

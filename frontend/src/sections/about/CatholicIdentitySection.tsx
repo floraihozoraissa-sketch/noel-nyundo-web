@@ -41,10 +41,10 @@ export function CatholicIdentitySection({
     >
       <PageContainer>
         <div className="text-center">
-          <h2 className="text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
+          <h2 className="font-poppins text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
             {title}
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
+          <p className="font-inter mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
             {description}
           </p>
         </div>
@@ -63,7 +63,7 @@ export function CatholicIdentitySection({
                 >
                   <Icon aria-hidden="true" size={20} />
                 </span>
-                <span className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-school-navy sm:mt-3 sm:text-xs">
+                <span className="mt-2 text-[10px] font-semibold tracking-wide text-school-navy sm:mt-3 sm:text-xs">
                   {value.label}
                 </span>
               </article>

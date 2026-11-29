@@ -27,10 +27,10 @@ export function FAQSection({
     >
       <PageContainer>
         <div className="text-center">
-          <h2 className="text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
+          <h2 className="font-poppins text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
             {title}
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
+          <p className="font-inter mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
             {description}
           </p>
         </div>
@@ -49,7 +49,7 @@ export function FAQSection({
                   onClick={() => setOpenIndex(openIndex === index ? null : index)}
                   className="w-full flex items-center justify-between gap-4 p-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-gold"
                 >
-                  <span className="text-base font-medium text-school-navy pr-8">
+                  <span className="font-poppins text-base font-medium text-school-navy pr-8">
                     {item.question}
                   </span>
                   <svg
@@ -69,7 +69,7 @@ export function FAQSection({
                   aria-label={item.question}
                   className={`overflow-hidden transition-all duration-200 ${openIndex === index ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'}`}
                 >
-                  <div className="px-5 pb-5 text-sm text-slate-600">
+                  <div className="font-inter px-5 pb-5 text-sm text-slate-600">
                     <div dangerouslySetInnerHTML={{ __html: item.answer }} />
                     {item.placeholder && (
                       <span className="mt-2 inline-block text-[10px] uppercase tracking-wide text-amber-600">

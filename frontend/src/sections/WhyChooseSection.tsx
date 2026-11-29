@@ -21,35 +21,37 @@ export function WhyChooseSection({
   return (
     <section
       aria-label="Why families choose us"
-      className="bg-school-bg/60 py-16 sm:py-20"
+      className="bg-school-bg-light py-16 sm:py-20"
     >
       <PageContainer>
         <div className="text-center">
-          <h2 className="text-3xl font-bold leading-tight text-school-navy sm:text-4xl lg:text-5xl">
+          <h2 className="font-poppins font-bold text-[40px] leading-[48px] text-school-navy-dark sm:text-[48px] sm:leading-[56px] mb-6">
             {title}
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-lg text-slate-600">
+          <p className="mx-auto mt-4 max-w-3xl font-inter text-[18px] leading-[28px] text-school-text-dark">
             {description}
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-2">
           {cards.map((card) => (
             <article
               key={card.title}
-              className="group relative overflow-hidden rounded-lg bg-white shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)]"
+              className="relative flex flex-col rounded-xl bg-white border border-slate-200 p-8 text-center shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)]"
             >
-              <SchoolImage
-                alt={card.title}
-                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                src={card.image}
-                wrapperClassName="aspect-[4/3]"
-              />
-              <div className="p-5">
-                <h3 className="text-lg font-semibold text-school-navy">
+              <div className="relative mb-6">
+                <SchoolImage
+                  alt={card.title}
+                  className="w-full h-[140px] object-cover rounded-lg"
+                  src={card.image}
+                  wrapperClassName="aspect-none"
+                />
+              </div>
+              <div className="flex-1">
+                <h3 className="font-poppins font-semibold text-[20px] leading-[28px] text-school-navy-dark mb-3">
                   {card.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                <p className="font-inter text-[18px] leading-[28px] text-school-text-dark">
                   {card.description}
                 </p>
               </div>

@@ -29,10 +29,10 @@ export function FacilitiesSection({
     >
       <PageContainer>
         <div className="text-center">
-          <h2 className="text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
+          <h2 className="font-poppins text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
             {title}
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
+          <p className="font-inter mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
             {description}
           </p>
         </div>
@@ -49,7 +49,7 @@ export function FacilitiesSection({
                 src={image.src}
               />
               <figcaption className="absolute inset-0 flex items-end bg-gradient-to-t from-school-navy/70 via-transparent to-transparent p-4">
-                <span className="text-sm font-medium text-white">
+                <span className="font-inter text-sm font-medium text-white">
                   {image.alt}
                 </span>
               </figcaption>

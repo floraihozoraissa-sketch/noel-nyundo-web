@@ -21,12 +21,12 @@ export function PillarsSection({
   return (
     <section
       aria-label="Our core pillars"
-      className="bg-school-navy py-16 text-white sm:py-20"
+      className="bg-school-bg-light py-16 sm:py-20"
     >
       <PageContainer>
         <div className="text-center">
-          <h2 className="text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">{title}</h2>
-          <p className="mx-auto mt-4 max-w-3xl text-lg text-white/85">
+          <h2 className="font-poppins font-bold text-[40px] leading-[48px] sm:text-[48px] sm:leading-[56px] text-school-navy-dark mb-6">{title}</h2>
+          <p className="mx-auto mt-4 max-w-3xl font-inter text-[18px] leading-[28px] text-school-text-dark">
             {description}
           </p>
         </div>
@@ -37,18 +37,18 @@ export function PillarsSection({
             return (
               <article
                 key={pillar.title}
-                className="flex flex-col items-center rounded-lg bg-white p-8 text-center shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)]"
+                className="flex flex-col items-center rounded-xl bg-white p-8 text-center shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)]"
               >
                 <span
-                  className="flex size-16 items-center justify-center rounded-full bg-school-gold/20 text-school-gold"
+                  className="flex size-16 items-center justify-center rounded-full bg-[#E3E9EF] text-school-gold mb-6"
                   aria-hidden="true"
                 >
-                  <Icon aria-hidden="true" size={32} />
+                  <Icon aria-hidden="true" size={56} />
                 </span>
-                <h3 className="mt-6 text-2xl font-semibold text-school-navy">
+                <h3 className="font-poppins font-semibold text-[32px] leading-[45px] text-school-text-dark">
                   {pillar.title}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-slate-600">
+                <p className="mt-3 font-inter text-[18px] leading-[28px] text-school-text-dark">
                   {pillar.description}
                 </p>
               </article>

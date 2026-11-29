@@ -21,12 +21,14 @@ export function AnnouncementsSection({
       className="bg-white py-16 sm:py-20"
     >
       <PageContainer>
-        <div className="flex items-end justify-between">
-          <h2 className="text-3xl font-bold leading-tight text-school-navy sm:text-4xl lg:text-5xl">
-            {title}
-          </h2>
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="font-poppins font-bold text-[40px] leading-[48px] sm:text-[48px] sm:leading-[56px] text-school-navy-dark mb-2">
+              {title}
+            </h2>
+          </div>
           <Link
-            className="hidden items-center gap-1 text-lg text-school-navy sm:inline-flex"
+            className="hidden items-center gap-1 sm:inline-flex text-school-navy-dark"
             to={viewAllTo}
           >
             {viewAllLabel}
@@ -51,7 +53,7 @@ export function AnnouncementsSection({
 
         <div className="mt-8 sm:hidden">
           <Link
-            className="inline-flex items-center gap-1 text-lg text-school-navy"
+            className="inline-flex items-center gap-1 text-school-navy-dark"
             to={viewAllTo}
           >
             {viewAllLabel}
