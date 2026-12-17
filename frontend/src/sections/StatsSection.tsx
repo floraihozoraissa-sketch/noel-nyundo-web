@@ -1,4 +1,4 @@
-import { Badge, Cross, Flag, Globe, GraduationCap, Trophy, Users, type LucideIcon } from 'lucide-react'
+import { Cross, Flag, Globe, GraduationCap, Shield, Trophy, Users, type LucideIcon } from 'lucide-react'
 import { PageContainer } from '../components/ui/PageContainer'
 
 type Stat = {
@@ -17,31 +17,35 @@ export function StatsSection({ stats }: StatsSectionProps) {
   return (
     <section
       aria-label="School statistics"
-      className="bg-school-navy relative z-10 -mt-20 py-12 sm:py-16"
+      className="relative z-10 -mt-20 bg-[#132B59] py-12 sm:py-16"
     >
-      <PageContainer>
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-1/2 hidden h-24 -translate-y-1/2 bg-white lg:block"
+      />
+      <PageContainer className="relative">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((stat) => {
             const Icon = stat.icon
             return (
               <div
                 key={stat.label}
-                className="relative flex flex-col items-center rounded-[16px] bg-white p-6 text-center shadow-[0_5.29px_15.86px_0px_rgba(0,0,0,0.08)]"
+                className="relative flex flex-col items-center rounded-xl bg-white px-4 py-6 text-center shadow-[0_5.29px_15.86px_0px_rgba(0,0,0,0.08)]"
               >
                 <span
-                  className="flex size-[91px] items-center justify-center rounded-full bg-[#E3E9EF] mb-6"
+                  className="mb-4 flex size-14 items-center justify-center rounded-full bg-[#EBF0F7] text-[#122B5B]"
                   aria-hidden="true"
                 >
-                  <Icon aria-hidden="true" size={36} />
+                  <Icon aria-hidden="true" size={28} />
                 </span>
-                <span className="font-poppins font-bold text-[42px] leading-[59px] text-school-navy-dark mb-1">
+                <span className="font-poppins mb-1 text-[28px] font-bold leading-8 text-[#122B5B]">
                   {stat.value}
                 </span>
-                <span className="font-inter text-sm leading-relaxed text-school-text-dark">
+                <span className="font-inter text-[13px] leading-snug text-[#4A5568]">
                   {stat.label}
                 </span>
                 {stat.unit && (
-                  <span className="mt-1 text-sm text-school-text-dark/70">{stat.unit}</span>
+                  <span className="font-inter mt-1 text-xs text-slate-500">{stat.unit}</span>
                 )}
               </div>
             )
@@ -52,4 +56,4 @@ export function StatsSection({ stats }: StatsSectionProps) {
   )
 }
 
-export { Badge, Cross, Flag, Globe, GraduationCap, Trophy, Users }
+export { Cross, Flag, Globe, GraduationCap, Shield, Trophy, Users }

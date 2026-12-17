@@ -41,11 +41,11 @@ export function SchoolLifeGallery({
           {images.map((image) => (
             <figure
               key={image.src}
-              className="relative overflow-hidden rounded-[11px] shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)]"
+              className="relative overflow-hidden shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)]"
             >
               <SchoolImage
                 alt={image.alt}
-                className="w-full h-[228px] object-cover rounded-[11px]"
+                className="w-full h-[228px] object-cover"
                 src={image.src}
                 wrapperClassName="aspect-none"
               />

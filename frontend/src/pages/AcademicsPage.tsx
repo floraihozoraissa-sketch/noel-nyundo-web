@@ -1,9 +1,7 @@
 import { AcademicsHero } from '../sections/academics/AcademicsHero'
 import { AcademicPhilosophySection } from '../sections/academics/AcademicPhilosophySection'
 import { StandardizedExcellenceSection } from '../sections/academics/StandardizedExcellenceSection'
-import { CurriculumSection } from '../sections/academics/CurriculumSection'
 import { SubjectsOfferedSection } from '../sections/academics/SubjectsOfferedSection'
-import { NesaResultsSection } from '../sections/academics/NesaResultsSection'
 import { AlumniTestimonialSection } from '../sections/academics/AlumniTestimonial'
 import { LearningFacilitiesSection } from '../sections/academics/LearningFacilitiesSection'
 import { BeyondClassroomSection } from '../sections/academics/BeyondClassroomSection'
@@ -23,7 +21,6 @@ import {
   continuousAssessment,
   gradeLevels,
   learningFacilities,
-  nesaResults,
   promotions,
   standardizedExcellence,
   subjects,
@@ -34,19 +31,19 @@ export function AcademicsPage() {
     <div>
       <AcademicsHero {...academicsHero} />
       <AcademicPhilosophySection {...academicPhilosophy} />
-      <StandardizedExcellenceSection {...standardizedExcellence} />
-      <CurriculumSection
-        title="Curriculum"
+      <StandardizedExcellenceSection
+        title={standardizedExcellence.title}
+        description={standardizedExcellence.description}
+        highlightsTitle={standardizedExcellence.imageCaption}
         highlights={curriculumHighlights}
-        gradeLevels={gradeLevels}
         continuousAssessment={continuousAssessment}
+        gradeLevels={gradeLevels}
       />
       <SubjectsOfferedSection
         title="Subjects Offered"
         description="A comprehensive range of core and elective subjects designed for a well-rounded education."
         subjects={subjects}
       />
-      <NesaResultsSection {...nesaResults} />
       <PromotionsSection {...promotions} />
       <AlumniSection {...alumniSection} />
       <AlumniTestimonialSection {...alumniTestimonial} />

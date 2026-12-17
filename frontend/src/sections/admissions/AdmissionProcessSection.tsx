@@ -6,6 +6,7 @@ type Step = {
   title: string
   description: string
   icon: string
+  placeholder?: boolean
 }
 
 type AdmissionProcessProps = {
@@ -61,34 +62,41 @@ export function AdmissionProcessSection({
     >
       <PageContainer>
         <div className="text-center">
-          <h2 className="text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
+          <h2 className="font-poppins text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
             {title}
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
+          <p className="font-inter mx-auto mt-4 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
             {description}
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
-          {steps.map((step) => (
+        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-5">
+          {steps.map((step, index) => (
             <article
               key={step.number}
-              className="flex flex-col items-center text-center"
+              className={`flex h-full flex-col items-center rounded-lg border border-school-border bg-school-bg/60 px-5 py-8 text-center ${
+                index === steps.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
+              }`}
             >
               <div className="relative mb-6">
-                <div className="size-16 flex items-center justify-center rounded-full bg-school-gold/10 text-school-gold">
+                <div className="flex size-16 items-center justify-center rounded-full bg-school-gold/10 text-school-gold">
                   {iconMap[step.icon] ?? iconMap.search}
                 </div>
-                <span className="absolute -top-2 -right-2 size-8 flex items-center justify-center rounded-full bg-school-gold text-white text-sm font-bold">
+                <span className="font-poppins absolute -top-2 -right-2 flex size-8 items-center justify-center rounded-full bg-school-gold text-sm font-bold text-school-navy">
                   {step.number}
                 </span>
               </div>
-              <h3 className="text-lg font-semibold text-school-navy">
+              <h3 className="font-poppins text-lg font-semibold text-school-navy">
                 {step.title}
               </h3>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="font-inter mt-2 text-sm leading-relaxed text-slate-600">
                 {step.description}
               </p>
+              {step.placeholder && (
+                <span className="font-inter mt-4 inline-block text-[10px] uppercase tracking-wide text-amber-600">
+                  Unverified placeholder
+                </span>
+              )}
             </article>
           ))}
         </div>

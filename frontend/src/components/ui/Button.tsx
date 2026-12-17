@@ -1,14 +1,27 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { Link } from 'react-router'
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'outline'
+/**
+ * Variants (from the Figma design system):
+ * - primary      gold fill, white text          (main CTAs: Apply, Apply Now)
+ * - secondary    navy fill, white text          (Figma "Primary" button)
+ * - outline      navy border, dark text         (Figma "Secondary" button)
+ * - outlineLight 1.2px white border, white text (use on navy / photo backgrounds)
+ * - ghost        text only
+ *
+ * Sizes:
+ * - sm, md, lg   general use
+ * - hero         263×68, Inter Medium 20px (hero and CTA banner buttons)
+ */
+type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'outlineLight' | 'ghost'
+type ButtonSize = 'sm' | 'md' | 'lg' | 'hero'
 
 type ButtonBaseProps = {
   children: ReactNode
   className?: string
   disabled?: boolean
   variant?: ButtonVariant
-  size?: 'sm' | 'md' | 'lg'
+  size?: ButtonSize
 }
 
 type ButtonProps = ButtonBaseProps &
@@ -18,72 +31,77 @@ type ButtonProps = ButtonBaseProps &
         to?: undefined
         type?: ButtonHTMLAttributes<HTMLButtonElement>['type']
         onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void
-        disabled?: boolean
       }
   )
 
 const baseButtonStyles =
-  'inline-flex items-center justify-center rounded-md transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:cursor-not-allowed font-poppins font-semibold text-button'
+  'inline-flex items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed aria-disabled:cursor-not-allowed text-button'
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-school-gold text-school-navy hover:bg-school-gold-light focus-visible:outline-school-gold disabled:bg-slate-300',
+    'bg-school-gold text-white hover:bg-school-gold-dark focus-visible:outline-school-gold disabled:bg-school-border/50 disabled:text-school-text-secondary aria-disabled:bg-school-border/50 aria-disabled:text-school-text-secondary',
   secondary:
-    'bg-school-navy text-white hover:bg-school-navy-dark focus-visible:outline-school-navy disabled:bg-slate-300',
-  ghost:
-    'bg-transparent text-school-navy hover:bg-slate-100 focus-visible:outline-school-navy',
+    'bg-school-navy text-white hover:bg-school-text-dark active:bg-school-text-secondary focus-visible:outline-school-navy disabled:bg-school-border/50 disabled:text-school-text-secondary aria-disabled:bg-school-border/50 aria-disabled:text-school-text-secondary',
   outline:
-    'border-2 border-school-navy bg-transparent text-school-navy hover:bg-school-navy hover:text-white focus-visible:outline-school-navy',
+    'border border-school-navy bg-transparent text-school-text-dark hover:bg-school-navy hover:text-white focus-visible:outline-school-navy disabled:border-school-border disabled:text-school-text-secondary aria-disabled:border-school-border aria-disabled:text-school-text-secondary',
+  outlineLight:
+    'border-[1.2px] border-white bg-transparent text-white hover:bg-white hover:text-school-navy focus-visible:outline-white',
+  ghost:
+    'bg-transparent text-school-navy hover:bg-school-border/30 focus-visible:outline-school-navy disabled:text-school-border aria-disabled:text-school-border',
 }
 
-const sizeStyles: Record<'sm' | 'md' | 'lg', string> = {
-  sm: 'min-h-8 px-3 py-1.5 text-xs',
-  md: 'min-h-10 px-4 py-2 text-sm',
-  lg: 'min-h-12 px-6 py-3 text-base',
+const sizeStyles: Record<ButtonSize, string> = {
+  sm: 'min-h-10 px-4 text-sm',
+  md: 'min-h-12 px-6 text-base',
+  lg: 'min-h-14 px-8 text-base',
+  hero: 'min-h-14 px-8 text-lg sm:min-h-[68px] sm:min-w-[263px] sm:px-10 font-body font-medium tracking-[0.02em] sm:text-xl',
 }
 
 export function Button(props: ButtonProps) {
   const {
+    children,
     disabled = false,
     className = '',
     variant = 'primary',
     size = 'md',
-    onClick,
     to,
-    ...rest
+    onClick,
   } = props
-  const classes = `${baseButtonStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`.trim()
-  const isLink = typeof to === 'string'
 
-  if (isLink) {
+  const classes =
+    `${baseButtonStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`.trim()
+
+  if (typeof to === 'string') {
+    const handleClick = onClick as
+      | ((e: React.MouseEvent<HTMLAnchorElement>) => void)
+      | undefined
+
     return (
       <Link
         className={classes}
-        to={to as string}
+        to={to}
         onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
           if (disabled) e.preventDefault()
-          else onClick?.(e)
+          else handleClick?.(e)
         }}
-        aria-disabled={disabled}
+        aria-disabled={disabled || undefined}
         tabIndex={disabled ? -1 : undefined}
-        {...rest}
       >
-        {props.children}
+        {children}
       </Link>
     )
   }
 
-  const buttonType = (rest as { type?: ButtonHTMLAttributes<HTMLButtonElement>['type'] }).type ?? 'button'
+  const buttonType = (props as { type?: ButtonHTMLAttributes<HTMLButtonElement>['type'] }).type ?? 'button'
 
   return (
     <button
       className={classes}
-      onClick={onClick}
+      onClick={onClick as ((e: React.MouseEvent<HTMLButtonElement>) => void) | undefined}
       type={buttonType}
       disabled={disabled}
-      {...rest}
     >
-      {props.children}
+      {children}
     </button>
   )
 }

@@ -5,6 +5,9 @@ type PageContainerProps = {
   className?: string
 } & HTMLAttributes<HTMLDivElement>
 
+/**
+ * Figma content area: 1440px frame with 42px side margins (1356px content).
+ */
 export function PageContainer({
   children,
   className = '',
@@ -12,7 +15,7 @@ export function PageContainer({
 }: PageContainerProps) {
   return (
     <div
-      className={`mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 ${className}`.trim()}
+      className={`mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-[42px] ${className}`.trim()}
       {...props}
     >
       {children}

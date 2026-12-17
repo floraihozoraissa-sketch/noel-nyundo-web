@@ -1,4 +1,17 @@
 import type { InputHTMLAttributes, TextareaHTMLAttributes, SelectHTMLAttributes, LabelHTMLAttributes } from 'react'
+import { ChevronDown } from 'lucide-react'
+
+/*
+  Figma form fields: 1px #b8bbbf border, radius 8, Inter 14 text,
+  #64748b placeholder, darker #1e293b border when active, #dc2626 for errors.
+*/
+const fieldBase =
+  'w-full rounded-md border bg-white px-4 py-2.5 font-inter text-sm text-school-text-dark placeholder:text-school-text-secondary transition-colors focus:outline-2 focus:outline-offset-2 disabled:cursor-not-allowed disabled:bg-school-border/50 disabled:text-school-text-secondary'
+
+const fieldState = (error?: string) =>
+  error
+    ? 'border-error focus:outline-error'
+    : 'border-school-field focus:border-school-text-dark focus:outline-school-text-dark'
 
 type LabelProps = LabelHTMLAttributes<HTMLLabelElement> & {
   children: React.ReactNode
@@ -9,7 +22,7 @@ export function Label({ children, htmlFor, className = '', ...props }: LabelProp
   return (
     <label
       htmlFor={htmlFor}
-      className={`block text-sm font-medium text-school-navy mb-1.5 ${className}`.trim()}
+      className={`mb-1.5 block font-inter text-sm font-medium text-school-text-dark ${className}`.trim()}
       {...props}
     >
       {children}
@@ -33,22 +46,18 @@ export function Input({ label, error, hint, id, className = '', ...props }: Inpu
       <Label htmlFor={inputId}>{label}</Label>
       <input
         id={inputId}
-        className={`w-full rounded-md border px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-2 focus:outline-offset-2 ${
-          error
-            ? 'border-red-500 focus:outline-red-500'
-            : 'border-slate-300 focus:outline-school-gold'
-        } ${className}`.trim()}
+        className={`${fieldBase} ${fieldState(error)} ${className}`.trim()}
         aria-invalid={error ? 'true' : 'false'}
         aria-describedby={error ? errorId : hint ? hintId : undefined}
         {...props}
       />
       {error && (
-        <p id={errorId} className="mt-1.5 text-sm text-red-600" role="alert">
+        <p id={errorId} className="mt-1.5 font-inter text-sm font-medium text-error" role="alert">
           {error}
         </p>
       )}
       {hint && !error && (
-        <p id={hintId} className="mt-1.5 text-sm text-slate-500">
+        <p id={hintId} className="mt-1.5 font-inter text-sm text-school-text-secondary">
           {hint}
         </p>
       )}
@@ -72,22 +81,18 @@ export function Textarea({ label, error, hint, id, className = '', ...props }: T
       <Label htmlFor={inputId}>{label}</Label>
       <textarea
         id={inputId}
-        className={`w-full rounded-md border px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:outline-2 focus:outline-offset-2 resize-y min-h-[100px] ${
-          error
-            ? 'border-red-500 focus:outline-red-500'
-            : 'border-slate-300 focus:outline-school-gold'
-        } ${className}`.trim()}
+        className={`${fieldBase} ${fieldState(error)} min-h-[100px] resize-y ${className}`.trim()}
         aria-invalid={error ? 'true' : 'false'}
         aria-describedby={error ? errorId : hint ? hintId : undefined}
         {...props}
       />
       {error && (
-        <p id={errorId} className="mt-1.5 text-sm text-red-600" role="alert">
+        <p id={errorId} className="mt-1.5 font-inter text-sm font-medium text-error" role="alert">
           {error}
         </p>
       )}
       {hint && !error && (
-        <p id={hintId} className="mt-1.5 text-sm text-slate-500">
+        <p id={hintId} className="mt-1.5 font-inter text-sm text-school-text-secondary">
           {hint}
         </p>
       )}
@@ -110,31 +115,33 @@ export function Select({ label, error, hint, options, id, className = '', ...pro
   return (
     <div className="w-full">
       <Label htmlFor={selectId}>{label}</Label>
-      <select
-        id={selectId}
-        className={`w-full rounded-md border px-3 py-2.5 text-sm text-slate-900 bg-white transition-colors focus:outline-2 focus:outline-offset-2 appearance-none ${
-          error
-            ? 'border-red-500 focus:outline-red-500'
-            : 'border-slate-300 focus:outline-school-gold'
-        } ${className}`.trim()}
-        aria-invalid={error ? 'true' : 'false'}
-        aria-describedby={error ? errorId : hint ? hintId : undefined}
-        {...props}
-      >
-        <option value="">Select...</option>
-        {options.map((opt) => (
-          <option key={opt.value} value={opt.value}>
-            {opt.label}
-          </option>
-        ))}
-      </select>
+      <div className="relative">
+        <select
+          id={selectId}
+          className={`${fieldBase} ${fieldState(error)} appearance-none pr-10 ${className}`.trim()}
+          aria-invalid={error ? 'true' : 'false'}
+          aria-describedby={error ? errorId : hint ? hintId : undefined}
+          {...props}
+        >
+          <option value="">Select...</option>
+          {options.map((opt) => (
+            <option key={opt.value} value={opt.value}>
+              {opt.label}
+            </option>
+          ))}
+        </select>
+        <ChevronDown
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-school-text-secondary"
+        />
+      </div>
       {error && (
-        <p id={errorId} className="mt-1.5 text-sm text-red-600" role="alert">
+        <p id={errorId} className="mt-1.5 font-inter text-sm font-medium text-error" role="alert">
           {error}
         </p>
       )}
       {hint && !error && (
-        <p id={hintId} className="mt-1.5 text-sm text-slate-500">
+        <p id={hintId} className="mt-1.5 font-inter text-sm text-school-text-secondary">
           {hint}
         </p>
       )}
@@ -198,7 +205,7 @@ export function FileUpload({ label, accept, maxSizeMB, multiple = false, value, 
 
   return (
     <div className="w-full">
-      <Label htmlFor={inputId}>{label} {required && <span className="text-red-500" aria-hidden="true">*</span>}</Label>
+      <Label htmlFor={inputId}>{label} {required && <span className="text-error" aria-hidden="true">*</span>}</Label>
       <div className="mt-1">
         <input
           id={inputId}
@@ -213,17 +220,17 @@ export function FileUpload({ label, accept, maxSizeMB, multiple = false, value, 
         <button
           type="button"
           onClick={() => document.getElementById(inputId)?.click()}
-          className={`w-full flex items-center justify-center gap-3 rounded-md border-2 border-dashed p-4 text-center transition-colors ${
+          className={`flex w-full items-center justify-center gap-3 rounded-md border-2 border-dashed p-4 text-center transition-colors ${
             error
-              ? 'border-red-500 bg-red-50 text-red-700'
-              : 'border-slate-300 hover:border-school-gold hover:bg-school-gold/5'
+              ? 'border-error bg-error/5 text-error'
+              : 'border-school-field hover:border-school-gold hover:bg-school-gold/5'
           }`}
           aria-label={`Upload ${label}`}
         >
           <svg className="size-8 flex-shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 16v1a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          <span className="text-sm text-slate-600">
+          <span className="font-inter text-sm text-school-text-secondary">
             {value.length > 0
               ? `${value.length} file${value.length > 1 ? 's' : ''} selected`
               : 'Click to upload or drag and drop'}
@@ -234,22 +241,22 @@ export function FileUpload({ label, accept, maxSizeMB, multiple = false, value, 
       {value.length > 0 && (
         <ul className="mt-3 space-y-2" role="list" aria-label="Selected files">
           {value.map((file, index) => (
-            <li key={`${file.name}-${index}`} className="flex items-center justify-between rounded-md bg-slate-50 p-2.5">
-              <div className="flex items-center gap-2 min-w-0 flex-1">
-                <svg className="size-5 text-slate-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <li key={`${file.name}-${index}`} className="flex items-center justify-between rounded-md bg-school-bg-light p-2.5">
+              <div className="flex min-w-0 flex-1 items-center gap-2">
+                <svg className="size-5 flex-shrink-0 text-school-text-secondary" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                   <path d="M14 2v6h6" />
                   <path d="M16 13H8" />
                   <path d="M16 17H8" />
                   <path d="M10 9H8" />
                 </svg>
-                <span className="text-sm text-slate-700 truncate">{file.name}</span>
-                <span className="text-xs text-slate-500">{(file.size / 1024).toFixed(1)} KB</span>
+                <span className="truncate font-inter text-sm text-school-text-dark">{file.name}</span>
+                <span className="font-inter text-xs text-school-text-secondary">{(file.size / 1024).toFixed(1)} KB</span>
               </div>
               <button
                 type="button"
                 onClick={() => removeFile(index)}
-                className="text-red-500 hover:text-red-700 text-sm font-medium"
+                className="text-sm font-medium text-error hover:underline"
                 aria-label={`Remove ${file.name}`}
               >
                 Remove
@@ -260,12 +267,12 @@ export function FileUpload({ label, accept, maxSizeMB, multiple = false, value, 
       )}
 
       {error && (
-        <p id={errorId} className="mt-1.5 text-sm text-red-600" role="alert">
+        <p id={errorId} className="mt-1.5 font-inter text-sm font-medium text-error" role="alert">
           {error}
         </p>
       )}
       {hint && !error && (
-        <p id={hintId} className="mt-1.5 text-sm text-slate-500">
+        <p id={hintId} className="mt-1.5 font-inter text-sm text-school-text-secondary">
           {hint}
         </p>
       )}
@@ -282,7 +289,7 @@ type FieldsetProps = {
 export function Fieldset({ children, legend, className = '' }: FieldsetProps) {
   return (
     <fieldset className={`${className}`.trim()}>
-      <legend className="text-lg font-semibold text-school-navy mb-4 pb-2 border-b border-slate-200">
+      <legend className="mb-4 border-b border-school-line pb-2 font-poppins text-lg font-semibold text-school-navy-dark">
         {legend}
       </legend>
       <div className="space-y-4">{children}</div>

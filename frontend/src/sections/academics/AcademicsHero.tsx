@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import { PageContainer } from '../../components/ui/PageContainer'
 
 type AcademicsHeroProps = {
@@ -22,36 +23,39 @@ export function AcademicsHero({
       aria-label="Academics hero"
       className="relative isolate overflow-hidden text-white"
       style={{
-        backgroundImage: `linear-gradient(225deg, rgba(51, 61, 78, 0.05) 0%, rgba(7, 36, 84, 1) 44%), url(${bgImage})`,
+        backgroundImage: `linear-gradient(to right, #08244B 0%, #08244B 50%, rgba(7, 36, 84, 0.72) 68%, rgba(7, 36, 84, 0.35) 100%), url(${bgImage})`,
         backgroundSize: 'cover',
         backgroundPosition: 'center',
       }}
     >
-      <div className="absolute inset-0 bg-school-navy/60" aria-hidden="true" />
+      <div
+        className="absolute inset-0 bg-school-navy/50 lg:hidden"
+        aria-hidden="true"
+      />
       <div className="relative">
-        <PageContainer className="flex min-h-[340px] flex-col justify-center gap-8 py-20 sm:min-h-[400px] sm:py-24 lg:min-h-[603px] lg:py-28">
-          <span className="inline-flex w-fit items-center rounded-md bg-school-gold px-5 py-2 text-sm font-semibold uppercase tracking-wide text-school-navy">
+        <PageContainer className="flex min-h-[420px] flex-col justify-center gap-6 py-16 sm:min-h-[520px] sm:py-20 lg:min-h-[603px] lg:py-28">
+          <span className="inline-flex w-fit items-center rounded-full border border-white/40 bg-transparent px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-white">
             {badge}
           </span>
-          <h1 className="whitespace-pre-line text-[clamp(1.75rem,5vw,4rem)] font-bold leading-tight tracking-tight">
+          <h1 className="whitespace-pre-line font-poppins text-[clamp(1.75rem,5vw,4rem)] font-bold leading-[1.1] tracking-tight">
             {title}
           </h1>
-          <p className="max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">
+          <p className="max-w-2xl font-inter text-base leading-relaxed text-[#E2E8F0]/90 sm:text-lg">
             {description}
           </p>
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              className="inline-flex min-h-[68px] items-center justify-center rounded-md bg-school-gold px-8 py-3.5 text-base font-semibold text-school-navy transition-colors hover:bg-school-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-gold"
-              href={primaryCta.to}
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <Link
+              className="inline-flex min-h-[68px] items-center justify-center rounded-md bg-[#EAB308] px-8 py-3.5 text-base font-medium text-[#0A2540] transition-colors hover:bg-[#DCA018] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EAB308]"
+              to={primaryCta.to}
             >
               {primaryCta.label}
-            </a>
-            <a
-              className="inline-flex min-h-[68px] items-center justify-center rounded-md border-2 border-white/85 bg-transparent px-8 py-3.5 text-base font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              href={secondaryCta.to}
+            </Link>
+            <Link
+              className="inline-flex min-h-[68px] items-center justify-center rounded-md border border-white/80 bg-transparent px-8 py-3.5 text-base font-medium text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              to={secondaryCta.to}
             >
               {secondaryCta.label}
-            </a>
+            </Link>
           </div>
         </PageContainer>
       </div>

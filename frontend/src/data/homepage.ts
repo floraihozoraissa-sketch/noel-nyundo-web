@@ -1,9 +1,9 @@
 import {
-  Badge,
   Cross,
   Flag,
   Globe,
   GraduationCap,
+  Shield,
   Trophy,
   Users,
   type LucideIcon,
@@ -23,8 +23,8 @@ export const hero = {
   bgImage: '/images/home/hero_image.jpg',
 }
 
-// Statistics shown on the dark navy strip below the hero.
-// All figures are UNVERIFIED placeholders pending official data.
+// Statistics shown on the dark navy strip below the hero, in Figma order.
+// Figures remain UNVERIFIED placeholders pending official data (except years).
 export const statistics = [
   {
     icon: Users,
@@ -34,24 +34,24 @@ export const statistics = [
     placeholder: true,
   },
   {
+    icon: Shield,
+    value: '5+',
+    label: 'Years of Excellence',
+    placeholder: false,
+  },
+  {
     icon: GraduationCap,
     value: '—',
-    label: 'Pass Rate',
+    label: 'PLE Pass Rate',
     unit: 'Data pending',
     placeholder: true,
   },
   {
     icon: Globe,
     value: '—',
-    label: 'Alumni',
+    label: 'Alumni Worldwide',
     unit: 'Data pending',
     placeholder: true,
-  },
-  {
-    icon: Badge,
-    value: '5+',
-    label: 'Years of Existence',
-    placeholder: false,
   },
 ]
 
@@ -60,9 +60,9 @@ export const principalMessage = {
   name: 'Monseigneur Anaclet MWUMVANEZA',
   title: 'Bishop and Legal Representative of the Diocese of Nyundo',
   body: [
-    'Centre Scolaire Noël Nyundo was founded to meet the needs of parents in the surrounding area for a school providing quality education.',
-    'Our mission is to contribute to national and regional development by providing quality education at nursery, primary and secondary levels, in a Christian orientation.',
-    'We aim for excellence in intellectual formation and education of conscience, integrating the physical, affective, intellectual, moral and spiritual dimensions of each student.',
+    'Welcome to C.S Noel Nyundo. Our institution stands as a beacon of rigor and spiritual growth. We believe that education is not merely the acquisition of knowledge, but the formation of character.',
+    'Inspired by our motto: Faith, Excellence, Patriotism, we strive to create an environment where every student feels valued and prepared to contribute meaningfully to our nation.',
+    'I invite you to explore our campus and discover the transformative journey that awaits your child here at Nyundo.',
   ],
   cta: { label: 'Read Full Message', to: '/about' },
   image: '/images/about/founder.jpg',
@@ -75,16 +75,19 @@ export const pillars = [
     icon: Cross,
     title: 'Faith',
     description: 'Deepening spiritual roots through Catholic traditions and daily prayer.',
+    link: { label: 'Learn More', to: '/about' },
   },
   {
     icon: Trophy,
     title: 'Excellence',
     description: 'Striving for the highest score in academics, sports and arts.',
+    link: { label: 'Learn More', to: '/about' },
   },
   {
     icon: Flag,
     title: 'Patriotism',
     description: 'Cultivating a sense of duty and love for our country.',
+    link: { label: 'Learn More', to: '/about' },
   },
 ]
 

@@ -4,27 +4,34 @@
 // Founding date: 10 December 2019. Legal representative: Monseigneur Anaclet MWUMVANEZA.
 
 export const aboutHero = {
+  badge: 'SINCE 2019',
   title: 'About C. S Noël Nyundo',
   subtitle: 'Growing Faith, Knowledge, and Responsible Citizens for Rwanda.',
   bgImage: '/images/about/hero_image.jpg',
+  badgePlaceholder: false,
 }
 
-// Heritage block.
-// Verified information from Statut du Centre Scolaire Noël Nyundo (December 2019).
-// Founding date: 10 December 2019. Legal representative: Monseigneur Anaclet MWUMVANEZA.
+// Heritage block ("A Legacy of Excellence").
 //
-// NOTE: Figma reference shows "SINCE 2016" and "11+ YEARS OF HISTORY" but these
-// conflict with the verified 2019 founding date and "5+ YEARS OF EXISTENCE".
-// Staff verification is required before publishing either set of figures.
-// Only verified figures are used below.
+// NOTE: The Figma reference shows "SINCE 2016" as the hero badge and
+// "11+ YEARS OF HISTORY" as the stat card. These conflict with the verified
+// founding date of 10 December 2019 ("5+ YEARS OF EXISTENCE"). Staff
+// verification is required before publishing either set of figures.
+//
+// Verified figures are used for the timeline body text (founding by
+// Monseigneur Anaclet MWUMVANEZA, Catholic Diocese of Nyundo). The hero
+// badge and stat card figures match Figma but are flagged unverified.
 
 export const heritage = {
-  badge: 'FOUNDED IN 2019',
+  badge: 'Our Heritage',
   heading: 'A Legacy of Excellence',
-  foundingYearLabel: 'FOUNDED IN',
-  yearsOfHistory: '5+',
-  yearsOfHistoryLabel: 'YEARS OF EXISTENCE',
-  title: 'A Legacy of Excellence',
+  image: '/images/gallery/graduation2.jpg',
+  imageAlt: 'Graduating students in caps and gowns',
+  statCard: {
+    number: '5+',
+    label: 'YEARS OF HISTORY',
+    placeholder: false,
+  },
   timeline: [
     {
       heading: 'Our Beginning',

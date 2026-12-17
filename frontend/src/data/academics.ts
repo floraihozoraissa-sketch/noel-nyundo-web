@@ -9,7 +9,7 @@ export const academicsHero = {
   title: 'Nurturing Minds,\nShaping Futures.',
   description:
     'At C.S Noël Nyundo, we combine rigorous national curriculum standards with holistic personal development, ensuring every student reaches their full potential.',
-  primaryCta: { label: 'View Curriculum', to: '/academics' },
+  primaryCta: { label: 'View Curriculum', to: '#curriculum' },
   secondaryCta: { label: 'Download Prospectus', to: '#downloads' },
   bgImage: '/images/academics/hero_image.jpg',
 }
@@ -20,19 +20,19 @@ export const academicPhilosophy = {
     'We believe in a balanced approach to education that prioritizes critical thinking, ethical grounding, and practical application.',
   pillars: [
     {
-      icon: 'brain',
+      icon: 'lightbulb',
       title: 'Critical Inquiry',
       description:
         'Encouraging students to question, analyze and synthesize rather than mere rote memorization',
     },
     {
-      icon: 'users',
+      icon: 'cog',
       title: 'Holistic Development',
       description:
         'Integrating physical, emotional, and spiritual growth with academic rigor for a complete human experience.',
     },
     {
-      icon: 'handshake',
+      icon: 'users',
       title: 'Collaborative Learning',
       description:
         'Fostering teamwork and communication skills through peer-to-peer engagement and community projects.',
@@ -45,7 +45,6 @@ export const standardizedExcellence = {
   title: 'Standardized Excellence',
   description:
     'Our curriculum follows the Rwanda National Curriculum Framework, enhanced by internal enrichment programs that prepare students for global challenges.',
-  image: '/images/academics/hero_image.jpg',
   imageCaption: 'Curriculum Highlights',
 }
 
@@ -91,28 +90,18 @@ export const continuousAssessment =
 // Subject list is taken from the approved design copy.
 export const subjects = [
   'MATHEMATICS',
-  'ENGLISH LANGUAGE',
-  'SCIENCE & TECH',
-  'SOCIAL STUDIES',
+  'ENGLISH',
+  'SET',
+  'SRS',
   'KINYARWANDA',
-  'RELIGIOUS EDUCATION',
-  'CREATIVE ARTS',
-  'PHYSICAL EDUCATION',
+  'FRENCH',
+  'RELIGION',
+  'LITERATURE',
+  'DEBATE',
+  'ICT',
+  'FINE ARTS',
+  'MUSIC',
 ]
-
-// NESA Examination Results.
-// All figures are UNVERIFIED placeholders.
-export const nesaResults = {
-  title: 'NESA Examination Results',
-  description:
-    'C.S Noël Nyundo consistently achieves exceptional results in National Primary Leaving Examination, reflecting our commitment to academic rigor.',
-  stats: [
-    { value: '100%', label: 'PLE Pass Rate', placeholder: true },
-    { value: '50%', label: 'Grade A', placeholder: true },
-  ],
-  trendTitle: '5-Year Performance Trend',
-  trendPlaceholder: true,
-}
 
 // Alumni testimonial.
 // Name and achievements are placeholders and must be confirmed.

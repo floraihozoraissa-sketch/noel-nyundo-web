@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { PageContainer } from '../components/ui/PageContainer'
-import { SectionHeading } from '../components/ui/SectionHeading'
+import { SectionHeader } from '../components/ui/SectionHeading'
 
 export function PrivacyPage() {
   const lastUpdated = new Date().toLocaleDateString('en-GB', {
@@ -13,7 +13,7 @@ export function PrivacyPage() {
     <div>
       <section aria-label="Privacy policy header" className="bg-school-bg/60 py-12 sm:py-16">
         <PageContainer>
-          <SectionHeading
+          <SectionHeader
             title="Privacy Policy"
             description="This policy explains how C.S. Noël Nyundo School handles information collected through this website, including our admissions and contact forms. Please read it carefully."
           />

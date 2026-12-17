@@ -18,6 +18,34 @@ const iconMap: Record<string, LucideIcon> = {
   eye: Eye,
 }
 
+type StatementCardProps = {
+  statement: Statement
+  Icon: LucideIcon
+}
+
+function StatementCard({ statement, Icon }: StatementCardProps) {
+  return (
+    <article className="flex h-full flex-col rounded-xl bg-white p-8 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_12px_32px_-12px_rgba(15,23,42,0.12)] sm:p-10">
+      <Icon
+        aria-hidden="true"
+        className="size-9 text-[#0A2540]"
+        strokeWidth={1.75}
+      />
+      <h3 className="font-poppins mt-5 text-lg font-bold uppercase tracking-[0.14em] text-[#0A2540] sm:mt-6 sm:text-xl">
+        {statement.label}
+      </h3>
+      <p className="font-inter mt-4 flex-1 text-base leading-relaxed text-[#475569] sm:mt-5">
+        {statement.text}
+      </p>
+      {statement.placeholder && (
+        <span className="mt-3 inline-block text-[10px] uppercase tracking-wide text-amber-600">
+          Unverified placeholder
+        </span>
+      )}
+    </article>
+  )
+}
+
 export function MissionVisionSection({ mission, vision }: MissionVisionProps) {
   const MissionIcon = iconMap[mission.icon] ?? Target
   const VisionIcon = iconMap[vision.icon] ?? Eye
@@ -25,54 +53,12 @@ export function MissionVisionSection({ mission, vision }: MissionVisionProps) {
   return (
     <section
       aria-label="Mission and vision"
-      className="bg-school-navy py-12 text-white sm:py-16"
+      className="border-t border-[#E2E8F0] bg-white"
     >
-      <PageContainer>
-        <div className="text-center mb-10">
-          <h2 className="font-poppins font-bold text-[clamp(1.5rem,4vw,2.5rem)] leading-tight text-white mb-4">
-            Our Mission and Our Vision
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          <article className="rounded-lg bg-white/5 p-6 shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)] sm:p-8">
-            <span
-              className="flex size-12 items-center justify-center rounded-full bg-school-gold/20 text-school-gold sm:size-14"
-              aria-hidden="true"
-            >
-              <MissionIcon aria-hidden="true" size={24} />
-            </span>
-            <h3 className="font-poppins mt-4 text-lg font-semibold uppercase tracking-wide text-school-gold sm:mt-5 sm:text-xl">
-              {mission.label}
-            </h3>
-            <p className="font-inter mt-2 text-sm leading-relaxed text-white/85 sm:mt-3 sm:text-base">
-              {mission.text}
-            </p>
-            {mission.placeholder && (
-              <span className="mt-3 inline-block text-[10px] uppercase tracking-wide text-white/40">
-                Unverified placeholder
-              </span>
-            )}
-          </article>
-
-          <article className="rounded-lg bg-white/5 p-6 shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)] sm:p-8">
-            <span
-              className="flex size-12 items-center justify-center rounded-full bg-school-gold/20 text-school-gold sm:size-14"
-              aria-hidden="true"
-            >
-              <VisionIcon aria-hidden="true" size={24} />
-            </span>
-            <h3 className="font-poppins mt-4 text-lg font-semibold uppercase tracking-wide text-school-gold sm:mt-5 sm:text-xl">
-              {vision.label}
-            </h3>
-            <p className="font-inter mt-2 text-sm leading-relaxed text-white/85 sm:mt-3 sm:text-base">
-              {vision.text}
-            </p>
-            {vision.placeholder && (
-              <span className="mt-3 inline-block text-[10px] uppercase tracking-wide text-white/40">
-                Unverified placeholder
-              </span>
-            )}
-          </article>
+      <PageContainer className="py-12 sm:py-16">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
+          <StatementCard statement={mission} Icon={MissionIcon} />
+          <StatementCard statement={vision} Icon={VisionIcon} />
         </div>
       </PageContainer>
     </section>

@@ -80,7 +80,7 @@ export function GalleryGrid({
             {filteredPhotos.map((photo, index) => (
               <button
                 aria-label={`Open image: ${photo.alt}`}
-                className="group relative overflow-hidden rounded-lg shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)] transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-gold"
+                className="group relative overflow-hidden shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)] transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-gold"
                 key={photo.id}
                 onClick={() => setActiveIndex(index)}
                 role="listitem"

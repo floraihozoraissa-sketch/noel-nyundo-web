@@ -11,6 +11,12 @@ export type Announcement = {
   placeholder?: boolean
 }
 
+/**
+ * Figma announcement card (426×400 on desktop):
+ * badge → title → body → footer row (date left, "Read More" right).
+ * `tagColor` is a Tailwind background class, e.g. "bg-school-navy-dark",
+ * "bg-school-gold", "bg-school-green", "bg-school-blue".
+ */
 export function AnnouncementCard({
   tag,
   tagColor,
@@ -21,25 +27,25 @@ export function AnnouncementCard({
   placeholder,
 }: Announcement) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl bg-white border border-slate-200 shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)]">
-      <div className="px-6 pt-6">
-        <span
-          className={`inline-block rounded-lg px-3 py-1.5 text-[14px] font-semibold leading-[21px] uppercase tracking-wide text-white ${tagColor}`}
-          aria-hidden="true"
-        >
-          {tag}
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col p-6">
-        <span className="font-inter text-[14px] leading-[21px] text-school-text-dark">{date}</span>
-        <h3 className="mt-2.5 font-inter text-[24px] leading-[37px] text-school-text-dark whitespace-pre-line">
-          {title}
-        </h3>
-        <p className="mt-2 flex-1 font-inter text-[16px] leading-[25px] text-school-text-dark">
-          {body}
-        </p>
+    <article className="group flex h-full flex-col rounded-lg bg-white p-6 shadow-soft sm:p-8">
+      <span
+        className={`inline-flex h-[55px] min-w-[168px] items-center justify-center self-start rounded-lg px-4 font-poppins text-sm font-semibold uppercase text-white ${tagColor}`}
+      >
+        {tag}
+      </span>
+
+      <h3 className="mt-6 whitespace-pre-line font-poppins text-[1.5rem] font-semibold leading-[1.4] text-school-text-dark sm:text-[1.75rem]">
+        {title}
+      </h3>
+
+      <p className="mt-4 flex-1 font-inter text-base leading-[1.55] text-black">
+        {body}
+      </p>
+
+      <div className="mt-6 flex items-center justify-between gap-4">
+        <time className="font-inter text-sm text-school-text-dark">{date}</time>
         <Link
-          className="mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-school-gold transition-colors hover:text-school-gold-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-gold"
+          className="inline-flex items-center gap-1 font-inter text-[13px] font-medium text-school-navy transition-colors hover:text-school-navy-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-school-navy"
           to={cta.to}
         >
           {cta.label}
@@ -54,12 +60,13 @@ export function AnnouncementCard({
             <path d="M5 12h14M13 6l6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </Link>
-        {placeholder && (
-          <span className="mt-2 text-[10px] uppercase tracking-wide text-amber-600">
-            Unverified placeholder
-          </span>
-        )}
       </div>
+
+      {placeholder && (
+        <span className="mt-2 text-[10px] uppercase tracking-wide text-amber-600">
+          Unverified placeholder
+        </span>
+      )}
     </article>
   )
 }

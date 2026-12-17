@@ -1,4 +1,4 @@
-import { Brain, Users, Handshake, type LucideIcon } from 'lucide-react'
+import { Lightbulb, UserRoundCog, Users, type LucideIcon } from 'lucide-react'
 import { PageContainer } from '../../components/ui/PageContainer'
 
 type Pillar = {
@@ -14,9 +14,9 @@ type AcademicPhilosophyProps = {
 }
 
 const iconMap: Record<string, LucideIcon> = {
-  brain: Brain,
+  lightbulb: Lightbulb,
+  cog: UserRoundCog,
   users: Users,
-  handshake: Handshake,
 }
 
 export function AcademicPhilosophySection({
@@ -27,36 +27,36 @@ export function AcademicPhilosophySection({
   return (
     <section
       aria-label="Our academic philosophy"
-      className="bg-school-bg/60 py-16 sm:py-20"
+      className="bg-white py-16 sm:py-20"
     >
       <PageContainer>
         <div className="text-center">
-          <h2 className="text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
+          <h2 className="font-poppins text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-[#0A2540]">
             {title}
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-3xl font-inter text-base leading-relaxed text-[#475569] sm:text-lg">
             {description}
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-3">
+        <div className="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
           {pillars.map((pillar) => {
-            const Icon = iconMap[pillar.icon] ?? Brain
+            const Icon = iconMap[pillar.icon] ?? Lightbulb
             return (
               <article
                 key={pillar.title}
-                className="flex flex-col items-center rounded-lg bg-white p-8 text-center shadow-[0_5.29px_15.86px_0px_rgba(0,0,0,0.08)]"
+                className="relative flex flex-col items-center rounded-xl bg-white px-6 pb-8 pt-14 text-center shadow-[0_4px_12px_rgba(0,0,0,0.06)]"
               >
                 <span
-                  className="flex size-14 items-center justify-center rounded-full bg-school-gold/20 text-school-gold"
+                  className="absolute left-1/2 top-[-36px] z-10 flex size-[72px] -translate-x-1/2 items-center justify-center rounded-full bg-[#0A2540] text-white shadow-[0_4px_12px_rgba(0,0,0,0.15)]"
                   aria-hidden="true"
                 >
-                  <Icon aria-hidden="true" size={28} />
+                  <Icon aria-hidden="true" size={30} strokeWidth={1.75} />
                 </span>
-                <h3 className="mt-6 text-xl font-semibold text-school-navy">
+                <h3 className="font-poppins text-xl font-bold text-[#0A2540]">
                   {pillar.title}
                 </h3>
-                <p className="mt-3 text-base leading-relaxed text-slate-600">
+                <p className="font-inter mt-3 text-base leading-relaxed text-[#475569]">
                   {pillar.description}
                 </p>
               </article>

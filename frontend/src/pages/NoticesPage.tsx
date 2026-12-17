@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react'
 import { PageContainer } from '../components/ui/PageContainer'
-import { SectionHeading } from '../components/ui/SectionHeading'
+import { SectionHeader } from '../components/ui/SectionHeading'
 import { Button } from '../components/ui/Button'
 import { Link } from 'react-router'
 import { noticeCategories, noticesPage } from '../data/notices'
@@ -79,7 +79,7 @@ useEffect(() => {
     <div>
       <section aria-label="Notices page header" className="bg-school-bg/60 py-12 sm:py-16">
         <PageContainer>
-          <SectionHeading title={noticesPage.title} description={noticesPage.description} />
+          <SectionHeader title={noticesPage.title} description={noticesPage.description} />
         </PageContainer>
       </section>
 

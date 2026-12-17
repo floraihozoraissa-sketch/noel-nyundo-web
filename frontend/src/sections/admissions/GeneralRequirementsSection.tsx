@@ -55,6 +55,30 @@ export function GeneralRequirementsSection({
         <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 6.78a2 2 0 0 0 1.09 1.81L6 18a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l2.06-3.72a2 2 0 0 0 1.09-1.81l.58-6.78a2 2 0 0 0-1.34-2.23z" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
+    'file-text': (
+      <svg aria-hidden="true" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M14 2v6h6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M16 13H8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M16 17H8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M10 9H8" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+    users: (
+      <svg aria-hidden="true" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="9" cy="7" r="4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M16 3.13a4 4 0 0 1 0 7.75" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
+    banknote: (
+      <svg aria-hidden="true" className="size-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+        <rect x="2" y="6" width="20" height="12" rx="2" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="12" cy="12" r="2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M6 12h.01M18 12h.01" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    ),
   }
 
   return (
@@ -64,34 +88,36 @@ export function GeneralRequirementsSection({
     >
       <PageContainer>
         <div className="text-center">
-          <h2 className="text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
+          <h2 className="font-poppins text-[clamp(1.5rem,4vw,2.5rem)] font-bold leading-tight text-school-navy">
             {title}
           </h2>
-          <p className="mx-auto mt-4 max-w-3xl text-base text-slate-600 sm:text-lg">
+          <p className="font-inter mx-auto mt-4 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
             {description}
           </p>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {requirements.map((req) => (
+          {requirements.map((req, index) => (
             <article
               key={req.title}
-              className="flex flex-col overflow-hidden rounded-lg bg-white shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)]"
+              className={`flex flex-col overflow-hidden rounded-lg bg-white shadow-[0_4px_12px_0px_rgba(0,0,0,0.08)] ${
+                index === requirements.length - 1 ? 'sm:col-span-2 lg:col-span-1' : ''
+              }`}
             >
-              <div className="flex aspect-[4/3] items-center justify-center bg-school-navy/5">
+              <div className="flex items-center justify-center bg-school-navy/5 py-6">
                 <span className="flex size-14 items-center justify-center rounded-full bg-school-gold/20 text-school-gold">
                   {iconMap[req.icon] ?? iconMap.book}
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-lg font-semibold leading-snug text-school-navy">
+                <h3 className="font-poppins text-lg font-semibold leading-snug text-school-navy">
                   {req.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                <p className="font-inter mt-3 text-sm leading-relaxed text-slate-600">
                   {req.description}
                 </p>
                 {req.placeholder && (
-                  <span className="mt-4 inline-block text-[10px] uppercase tracking-wide text-amber-600">
+                  <span className="font-inter mt-auto inline-block pt-4 text-[10px] uppercase tracking-wide text-amber-600">
                     Unverified placeholder
                   </span>
                 )}
