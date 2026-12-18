@@ -2,7 +2,6 @@ import { AboutHero } from '../sections/about/AboutHero'
 import { HeritageSection } from '../sections/about/HeritageSection'
 import { MissionVisionSection } from '../sections/about/MissionVisionSection'
 import { CatholicIdentitySection } from '../sections/about/CatholicIdentitySection'
-import { CoreValuesSection } from '../sections/about/CoreValuesSection'
 import { LeadershipSection } from '../sections/about/LeadershipSection'
 import { FacilitiesSection } from '../sections/about/FacilitiesSection'
 import { FinalCtaBanner } from '../sections/FinalCtaBanner'
@@ -10,7 +9,6 @@ import {
   aboutFinalCta,
   aboutHero,
   catholicIdentity,
-  coreValues,
   facilities,
   heritage,
   leadership,
@@ -30,11 +28,6 @@ export function AboutPage() {
         title={catholicIdentity.title}
         description={catholicIdentity.description}
         values={catholicIdentity.values}
-      />
-      <CoreValuesSection
-        title={coreValues.title}
-        description={coreValues.description}
-        values={coreValues.values}
       />
       <LeadershipSection
         title="Our Leadership Team"

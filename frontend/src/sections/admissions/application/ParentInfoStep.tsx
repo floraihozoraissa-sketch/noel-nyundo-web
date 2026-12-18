@@ -31,6 +31,9 @@ type ParentInfoStepProps = {
   data: ParentInfo
   onChange: (field: keyof ParentInfo, value: string) => void
   errors: Partial<Record<keyof ParentInfo, string>>
+  touchedFields: Record<string, boolean>
+  stepSubmitted: boolean
+  onBlur: (fieldName: string) => void
   onSubmit: (e: FormEvent) => void
 }
 
@@ -43,9 +46,18 @@ const RELATIONSHIP_OPTIONS = [
   { value: 'other', label: 'Other' },
 ]
 
-export function ParentInfoStep({ data, onChange, errors, onSubmit }: ParentInfoStepProps) {
+export function ParentInfoStep({ data, onChange, errors, touchedFields, stepSubmitted, onBlur, onSubmit }: ParentInfoStepProps) {
   const handleChange = (field: keyof ParentInfo) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     onChange(field, e.target.value)
+  }
+
+  const handleFieldBlur = (field: keyof ParentInfo) => () => {
+    onBlur(field as string)
+  }
+
+  const shouldShowError = (field: keyof ParentInfo) => {
+    if (!stepSubmitted) return false
+    return !touchedFields[field as string]
   }
 
   const renderGuardianSection = (prefix: 'father' | 'mother', title: string, idPrefix: string) => (
@@ -55,7 +67,8 @@ export function ParentInfoStep({ data, onChange, errors, onSubmit }: ParentInfoS
           label="First Name *"
           value={data[`${prefix}FirstName` as keyof ParentInfo]}
           onChange={handleChange(`${prefix}FirstName` as keyof ParentInfo)}
-          error={errors[`${prefix}FirstName` as keyof ParentInfo]}
+          onBlur={handleFieldBlur(`${prefix}FirstName` as keyof ParentInfo)}
+          error={shouldShowError(`${prefix}FirstName` as keyof ParentInfo) ? errors[`${prefix}FirstName` as keyof ParentInfo] : undefined}
           required
           autoComplete="given-name"
           id={`${idPrefix}-first-name`}
@@ -64,7 +77,8 @@ export function ParentInfoStep({ data, onChange, errors, onSubmit }: ParentInfoS
           label="Last Name *"
           value={data[`${prefix}LastName` as keyof ParentInfo]}
           onChange={handleChange(`${prefix}LastName` as keyof ParentInfo)}
-          error={errors[`${prefix}LastName` as keyof ParentInfo]}
+          onBlur={handleFieldBlur(`${prefix}LastName` as keyof ParentInfo)}
+          error={shouldShowError(`${prefix}LastName` as keyof ParentInfo) ? errors[`${prefix}LastName` as keyof ParentInfo] : undefined}
           required
           autoComplete="family-name"
           id={`${idPrefix}-last-name`}
@@ -77,7 +91,8 @@ export function ParentInfoStep({ data, onChange, errors, onSubmit }: ParentInfoS
           type="tel"
           value={data[`${prefix}Phone` as keyof ParentInfo]}
           onChange={handleChange(`${prefix}Phone` as keyof ParentInfo)}
-          error={errors[`${prefix}Phone` as keyof ParentInfo]}
+          onBlur={handleFieldBlur(`${prefix}Phone` as keyof ParentInfo)}
+          error={shouldShowError(`${prefix}Phone` as keyof ParentInfo) ? errors[`${prefix}Phone` as keyof ParentInfo] : undefined}
           required
           placeholder="+250 XXX XXX XXX"
           autoComplete="tel"
@@ -88,7 +103,8 @@ export function ParentInfoStep({ data, onChange, errors, onSubmit }: ParentInfoS
           type="email"
           value={data[`${prefix}Email` as keyof ParentInfo]}
           onChange={handleChange(`${prefix}Email` as keyof ParentInfo)}
-          error={errors[`${prefix}Email` as keyof ParentInfo]}
+          onBlur={handleFieldBlur(`${prefix}Email` as keyof ParentInfo)}
+          error={shouldShowError(`${prefix}Email` as keyof ParentInfo) ? errors[`${prefix}Email` as keyof ParentInfo] : undefined}
           required
           placeholder="parent@example.com"
           autoComplete="email"
@@ -101,7 +117,8 @@ export function ParentInfoStep({ data, onChange, errors, onSubmit }: ParentInfoS
           label="Occupation"
           value={data[`${prefix}Occupation` as keyof ParentInfo]}
           onChange={handleChange(`${prefix}Occupation` as keyof ParentInfo)}
-          error={errors[`${prefix}Occupation` as keyof ParentInfo]}
+          onBlur={handleFieldBlur(`${prefix}Occupation` as keyof ParentInfo)}
+          error={shouldShowError(`${prefix}Occupation` as keyof ParentInfo) ? errors[`${prefix}Occupation` as keyof ParentInfo] : undefined}
           placeholder="Job title or profession"
           autoComplete="organization-title"
           id={`${idPrefix}-occupation`}
@@ -110,7 +127,8 @@ export function ParentInfoStep({ data, onChange, errors, onSubmit }: ParentInfoS
           label="Employer"
           value={data[`${prefix}Employer` as keyof ParentInfo]}
           onChange={handleChange(`${prefix}Employer` as keyof ParentInfo)}
-          error={errors[`${prefix}Employer` as keyof ParentInfo]}
+          onBlur={handleFieldBlur(`${prefix}Employer` as keyof ParentInfo)}
+          error={shouldShowError(`${prefix}Employer` as keyof ParentInfo) ? errors[`${prefix}Employer` as keyof ParentInfo] : undefined}
           placeholder="Company or organization name"
           autoComplete="organization"
           id={`${idPrefix}-employer`}
@@ -121,7 +139,8 @@ export function ParentInfoStep({ data, onChange, errors, onSubmit }: ParentInfoS
         label="Address (if different from student)"
         value={data[`${prefix}Address` as keyof ParentInfo]}
         onChange={handleChange(`${prefix}Address` as keyof ParentInfo)}
-        error={errors[`${prefix}Address` as keyof ParentInfo]}
+        onBlur={handleFieldBlur(`${prefix}Address` as keyof ParentInfo)}
+        error={shouldShowError(`${prefix}Address` as keyof ParentInfo) ? errors[`${prefix}Address` as keyof ParentInfo] : undefined}
         placeholder="Physical address"
         rows={2}
         id={`${idPrefix}-address`}
@@ -141,7 +160,8 @@ export function ParentInfoStep({ data, onChange, errors, onSubmit }: ParentInfoS
             label="Full Name *"
             value={data.emergencyName}
             onChange={handleChange('emergencyName')}
-            error={errors.emergencyName}
+            onBlur={handleFieldBlur('emergencyName')}
+            error={shouldShowError('emergencyName') ? errors.emergencyName : undefined}
             required
             autoComplete="name"
             id="emergency-name"
@@ -150,7 +170,8 @@ export function ParentInfoStep({ data, onChange, errors, onSubmit }: ParentInfoS
             label="Relationship to Student *"
             value={data.emergencyRelationship}
             onChange={handleChange('emergencyRelationship')}
-            error={errors.emergencyRelationship}
+            onBlur={handleFieldBlur('emergencyRelationship')}
+            error={shouldShowError('emergencyRelationship') ? errors.emergencyRelationship : undefined}
             options={RELATIONSHIP_OPTIONS}
             required
             id="emergency-relationship"
@@ -163,7 +184,8 @@ export function ParentInfoStep({ data, onChange, errors, onSubmit }: ParentInfoS
             type="tel"
             value={data.emergencyPhone}
             onChange={handleChange('emergencyPhone')}
-            error={errors.emergencyPhone}
+            onBlur={handleFieldBlur('emergencyPhone')}
+            error={shouldShowError('emergencyPhone') ? errors.emergencyPhone : undefined}
             required
             placeholder="+250 XXX XXX XXX"
             autoComplete="tel"
@@ -175,7 +197,8 @@ export function ParentInfoStep({ data, onChange, errors, onSubmit }: ParentInfoS
           label="Address"
           value={data.emergencyAddress}
           onChange={handleChange('emergencyAddress')}
-          error={errors.emergencyAddress}
+          onBlur={handleFieldBlur('emergencyAddress')}
+          error={shouldShowError('emergencyAddress') ? errors.emergencyAddress : undefined}
           placeholder="Physical address of emergency contact"
           rows={2}
           id="emergency-address"

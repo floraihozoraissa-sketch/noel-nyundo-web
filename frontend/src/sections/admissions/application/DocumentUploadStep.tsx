@@ -16,6 +16,9 @@ type DocumentUploadStepProps = {
   data: DocumentUploads
   onChange: (field: keyof DocumentUploads, files: File[]) => void
   errors: Partial<Record<keyof DocumentUploads, string>>
+  touchedFields: Record<string, boolean>
+  stepSubmitted: boolean
+  onBlur: (fieldName: string) => void
   onSubmit: (e: FormEvent) => void
   applyingForClass: string
 }
@@ -75,7 +78,7 @@ const DOCUMENT_CONFIG = {
 
 const PRIMARY_CLASSES = ['p2', 'p3', 'p4', 'p5', 'p6']
 
-export function DocumentUploadStep({ data, onChange, errors, onSubmit, applyingForClass }: DocumentUploadStepProps) {
+export function DocumentUploadStep({ data, onChange, errors, touchedFields, stepSubmitted, onBlur, onSubmit, applyingForClass }: DocumentUploadStepProps) {
   const [fileErrors, setFileErrors] = useState<Record<string, string[]>>({})
 
   const handleChange = (field: keyof DocumentUploads) => (files: File[], fileErrorsList?: string[]) => {
@@ -89,6 +92,15 @@ export function DocumentUploadStep({ data, onChange, errors, onSubmit, applyingF
         return next
       })
     }
+  }
+
+  const handleFieldBlur = (field: keyof DocumentUploads) => () => {
+    onBlur(field as string)
+  }
+
+  const shouldShowError = (field: keyof DocumentUploads) => {
+    if (!stepSubmitted) return false
+    return !touchedFields[field as string]
   }
 
   const isPrimaryClass = applyingForClass && PRIMARY_CLASSES.includes(applyingForClass)
@@ -109,35 +121,40 @@ export function DocumentUploadStep({ data, onChange, errors, onSubmit, applyingF
             {...DOCUMENT_CONFIG.birthCertificate}
             value={data.birthCertificate}
             onChange={handleChange('birthCertificate')}
-            error={errors.birthCertificate || fileErrors.birthCertificate?.[0]}
+            onBlur={handleFieldBlur('birthCertificate')}
+            error={shouldShowError('birthCertificate') ? (errors.birthCertificate || fileErrors.birthCertificate?.[0]) : undefined}
           />
 
           <FileUpload
             {...DOCUMENT_CONFIG.previousSchoolReport}
             value={data.previousSchoolReport}
             onChange={handleChange('previousSchoolReport')}
-            error={errors.previousSchoolReport || fileErrors.previousSchoolReport?.[0]}
+            onBlur={handleFieldBlur('previousSchoolReport')}
+            error={shouldShowError('previousSchoolReport') ? (errors.previousSchoolReport || fileErrors.previousSchoolReport?.[0]) : undefined}
           />
 
           <FileUpload
             {...DOCUMENT_CONFIG.immunizationRecord}
             value={data.immunizationRecord}
             onChange={handleChange('immunizationRecord')}
-            error={errors.immunizationRecord || fileErrors.immunizationRecord?.[0]}
+            onBlur={handleFieldBlur('immunizationRecord')}
+            error={shouldShowError('immunizationRecord') ? (errors.immunizationRecord || fileErrors.immunizationRecord?.[0]) : undefined}
           />
 
           <FileUpload
             {...DOCUMENT_CONFIG.passportPhotos}
             value={data.passportPhotos}
             onChange={handleChange('passportPhotos')}
-            error={errors.passportPhotos || fileErrors.passportPhotos?.[0]}
+            onBlur={handleFieldBlur('passportPhotos')}
+            error={shouldShowError('passportPhotos') ? (errors.passportPhotos || fileErrors.passportPhotos?.[0]) : undefined}
           />
 
           <FileUpload
             {...DOCUMENT_CONFIG.parentId}
             value={data.parentId}
             onChange={handleChange('parentId')}
-            error={errors.parentId || fileErrors.parentId?.[0]}
+            onBlur={handleFieldBlur('parentId')}
+            error={shouldShowError('parentId') ? (errors.parentId || fileErrors.parentId?.[0]) : undefined}
           />
         </div>
       </Fieldset>
@@ -148,14 +165,16 @@ export function DocumentUploadStep({ data, onChange, errors, onSubmit, applyingF
             {...DOCUMENT_CONFIG.baptismCertificate}
             value={data.baptismCertificate}
             onChange={handleChange('baptismCertificate')}
-            error={errors.baptismCertificate || fileErrors.baptismCertificate?.[0]}
+            onBlur={handleFieldBlur('baptismCertificate')}
+            error={shouldShowError('baptismCertificate') ? (errors.baptismCertificate || fileErrors.baptismCertificate?.[0]) : undefined}
           />
 
           <FileUpload
             {...DOCUMENT_CONFIG.transferCertificate}
             value={data.transferCertificate}
             onChange={handleChange('transferCertificate')}
-            error={errors.transferCertificate || fileErrors.transferCertificate?.[0]}
+            onBlur={handleFieldBlur('transferCertificate')}
+            error={shouldShowError('transferCertificate') ? (errors.transferCertificate || fileErrors.transferCertificate?.[0]) : undefined}
           />
         </div>
       </Fieldset>

@@ -8,14 +8,12 @@ import { BeyondClassroomSection } from '../sections/academics/BeyondClassroomSec
 import { AcademicResourcesSection } from '../sections/academics/AcademicResourcesSection'
 import { FinalCtaBanner } from '../sections/FinalCtaBanner'
 import { PromotionsSection } from '../sections/academics/PromotionsSection'
-import { AlumniSection } from '../sections/academics/AlumniSection'
 import {
   academicResources,
   academicsFinalCta,
   academicsHero,
   academicPhilosophy,
   alumniTestimonial,
-  alumniSection,
   beyondClassroom,
   curriculumHighlights,
   continuousAssessment,
@@ -45,7 +43,6 @@ export function AcademicsPage() {
         subjects={subjects}
       />
       <PromotionsSection {...promotions} />
-      <AlumniSection {...alumniSection} />
       <AlumniTestimonialSection {...alumniTestimonial} />
       <LearningFacilitiesSection {...learningFacilities} />
       <BeyondClassroomSection {...beyondClassroom} />

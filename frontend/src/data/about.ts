@@ -114,14 +114,14 @@ export const leadership = [
     image: '/images/gallery/campus_5.jpg',
     placeholder: true,
   },
-  {
-    name: 'School Director',
-    title: 'Director of the School',
-    phone: '+250 782 547 887',
-    email: 'centrescnoel2015@gmail.com',
-    image: '/images/gallery/academics_classroom_3.jpg',
-    placeholder: true,
-  },
+    {
+      name: 'School Director',
+      title: 'Director of the School',
+      phone: '+250 782 547 887',
+      email: 'centrescnoel2015@gmail.com',
+      image: '/images/noel_teachers.png',
+      placeholder: false,
+    },
   {
     name: 'School Accountant',
     title: 'Accountant',

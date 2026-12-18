@@ -121,10 +121,9 @@ export const promotions = {
   title: 'Promotions',
   description:
     'Celebrating our graduating classes and their achievements.',
-  image: '/images/gallery/graduation_with_teachers.jpg',
-  imageAlt: 'Graduation ceremony with teachers and students',
-  placeholder: true,
-}
+    image: '/images/gallery/graduation_with_teachers.jpg',
+    imageAlt: 'Graduation ceremony with teachers and students',
+  }
 
 // Alumni section for future content.
 export const alumniSection = {

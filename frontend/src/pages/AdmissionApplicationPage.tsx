@@ -186,13 +186,23 @@ export function AdmissionApplicationPage() {
   })
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [referenceCode, setReferenceCode] = useState('')
-const [isSubmitting, setIsSubmitting] = useState(false)
-const [submissionError, setSubmissionError] = useState('')
-
+  const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submissionError, setSubmissionError] = useState('')
+  const [touchedFields, setTouchedFields] = useState<Record<string, boolean>>({})
+  const [stepSubmitted, setStepSubmitted] = useState<Partial<Record<StepIndex, boolean>>>({
+    0: false,
+    1: false,
+    2: false,
+    3: false,
+  })
 
   const studentErrors = useMemo(() => validateStudent(formData.student), [formData.student])
   const parentErrors = useMemo(() => validateParent(formData.parent), [formData.parent])
   const documentErrors = useMemo(() => validateDocuments(formData.documents, formData.student.applyingForClass), [formData.documents, formData.student.applyingForClass])
+
+  const handleBlur = useCallback((fieldName: string) => {
+    setTouchedFields(prev => ({ ...prev, [fieldName]: true }))
+  }, [])
 
   const updateStudent = useCallback((field: keyof StudentInfo, value: string) => {
     setFormData(prev => ({ ...prev, student: { ...prev.student, [field]: value } }))
@@ -215,7 +225,10 @@ const [submissionError, setSubmissionError] = useState('')
 
   const handleNext = () => {
     if (currentStep < 4 && canProceed) {
+      setStepSubmitted(prev => ({ ...prev, [currentStep]: true }))
       setCurrentStep(prev => (prev + 1) as StepIndex)
+    } else if (currentStep < 4) {
+      setStepSubmitted(prev => ({ ...prev, [currentStep]: true }))
     }
   }
 
@@ -230,63 +243,63 @@ const [submissionError, setSubmissionError] = useState('')
   const handleEditDocuments = () => setCurrentStep(2)
 
   const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault()
-  if (isSubmitting) return
+    e.preventDefault()
+    if (isSubmitting) return
 
-  setIsSubmitting(true)
-  setSubmissionError('')
+    setIsSubmitting(true)
+    setSubmissionError('')
 
-  try {
-    const body = new FormData()
-    body.append('application', JSON.stringify({
-      student: {
-        firstName: formData.student.firstName,
-        middleName: formData.student.middleName,
-        lastName: formData.student.lastName,
-        dateOfBirth: formData.student.dateOfBirth,
-        gender: formData.student.gender,
-        nationality: formData.student.nationality,
-        currentSchool: formData.student.currentSchool,
-        currentClass: formData.student.currentClass,
-        applyingForClass: formData.student.applyingForClass,
-        residentialAddress: formData.student.residentialAddress,
-      },
-      parent: formData.parent,
-    }))
+    try {
+      const body = new FormData()
+      body.append('application', JSON.stringify({
+        student: {
+          firstName: formData.student.firstName,
+          middleName: formData.student.middleName,
+          lastName: formData.student.lastName,
+          dateOfBirth: formData.student.dateOfBirth,
+          gender: formData.student.gender,
+          nationality: formData.student.nationality,
+          currentSchool: formData.student.currentSchool,
+          currentClass: formData.student.currentClass,
+          applyingForClass: formData.student.applyingForClass,
+          residentialAddress: formData.student.residentialAddress,
+        },
+        parent: formData.parent,
+      }))
 
-    for (const [field, files] of Object.entries(formData.documents)) {
-      for (const file of files) body.append(field, file)
+      for (const [field, files] of Object.entries(formData.documents)) {
+        for (const file of files) body.append(field, file)
+      }
+
+      const result = await submitPublicAdmission(body)
+      setReferenceCode(result.referenceCode)
+      setIsSubmitted(true)
+    } catch (error) {
+      setSubmissionError(
+        error instanceof Error ? error.message : 'Your application could not be submitted. Please try again.'
+      )
+    } finally {
+      setIsSubmitting(false)
     }
-
-    const result = await submitPublicAdmission(body)
-    setReferenceCode(result.referenceCode)
-    setIsSubmitted(true)
-  } catch (error) {
-    setSubmissionError(
-      error instanceof Error ? error.message : 'Your application could not be submitted. Please try again.'
-    )
-  } finally {
-    setIsSubmitting(false)
   }
-}
 
   const handleNewApplication = () => {
     setFormData({ student: INITIAL_STUDENT, parent: INITIAL_PARENT, documents: INITIAL_DOCUMENTS })
     setCurrentStep(0)
     setIsSubmitted(false)
     setReferenceCode('')
-setSubmissionError('')
-setIsSubmitting(false)
+    setSubmissionError('')
+    setIsSubmitting(false)
   }
 
   if (isSubmitted) {
-  return (
-    <SubmissionFeedback
-      referenceCode={referenceCode}
-      onNewApplication={handleNewApplication}
-    />
-  )
-}
+    return (
+      <SubmissionFeedback
+        referenceCode={referenceCode}
+        onNewApplication={handleNewApplication}
+      />
+    )
+  }
 
   const renderStep = () => {
     switch (currentStep) {
@@ -296,6 +309,9 @@ setIsSubmitting(false)
             data={formData.student}
             onChange={updateStudent}
             errors={studentErrors}
+            touchedFields={touchedFields}
+            stepSubmitted={stepSubmitted[0] ?? false}
+            onBlur={handleBlur}
             onSubmit={(e: React.FormEvent) => { e.preventDefault(); handleNext(); }}
           />
         )
@@ -305,6 +321,9 @@ setIsSubmitting(false)
             data={formData.parent}
             onChange={updateParent}
             errors={parentErrors}
+            touchedFields={touchedFields}
+            stepSubmitted={stepSubmitted[1] ?? false}
+            onBlur={handleBlur}
             onSubmit={(e: React.FormEvent) => { e.preventDefault(); handleNext(); }}
           />
         )
@@ -314,6 +333,9 @@ setIsSubmitting(false)
             data={formData.documents}
             onChange={updateDocuments}
             errors={documentErrors}
+            touchedFields={touchedFields}
+            stepSubmitted={stepSubmitted[2] ?? false}
+            onBlur={handleBlur}
             onSubmit={(e: React.FormEvent) => { e.preventDefault(); handleNext(); }}
             applyingForClass={formData.student.applyingForClass}
           />
@@ -356,10 +378,10 @@ setIsSubmitting(false)
 
             <div className="rounded-lg border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
               {submissionError && (
-  <div className="mb-6 rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
-    {submissionError}
-  </div>
-)}
+                <div className="mb-6 rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-800" role="alert">
+                  {submissionError}
+                </div>
+              )}
               {renderStep()}
             </div>
 

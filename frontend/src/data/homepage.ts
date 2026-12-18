@@ -101,8 +101,8 @@ export const whyChooseCards = [
   },
   {
     title: 'Qualified Teachers',
-    description: 'Our staff are highly trained professionals dedicated to every child’s success.',
-    image: '/images/gallery/academics_classroom_3.jpg',
+    description: 'Our staff are highly trained professionals dedicated to every child\'s success.',
+    image: '/images/noel_teachers.png',
   },
   {
     title: 'Strong Discipline',

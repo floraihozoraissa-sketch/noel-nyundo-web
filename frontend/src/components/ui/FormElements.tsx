@@ -156,13 +156,14 @@ type FileUploadProps = {
   multiple?: boolean
   value: File[]
   onChange: (files: File[], errors?: string[]) => void
+  onBlur?: () => void
   error?: string
   hint?: string
   required?: boolean
   id?: string
 }
 
-export function FileUpload({ label, accept, maxSizeMB, multiple = false, value, onChange, error, hint, required, id }: FileUploadProps) {
+export function FileUpload({ label, accept, maxSizeMB, multiple = false, value, onChange, onBlur, error, hint, required, id }: FileUploadProps) {
   const inputId = id ?? `file-upload-${label.toLowerCase().replace(/\s+/g, '-')}`
   const errorId = `${inputId}-error`
   const hintId = `${inputId}-hint`
@@ -214,6 +215,7 @@ export function FileUpload({ label, accept, maxSizeMB, multiple = false, value, 
           multiple={multiple}
           className="sr-only"
           onChange={handleChange}
+          onBlur={onBlur}
           aria-describedby={error ? errorId : hint ? hintId : undefined}
           aria-invalid={error ? 'true' : 'false'}
         />

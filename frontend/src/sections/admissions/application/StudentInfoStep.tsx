@@ -19,6 +19,9 @@ type StudentInfoStepProps = {
   data: StudentInfo
   onChange: (field: keyof StudentInfo, value: string) => void
   errors: Partial<Record<keyof StudentInfo, string>>
+  touchedFields: Record<string, boolean>
+  stepSubmitted: boolean
+  onBlur: (fieldName: string) => void
   onSubmit: (e: FormEvent) => void
 }
 
@@ -52,9 +55,18 @@ const RELIGION_OPTIONS = [
   { value: 'none', label: 'None / Prefer not to say' },
 ]
 
-export function StudentInfoStep({ data, onChange, errors, onSubmit }: StudentInfoStepProps) {
+export function StudentInfoStep({ data, onChange, errors, touchedFields, stepSubmitted, onBlur, onSubmit }: StudentInfoStepProps) {
   const handleChange = (field: keyof StudentInfo) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     onChange(field, e.target.value)
+  }
+
+  const handleFieldBlur = (field: keyof StudentInfo) => () => {
+    onBlur(field as string)
+  }
+
+  const shouldShowError = (field: keyof StudentInfo) => {
+    if (!stepSubmitted) return false
+    return !touchedFields[field as string]
   }
 
   return (
@@ -65,7 +77,8 @@ export function StudentInfoStep({ data, onChange, errors, onSubmit }: StudentInf
             label="First Name *"
             value={data.firstName}
             onChange={handleChange('firstName')}
-            error={errors.firstName}
+            onBlur={handleFieldBlur('firstName')}
+            error={shouldShowError('firstName') ? errors.firstName : undefined}
             required
             autoComplete="given-name"
           />
@@ -73,14 +86,16 @@ export function StudentInfoStep({ data, onChange, errors, onSubmit }: StudentInf
             label="Middle Name"
             value={data.middleName}
             onChange={handleChange('middleName')}
-            error={errors.middleName}
+            onBlur={handleFieldBlur('middleName')}
+            error={shouldShowError('middleName') ? errors.middleName : undefined}
             autoComplete="additional-name"
           />
           <Input
             label="Last Name *"
             value={data.lastName}
             onChange={handleChange('lastName')}
-            error={errors.lastName}
+            onBlur={handleFieldBlur('lastName')}
+            error={shouldShowError('lastName') ? errors.lastName : undefined}
             required
             autoComplete="family-name"
           />
@@ -92,7 +107,8 @@ export function StudentInfoStep({ data, onChange, errors, onSubmit }: StudentInf
             type="date"
             value={data.dateOfBirth}
             onChange={handleChange('dateOfBirth')}
-            error={errors.dateOfBirth}
+            onBlur={handleFieldBlur('dateOfBirth')}
+            error={shouldShowError('dateOfBirth') ? errors.dateOfBirth : undefined}
             required
             max={new Date().toISOString().split('T')[0]}
             autoComplete="bday"
@@ -101,7 +117,8 @@ export function StudentInfoStep({ data, onChange, errors, onSubmit }: StudentInf
             label="Gender *"
             value={data.gender}
             onChange={handleChange('gender')}
-            error={errors.gender}
+            onBlur={handleFieldBlur('gender')}
+            error={shouldShowError('gender') ? errors.gender : undefined}
             options={GENDER_OPTIONS}
             required
           />
@@ -112,7 +129,8 @@ export function StudentInfoStep({ data, onChange, errors, onSubmit }: StudentInf
             label="Nationality *"
             value={data.nationality}
             onChange={handleChange('nationality')}
-            error={errors.nationality}
+            onBlur={handleFieldBlur('nationality')}
+            error={shouldShowError('nationality') ? errors.nationality : undefined}
             options={NATIONALITY_OPTIONS}
             required
           />
@@ -120,7 +138,8 @@ export function StudentInfoStep({ data, onChange, errors, onSubmit }: StudentInf
             label="Religion"
             value={data.religion}
             onChange={handleChange('religion')}
-            error={errors.religion}
+            onBlur={handleFieldBlur('religion')}
+            error={shouldShowError('religion') ? errors.religion : undefined}
             options={RELIGION_OPTIONS}
           />
         </div>
@@ -132,7 +151,8 @@ export function StudentInfoStep({ data, onChange, errors, onSubmit }: StudentInf
             label="Current School"
             value={data.currentSchool}
             onChange={handleChange('currentSchool')}
-            error={errors.currentSchool}
+            onBlur={handleFieldBlur('currentSchool')}
+            error={shouldShowError('currentSchool') ? errors.currentSchool : undefined}
             placeholder="Name of current/previous school"
             autoComplete="organization"
           />
@@ -140,7 +160,8 @@ export function StudentInfoStep({ data, onChange, errors, onSubmit }: StudentInf
             label="Current Class"
             value={data.currentClass}
             onChange={handleChange('currentClass')}
-            error={errors.currentClass}
+            onBlur={handleFieldBlur('currentClass')}
+            error={shouldShowError('currentClass') ? errors.currentClass : undefined}
             options={CLASS_OPTIONS}
           />
         </div>
@@ -149,7 +170,8 @@ export function StudentInfoStep({ data, onChange, errors, onSubmit }: StudentInf
           label="Applying for Class *"
           value={data.applyingForClass}
           onChange={handleChange('applyingForClass')}
-          error={errors.applyingForClass}
+          onBlur={handleFieldBlur('applyingForClass')}
+          error={shouldShowError('applyingForClass') ? errors.applyingForClass : undefined}
           options={CLASS_OPTIONS}
           required
         />
@@ -160,7 +182,8 @@ export function StudentInfoStep({ data, onChange, errors, onSubmit }: StudentInf
           label="Residential Address *"
           value={data.residentialAddress}
           onChange={handleChange('residentialAddress')}
-          error={errors.residentialAddress}
+          onBlur={handleFieldBlur('residentialAddress')}
+          error={shouldShowError('residentialAddress') ? errors.residentialAddress : undefined}
           placeholder="Physical address where the student resides"
           required
           rows={3}
