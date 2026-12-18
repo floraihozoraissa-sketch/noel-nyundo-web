@@ -3,8 +3,15 @@ import type { ApiNotice } from '../services/noticesApi';
 import type { Notice } from '../data/notices';
 import { noticeCategories } from '../data/notices';
 
-function getCategory(title: string): Notice['category'] {
-  const text = title.toLowerCase();
+function getCategory(apiNotice: ApiNotice): Notice['category'] {
+  if (
+    apiNotice.category &&
+    noticeCategories.some((item) => item.value === apiNotice.category)
+  ) {
+    return apiNotice.category as Notice['category'];
+  }
+
+  const text = apiNotice.title.toLowerCase();
 
   if (text.includes('admission') || text.includes('enrol')) {
     return 'ADMISSIONS';

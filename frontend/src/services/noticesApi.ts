@@ -9,6 +9,7 @@ export interface ApiNotice {
   slug: string;
   summary: string | null;
   body: string;
+  category?: string;
   status: NoticeStatus;
   published_at: string | null;
   created_at: string;
@@ -27,6 +28,7 @@ export interface UpdateNoticePayload {
   slug?: string;
   summary?: string | null;
   body?: string;
+  category?: string;
 }
 
 interface ApiResponse<T> {

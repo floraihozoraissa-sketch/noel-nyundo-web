@@ -8,7 +8,7 @@ const requireStaff = require("../middleware/requireStaff");
 const router = express.Router();
 
 const NOTICE_FIELDS =
-  "id, title, slug, summary, body, status, published_at, created_by, updated_by, created_at, updated_at";
+  "id, title, slug, summary, body, category, status, published_at, created_by, updated_by, created_at, updated_at";
 
 const STAFF_ROLES = ["admin", "editor"];
 
@@ -71,10 +71,10 @@ function handleDatabaseError(error, res, fallbackMessage) {
 // Return published notices only.
 router.get("/", async (req, res) => {
   try {
-    const { data, error } = await supabase
+      const { data, error } = await supabase
       .from("notices")
       .select(
-        "id, title, slug, summary, body, published_at, created_at"
+        "id, title, slug, summary, body, category, published_at, created_at"
       )
       .eq("status", "published")
       .order("published_at", { ascending: false })
@@ -151,10 +151,10 @@ router.get("/:slug", async (req, res) => {
   }
 
   try {
-    const { data, error } = await supabase
+      const { data, error } = await supabase
       .from("notices")
       .select(
-        "id, title, slug, summary, body, published_at, created_at"
+        "id, title, slug, summary, body, category, published_at, created_at"
       )
       .eq("slug", slug)
       .eq("status", "published")
@@ -200,7 +200,7 @@ router.post(
   requireAuth,
   requireStaff(STAFF_ROLES),
   async (req, res) => {
-    const { title, summary, body, status = "draft" } = req.body;
+    const { title, summary, body, status = "draft", category } = req.body;
 
     if (!isValidText(title, 3, 200)) {
       return res.status(400).json({
@@ -234,6 +234,22 @@ router.post(
       });
     }
 
+    const validCategories = [
+      "OFFICIAL",
+      "ACADEMIC",
+      "EVENT",
+      "ADMISSIONS",
+      "ALUMNI",
+      "SPORTS",
+    ];
+
+    if (category !== undefined && !validCategories.includes(category)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid notice category.",
+      });
+    }
+
     const slug = createSlug(title);
 
     if (!slug) {
@@ -250,6 +266,7 @@ router.post(
       slug,
       summary: summary?.trim() || null,
       body: body.trim(),
+      category: category || "OFFICIAL",
       status,
       published_at: status === "published" ? now : null,
       created_by: req.user.id,
@@ -297,7 +314,7 @@ router.patch(
   requireStaff(STAFF_ROLES),
   async (req, res) => {
     const { id } = req.params;
-    const { title, summary, body } = req.body;
+    const { title, summary, body, category } = req.body;
 
     if (!UUID_REGEX.test(id)) {
       return res.status(400).json({
@@ -353,6 +370,26 @@ router.patch(
       }
 
       updates.body = body.trim();
+    }
+
+    if (category !== undefined) {
+      const validCategories = [
+        "OFFICIAL",
+        "ACADEMIC",
+        "EVENT",
+        "ADMISSIONS",
+        "ALUMNI",
+        "SPORTS",
+      ];
+
+      if (!validCategories.includes(category)) {
+        return res.status(400).json({
+          success: false,
+          message: "Invalid notice category.",
+        });
+      }
+
+      updates.category = category;
     }
 
     if (Object.keys(updates).length === 0) {
