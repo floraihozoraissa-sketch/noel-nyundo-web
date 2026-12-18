@@ -18,6 +18,7 @@ export interface CreateNoticePayload {
   title: string;
   summary?: string | null;
   body: string;
+  category?: string;
   status?: "draft" | "published";
 }
 

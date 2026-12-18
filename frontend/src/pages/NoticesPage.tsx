@@ -73,8 +73,6 @@ useEffect(() => {
     setSelectedCategory('all')
   }
 
-  const hasActiveFilters = searchQuery || selectedCategory !== 'all'
-
   return (
     <div>
       <section aria-label="Notices page header" className="bg-school-bg/60 py-12 sm:py-16">
@@ -165,8 +163,7 @@ useEffect(() => {
   </div>
 )}
 
-            {hasActiveFilters && (
-              <div className="mb-6 flex items-center justify-between">
+            <div className="mb-6 flex items-center justify-between">
                 <p className="text-sm text-slate-600">
                   Showing {filteredNotices.length} of {notices.length} notice{notices.length !== 1 ? 's' : ''}
                 </p>
@@ -178,7 +175,6 @@ useEffect(() => {
                   Clear Filters
                 </Button>
               </div>
-            )}
 
             {!isLoading && !error && filteredNotices.length > 0 ? (
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list" aria-label="Notices">

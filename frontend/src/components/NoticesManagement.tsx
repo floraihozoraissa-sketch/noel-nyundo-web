@@ -21,6 +21,7 @@ import {
   type ApiNotice,
   type NoticeStatus,
 } from '../services/noticesApi';
+import { noticeCategories } from '../data/notices';
 
 type Props = {
   accessToken: string;
@@ -33,12 +34,14 @@ type NoticeForm = {
   title: string;
   summary: string;
   body: string;
+  category: string;
 };
 
 const emptyForm: NoticeForm = {
   title: '',
   summary: '',
   body: '',
+  category: 'OFFICIAL',
 };
 
 function formatDate(date: string | null) {
@@ -131,6 +134,7 @@ export default function NoticesManagement({ accessToken, role }: Props) {
       title: notice.title,
       summary: notice.summary ?? '',
       body: notice.body,
+      category: 'OFFICIAL',
     });
     setErrorMessage('');
     setSuccessMessage('');
@@ -160,6 +164,7 @@ export default function NoticesManagement({ accessToken, role }: Props) {
         title: form.title.trim(),
         summary: form.summary.trim() || null,
         body: form.body.trim(),
+        category: form.category,
       };
 
       if (editingNotice) {
@@ -354,6 +359,27 @@ export default function NoticesManagement({ accessToken, role }: Props) {
               <p className="mt-1 text-right text-xs text-slate-400">
                 {form.summary.length}/500
               </p>
+            </div>
+
+            <div>
+              <label htmlFor="notice-category" className="mb-1.5 block text-sm font-medium text-slate-700">
+                Notice type *
+              </label>
+              <select
+                id="notice-category"
+                value={form.category}
+                onChange={(event) =>
+                  setForm({ ...form, category: event.target.value })
+                }
+                required
+                className="w-full rounded-lg border border-slate-300 px-3 py-3 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+              >
+                {noticeCategories.map((cat) => (
+                  <option key={cat.value} value={cat.value}>
+                    {cat.label}
+                  </option>
+                ))}
+              </select>
             </div>
 
             <div>
