@@ -50,7 +50,7 @@ function getCategory(apiNotice: ApiNotice): Notice['category'] {
 }
 
 export function adaptNotice(apiNotice: ApiNotice): Notice {
-  const category = getCategory(apiNotice.title);
+  const category = getCategory(apiNotice);
 
   const categoryInfo = noticeCategories.find(
     (item) => item.value === category
