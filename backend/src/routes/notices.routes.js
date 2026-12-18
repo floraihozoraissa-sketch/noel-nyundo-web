@@ -74,7 +74,7 @@ router.get("/", async (req, res) => {
       const { data, error } = await supabase
       .from("notices")
       .select(
-        "id, title, slug, summary, body, category, published_at, created_at"
+        "id, title, slug, summary, body, published_at, created_at"
       )
       .eq("status", "published")
       .order("published_at", { ascending: false })
@@ -154,7 +154,7 @@ router.get("/:slug", async (req, res) => {
       const { data, error } = await supabase
       .from("notices")
       .select(
-        "id, title, slug, summary, body, category, published_at, created_at"
+        "id, title, slug, summary, body, published_at, created_at"
       )
       .eq("slug", slug)
       .eq("status", "published")
