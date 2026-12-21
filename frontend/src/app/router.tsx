@@ -4,6 +4,7 @@ import { lazy, Suspense } from 'react';
 
 import { SiteLayout } from '../layout/SiteLayout';
 import { LoadingFallback } from '../components/ui/LoadingFallback';
+import { NetworkErrorPage } from '../components/errors/NetworkError';
 
 const StaffLoginPage = lazy(() => import('../pages/StaffLoginPage'));
 const StaffDashboardPage = lazy(() => import('../pages/StaffDashboardPage'));
@@ -75,6 +76,7 @@ export const router = createBrowserRouter([
   // Public website pages
   {
     element: <SiteLayout />,
+    errorElement: <NetworkErrorPage />,
     children: [
       {
         path: '/',

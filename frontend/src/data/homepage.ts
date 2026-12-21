@@ -146,12 +146,6 @@ export const finalCta = {
   secondaryCta: { label: 'Schedule a Visit', to: '/contact' },
 }
 
-// Map section.
-export const mapSection = {
-  title: 'Locate Us on Google Maps!',
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Centre+Scolaire+No%C3%ABl+Nyundo+Rugerero+Rubavu+Rwanda',
-}
-
 // Admissions announcement bar.
 export const announcementBar = {
   label: 'ADMISSIONS OPEN',
