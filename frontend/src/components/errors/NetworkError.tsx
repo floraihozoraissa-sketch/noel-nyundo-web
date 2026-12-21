@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Link, useRevalidator, useRouteError } from 'react-router'
 import { AlertCircle, Home, RefreshCw, Wifi, WifiOff } from 'lucide-react'
 import { Button } from '../ui/Button'
