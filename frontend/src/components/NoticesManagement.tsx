@@ -85,6 +85,12 @@ export default function NoticesManagement({ accessToken, role }: Props) {
   const canDelete = role === 'admin';
 
   async function loadNotices() {
+    if (!accessToken) {
+      setErrorMessage('Authentication token is missing. Please sign in again.');
+      setIsLoading(false);
+      return;
+    }
+
     setIsLoading(true);
     setErrorMessage('');
 
@@ -101,6 +107,7 @@ export default function NoticesManagement({ accessToken, role }: Props) {
   }
 
   useEffect(() => {
+    if (!accessToken) return;
     void loadNotices();
   }, [accessToken]);
 

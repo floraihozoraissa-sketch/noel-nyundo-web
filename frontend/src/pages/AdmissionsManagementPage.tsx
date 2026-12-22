@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import {
+  ArrowLeft,
   Search,
   RefreshCw,
   ChevronLeft,
@@ -239,16 +240,26 @@ export default function AdmissionsManagementPage() {
     <main className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm font-semibold text-teal-700">
-              STAFF WORKSPACE
-            </p>
-            <h1 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
-              Admissions Management
-            </h1>
-            <p className="mt-2 text-sm text-slate-500">
-              Review and manage student admission applications.
-            </p>
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => navigate('/staff/dashboard')}
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 sm:mr-3"
+            >
+              <ArrowLeft size={16} />
+              Back to dashboard
+            </button>
+            <div>
+              <p className="text-sm font-semibold text-teal-700">
+                STAFF WORKSPACE
+              </p>
+              <h1 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
+                Admissions Management
+              </h1>
+              <p className="mt-2 text-sm text-slate-500">
+                Review and manage student admission applications.
+              </p>
+            </div>
           </div>
 
           <button
