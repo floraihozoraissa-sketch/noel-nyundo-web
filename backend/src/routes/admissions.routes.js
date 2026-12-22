@@ -277,6 +277,12 @@ router.patch("/manage/:id", async (req, res) => {
     }
 
     if (hasNotes) {
+      if (req.staff.role !== 'admin') {
+        return res.status(403).json({
+          success: false,
+          message: "Only administrators can modify internal notes.",
+        });
+      }
       updates.internal_notes =
         typeof internal_notes === "string"
           ? internal_notes.trim()

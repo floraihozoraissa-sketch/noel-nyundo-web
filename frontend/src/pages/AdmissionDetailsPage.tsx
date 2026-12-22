@@ -22,7 +22,9 @@ import {
   getApplicationById,
   updateApplication,
   getAdmissionDocumentUrl,
+  type UpdateApplicationPayload,
 } from '../services/admissionsApi';
+import { getStaffProfile } from '../services/staffApi';
 
 import type {
   AdmissionApplication,
@@ -136,6 +138,7 @@ export default function AdmissionDetailsPage() {
   const [documents, setDocuments] = useState<ApplicationDocument[]>([]);
   const [status, setStatus] = useState<ApplicationStatus>('submitted');
   const [internalNotes, setInternalNotes] = useState('');
+  const [isAdmin, setIsAdmin] = useState(false);
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -167,6 +170,9 @@ export default function AdmissionDetailsPage() {
       }
 
       const result = await getApplicationById(session.access_token, id);
+
+      const profile = await getStaffProfile(session.access_token);
+      setIsAdmin(profile.role === 'admin');
 
       setApplication(result.application);
       setDocuments(result.documents);
@@ -204,10 +210,12 @@ export default function AdmissionDetailsPage() {
         return;
       }
 
-      const updated = await updateApplication(session.access_token, id, {
-        status,
-        internal_notes: internalNotes.trim() || null,
-      });
+      const payload: UpdateApplicationPayload = { status };
+      if (isAdmin) {
+        payload.internal_notes = internalNotes.trim() || null;
+      }
+
+      const updated = await updateApplication(session.access_token, id, payload);
 
       setApplication(updated);
       setStatus(updated.status);
@@ -643,14 +651,20 @@ export default function AdmissionDetailsPage() {
               Internal notes
             </label>
 
-            <textarea
-              id="internal-notes"
-              rows={6}
-              value={internalNotes}
-              onChange={(event) => setInternalNotes(event.target.value)}
-              placeholder="Write notes for authorized admissions staff..."
-              className="w-full resize-y rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
-            />
+            {isAdmin ? (
+              <textarea
+                id="internal-notes"
+                rows={6}
+                value={internalNotes}
+                onChange={(event) => setInternalNotes(event.target.value)}
+                placeholder="Write notes for authorized admissions staff..."
+                className="w-full resize-y rounded-lg border border-slate-300 px-3 py-2.5 text-sm outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+              />
+            ) : (
+              <div className="w-full resize-y rounded-lg border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm text-slate-600">
+                {internalNotes || 'No internal notes.'}
+              </div>
+            )}
 
             <button
               onClick={handleSave}

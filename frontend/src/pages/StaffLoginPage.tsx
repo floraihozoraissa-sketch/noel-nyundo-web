@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { supabase } from '../services/supabaseClient';
-import { getAdminProfile } from '../services/staffApi';
+import { getStaffProfile } from '../services/staffApi';
 
 export default function StaffLoginPage() {
   const navigate = useNavigate();
@@ -27,8 +27,8 @@ export default function StaffLoginPage() {
         return;
       }
 
-      // Verify administrator permissions with our backend.
-      await getAdminProfile(data.session.access_token);
+      // Verify staff permissions with our backend.
+      await getStaffProfile(data.session.access_token);
 
       // Only navigate after the backend confirms administrator access.
       navigate('/staff/dashboard', { replace: true });

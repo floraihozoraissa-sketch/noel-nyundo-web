@@ -21,7 +21,7 @@ import ContactMessagesManagement from '../components/ContactMessagesManagement';
 import type { Session } from '@supabase/supabase-js';
 import AdminSettings from '../components/AdminSettings';
 import {
-  getAdminProfile,
+  getStaffProfile,
   type StaffProfile,
 } from '../services/staffApi';
 import { getApplications } from '../services/admissionsApi';
@@ -87,11 +87,11 @@ export default function StaffDashboardPage() {
   setAccessToken(session.access_token);
 }
 
-        const adminProfile = await getAdminProfile(session.access_token);
+        const staffProfile = await getStaffProfile(session.access_token);
 
         if (!isMounted) return;
 
-        setProfile(adminProfile);
+        setProfile(staffProfile);
 
         // Load the total number of admission applications.
         try {
@@ -342,7 +342,7 @@ export default function StaffDashboardPage() {
           </div>
 
           <div className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm text-slate-600">
-            Administrator account
+            {profile.role.charAt(0).toUpperCase() + profile.role.slice(1)} account
           </div>
         </header>
 
@@ -418,7 +418,7 @@ export default function StaffDashboardPage() {
                   },
                   {
                     label: 'Staff role',
-                    value: 'Admin',
+                    value: profile.role.charAt(0).toUpperCase() + profile.role.slice(1),
                     note: 'Verified by backend',
                   },
                 ].map((item) => (

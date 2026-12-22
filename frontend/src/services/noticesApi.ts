@@ -64,7 +64,11 @@ async function request<T>(
   const result: ApiResponse<T> = await response.json();
 
   if (!response.ok || !result.success || result.data === undefined) {
-    throw new Error(result.message || "The request could not be completed.");
+    const err: Error & { status?: number } = new Error(
+      result.message || "The request could not be completed."
+    );
+    err.status = response.status;
+    throw err;
   }
 
   return result.data;

@@ -1,5 +1,6 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router';
 import {
   Plus,
   Search,
@@ -12,6 +13,7 @@ import {
   RefreshCw,
 } from 'lucide-react';
 
+import { supabase } from '../services/supabaseClient';
 import {
   getManageNotices,
   createNotice,
@@ -70,6 +72,7 @@ function statusStyle(status: NoticeStatus) {
 }
 
 export default function NoticesManagement({ accessToken, role }: Props) {
+  const navigate = useNavigate();
   const [notices, setNotices] = useState<ApiNotice[]>([]);
   const [filter, setFilter] = useState<Filter>('all');
   const [search, setSearch] = useState('');
@@ -85,7 +88,25 @@ export default function NoticesManagement({ accessToken, role }: Props) {
   const canDelete = role === 'admin';
 
   async function loadNotices() {
-    if (!accessToken) {
+    let currentToken = accessToken;
+
+    // Refresh the session to obtain a fresh access token before calling the API.
+    try {
+      const { data: sessionData, error: sessionError } =
+        await supabase.auth.getSession();
+
+      if (sessionError) {
+        throw sessionError;
+      }
+
+      if (sessionData?.session?.access_token) {
+        currentToken = sessionData.session.access_token;
+      }
+    } catch {
+      // If session refresh fails, fall back to the prop-provided token.
+    }
+
+    if (!currentToken) {
       setErrorMessage('Authentication token is missing. Please sign in again.');
       setIsLoading(false);
       return;
@@ -95,9 +116,20 @@ export default function NoticesManagement({ accessToken, role }: Props) {
     setErrorMessage('');
 
     try {
-      const data = await getManageNotices(accessToken);
+      const data = await getManageNotices(currentToken);
       setNotices(data);
     } catch (error) {
+      if (
+        error instanceof Error &&
+        'status' in error &&
+        error.status === 401
+      ) {
+        setErrorMessage(
+          'Your session has expired. Please sign in again.'
+        );
+        navigate('/staff/login', { replace: true });
+        return;
+      }
       setErrorMessage(
         error instanceof Error ? error.message : 'Unable to load notices.'
       );

@@ -11,7 +11,7 @@ interface StaffApiResponse {
   data?: StaffProfile;
 }
 
-export async function getAdminProfile(
+export async function getStaffProfile(
   accessToken: string
 ): Promise<StaffProfile> {
   if (!API_BASE_URL) {
@@ -37,11 +37,6 @@ export async function getAdminProfile(
     }
 
     throw new Error(result.message || 'Unable to verify staff access.');
-  }
-
-  // This dashboard is currently reserved for administrators.
-  if (result.data.role !== 'admin') {
-    throw new Error('Your account is not authorized as an administrator.');
   }
 
   return result.data;
