@@ -7,7 +7,6 @@ import { AnnouncementsSection } from '../sections/AnnouncementsSection'
 import { SchoolLifeGallery } from '../sections/SchoolLifeGallery'
 import { FinalCtaBanner } from '../sections/FinalCtaBanner'
 import {
-  announcements,
   finalCta,
   galleryImages,
   hero,
@@ -35,7 +34,6 @@ export function HomePage() {
       />
       <AnnouncementsSection
         title="Latest Announcements"
-        announcements={announcements}
         viewAllLabel="View all"
         viewAllTo="/notices"
       />
