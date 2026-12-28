@@ -87,24 +87,23 @@ export default function NoticesManagement({ accessToken, role }: Props) {
 
   const canDelete = role === 'admin';
 
-  async function loadNotices() {
-    let currentToken = accessToken;
-
-    // Refresh the session to obtain a fresh access token before calling the API.
+  async function resolveAccessToken(): Promise<string> {
     try {
       const { data: sessionData, error: sessionError } =
         await supabase.auth.getSession();
 
-      if (sessionError) {
-        throw sessionError;
-      }
-
-      if (sessionData?.session?.access_token) {
-        currentToken = sessionData.session.access_token;
+      if (!sessionError && sessionData?.session?.access_token) {
+        return sessionData.session.access_token;
       }
     } catch {
-      // If session refresh fails, fall back to the prop-provided token.
+      // If session lookup fails, fall back to the prop-provided token.
     }
+
+    return accessToken;
+  }
+
+  async function loadNotices() {
+    const currentToken = await resolveAccessToken();
 
     if (!currentToken) {
       setErrorMessage('Authentication token is missing. Please sign in again.');
@@ -199,6 +198,12 @@ export default function NoticesManagement({ accessToken, role }: Props) {
     setSuccessMessage('');
 
     try {
+      const token = await resolveAccessToken();
+
+      if (!token) {
+        throw new Error('Authentication token is missing. Please sign in again.');
+      }
+
       const payload = {
         title: form.title.trim(),
         summary: form.summary.trim() || null,
@@ -207,10 +212,10 @@ export default function NoticesManagement({ accessToken, role }: Props) {
       };
 
       if (editingNotice) {
-        await updateNotice(accessToken, editingNotice.id, payload);
+        await updateNotice(token, editingNotice.id, payload);
         setSuccessMessage('Notice updated successfully.');
       } else {
-        await createNotice(accessToken, {
+        await createNotice(token, {
           ...payload,
           status: 'draft',
         });
@@ -247,7 +252,13 @@ export default function NoticesManagement({ accessToken, role }: Props) {
     setSuccessMessage('');
 
     try {
-      await updateNoticeStatus(accessToken, notice.id, status);
+      const token = await resolveAccessToken();
+
+      if (!token) {
+        throw new Error('Authentication token is missing. Please sign in again.');
+      }
+
+      await updateNoticeStatus(token, notice.id, status);
       setSuccessMessage(`Notice ${action === 'return to drafts' ? 'returned to drafts' : `${action}ed`} successfully.`);
       await loadNotices();
     } catch (error) {
@@ -272,7 +283,13 @@ export default function NoticesManagement({ accessToken, role }: Props) {
     setSuccessMessage('');
 
     try {
-      await deleteNotice(accessToken, notice.id);
+      const token = await resolveAccessToken();
+
+      if (!token) {
+        throw new Error('Authentication token is missing. Please sign in again.');
+      }
+
+      await deleteNotice(token, notice.id);
       setSuccessMessage('Notice deleted successfully.');
       await loadNotices();
     } catch (error) {
