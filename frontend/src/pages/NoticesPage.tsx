@@ -73,6 +73,9 @@ useEffect(() => {
     setSelectedCategory('all')
   }
 
+  const hasActiveFilters =
+    searchQuery.trim() !== '' || selectedCategory !== 'all'
+
   return (
     <div>
       <section aria-label="Notices page header" className="bg-school-bg/60 py-12 sm:py-16">
@@ -84,27 +87,41 @@ useEffect(() => {
       <section aria-label="Notices listing" className="py-12 sm:py-16">
         <PageContainer>
           <div className="max-w-4xl mx-auto">
-            <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="relative flex-1 max-w-md">
-                <svg
-                  className="absolute left-3 top-1/2 -translate-y-1/2 size-5 text-slate-400"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <circle cx="11" cy="11" r="8" />
-                  <path d="m21 21-4.3-4.3" />
-                </svg>
-                <input
-                  type="search"
-                  placeholder="Search notices by title, summary, or category..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-md border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-2 focus:outline-offset-2 focus:outline-school-gold"
-                  aria-label="Search notices"
-                />
+            <div className="mb-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="flex w-full max-w-md items-center gap-2">
+                <div className="relative flex-1">
+                  <svg
+                    className="absolute left-3 top-1/2 -translate-y-1/2 size-5 text-slate-400"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <circle cx="11" cy="11" r="8" />
+                    <path d="m21 21-4.3-4.3" />
+                  </svg>
+                  <input
+                    type="search"
+                    placeholder="Search notices by title, summary, or category..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-10 pr-4 py-2.5 rounded-md border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-2 focus:outline-offset-2 focus:outline-school-gold"
+                    aria-label="Search notices"
+                  />
+                </div>
+
+                {hasActiveFilters && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={clearFilters}
+                    className="shrink-0"
+                  >
+                    Clear Filters
+                  </Button>
+                )}
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -163,18 +180,11 @@ useEffect(() => {
   </div>
 )}
 
-            <div className="mb-6 flex items-center justify-between">
-                <p className="text-sm text-slate-600">
-                  Showing {filteredNotices.length} of {notices.length} notice{notices.length !== 1 ? 's' : ''}
-                </p>
-                <Button
-                  type="button"
-                  onClick={clearFilters}
-                  className="text-sm border-2 border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
-                >
-                  Clear Filters
-                </Button>
-              </div>
+            {!isLoading && !error && (
+              <p className="mb-6 text-sm text-slate-600">
+                Showing {filteredNotices.length} of {notices.length} notice{notices.length !== 1 ? 's' : ''}
+              </p>
+            )}
 
             {!isLoading && !error && filteredNotices.length > 0 ? (
               <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" role="list" aria-label="Notices">
