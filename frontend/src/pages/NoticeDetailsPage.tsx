@@ -15,6 +15,7 @@ export function NoticeDetailsPage() {
   const [notice, setNotice] = useState<Notice | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
+  const [notFound, setNotFound] = useState(false)
   const [shareMessage, setShareMessage] = useState('')
 
   useEffect(() => {
@@ -22,7 +23,8 @@ export function NoticeDetailsPage() {
 
     async function loadNotice() {
       if (!id) {
-        setError('The notice link is missing its identifier.')
+        setNotFound(true)
+        setError(null)
         setIsLoading(false)
         return
       }
@@ -30,6 +32,7 @@ export function NoticeDetailsPage() {
       try {
         setIsLoading(true)
         setError(null)
+        setNotFound(false)
         setNotice(null)
 
         const apiNotice = await getNoticeBySlug(id)
@@ -39,11 +42,19 @@ export function NoticeDetailsPage() {
         }
       } catch (err) {
         if (isActive) {
-          setError(
-            err instanceof Error
-              ? err.message
-              : 'Unable to load this notice.',
-          )
+          if (
+            err instanceof Error &&
+            'status' in err &&
+            err.status === 404
+          ) {
+            setNotFound(true)
+          } else {
+            setError(
+              err instanceof Error
+                ? err.message
+                : 'Unable to load this notice.',
+            )
+          }
         }
       } finally {
         if (isActive) {
@@ -123,7 +134,7 @@ export function NoticeDetailsPage() {
     )
   }
 
-  if (!notice) {
+  if (notFound || !notice) {
     return (
       <PageContainer>
         <div className="py-16 text-center">
@@ -166,7 +177,7 @@ export function NoticeDetailsPage() {
               {notice.categoryLabel}
             </span>
 
-            <time className="text-sm text-slate-500">
+            <time className="text-sm text-slate-500" dateTime={notice.isoDate}>
               {notice.date}
             </time>
           </div>

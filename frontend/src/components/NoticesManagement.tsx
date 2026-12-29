@@ -259,7 +259,12 @@ export default function NoticesManagement({ accessToken, role }: Props) {
       }
 
       await updateNoticeStatus(token, notice.id, status);
-      setSuccessMessage(`Notice ${action === 'return to drafts' ? 'returned to drafts' : `${action}ed`} successfully.`);
+      const statusMessages: Record<NoticeStatus, string> = {
+        published: 'Notice published successfully.',
+        archived: 'Notice archived successfully.',
+        draft: 'Notice returned to drafts successfully.',
+      };
+      setSuccessMessage(statusMessages[status]);
       await loadNotices();
     } catch (error) {
       setErrorMessage(

@@ -7,8 +7,11 @@ const requireStaff = require("../middleware/requireStaff");
 
 const router = express.Router();
 
-const BASE_NOTICE_FIELDS =
-  "id, title, slug, summary, body, status, published_at, created_by, updated_by, created_at, updated_at";
+const NOTICE_FIELDS =
+  "id, title, slug, summary, body, category, status, published_at, created_by, updated_by, created_at, updated_at";
+
+const PUBLIC_NOTICE_FIELDS =
+  "id, title, slug, summary, body, category, published_at, created_at";
 
 const STAFF_ROLES = ["admin", "editor"];
 
@@ -25,41 +28,9 @@ const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const UUID_REGEX =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-let categoryColumnSupported = null;
-
 // ------------------------------
 // Helpers
 // ------------------------------
-
-function noticeFields(includeCategory) {
-  return includeCategory
-    ? `${BASE_NOTICE_FIELDS}, category`
-    : BASE_NOTICE_FIELDS;
-}
-
-async function supportsCategoryColumn() {
-  if (categoryColumnSupported === true) {
-    return true;
-  }
-
-  const { error } = await supabase
-    .from("notices")
-    .select("category")
-    .limit(1);
-
-  if (!error) {
-    categoryColumnSupported = true;
-    return true;
-  }
-
-  if (error.code === "42703") {
-    categoryColumnSupported = false;
-    return false;
-  }
-
-  console.error("Notice category column lookup failed:", error.message);
-  return false;
-}
 
 function createSlug(value) {
   return value
@@ -112,15 +83,9 @@ function handleDatabaseError(error, res, fallbackMessage) {
 // Return published notices only.
 router.get("/", async (req, res) => {
   try {
-    const includeCategory = await supportsCategoryColumn();
-
     const { data, error } = await supabase
       .from("notices")
-      .select(
-        includeCategory
-          ? "id, title, slug, summary, body, category, published_at, created_at"
-          : "id, title, slug, summary, body, published_at, created_at"
-      )
+      .select(PUBLIC_NOTICE_FIELDS)
       .eq("status", "published")
       .order("published_at", { ascending: false })
       .limit(20);
@@ -155,11 +120,9 @@ router.get(
   requireStaff(STAFF_ROLES),
   async (req, res) => {
     try {
-      const includeCategory = await supportsCategoryColumn();
-
       const { data, error } = await supabase
         .from("notices")
-        .select(noticeFields(includeCategory))
+        .select(NOTICE_FIELDS)
         .order("created_at", { ascending: false });
 
       if (error) {
@@ -198,15 +161,9 @@ router.get("/:slug", async (req, res) => {
   }
 
   try {
-    const includeCategory = await supportsCategoryColumn();
-
     const { data, error } = await supabase
       .from("notices")
-      .select(
-        includeCategory
-          ? "id, title, slug, summary, body, category, published_at, created_at"
-          : "id, title, slug, summary, body, published_at, created_at"
-      )
+      .select(PUBLIC_NOTICE_FIELDS)
       .eq("slug", slug)
       .eq("status", "published")
       .maybeSingle();
@@ -304,16 +261,6 @@ router.post(
     const now = new Date().toISOString();
 
     try {
-      const includeCategory = await supportsCategoryColumn();
-
-      if (!includeCategory) {
-        return res.status(503).json({
-          success: false,
-          message:
-            "Notice categories are not available yet. Apply the latest database migration and try again.",
-        });
-      }
-
       const notice = {
         title: title.trim(),
         slug,
@@ -331,7 +278,7 @@ router.post(
       const { data, error } = await supabase
         .from("notices")
         .insert(notice)
-        .select(noticeFields(true))
+        .select(NOTICE_FIELDS)
         .single();
 
       if (error) {
@@ -374,8 +321,6 @@ router.patch(
         message: "Invalid notice ID.",
       });
     }
-
-    const includeCategory = await supportsCategoryColumn();
 
     const updates = {};
 
@@ -434,14 +379,6 @@ router.patch(
         });
       }
 
-      if (!includeCategory) {
-        return res.status(503).json({
-          success: false,
-          message:
-            "Notice categories are not available yet. Apply the latest database migration and try again.",
-        });
-      }
-
       updates.category = category;
     }
 
@@ -460,7 +397,7 @@ router.patch(
         .from("notices")
         .update(updates)
         .eq("id", id)
-        .select(noticeFields(includeCategory))
+        .select(NOTICE_FIELDS)
         .maybeSingle();
 
       if (error) {
@@ -519,8 +456,6 @@ router.patch(
     }
 
     try {
-      const includeCategory = await supportsCategoryColumn();
-
       const { data: existing, error: lookupError } = await supabase
         .from("notices")
         .select("id, published_at")
@@ -556,7 +491,7 @@ router.patch(
         .from("notices")
         .update(updates)
         .eq("id", id)
-        .select(noticeFields(includeCategory))
+        .select(NOTICE_FIELDS)
         .single();
 
       if (error) {

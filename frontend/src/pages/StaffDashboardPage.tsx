@@ -15,7 +15,7 @@ import NoticesManagement from '../components/NoticesManagement';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { supabase } from '../services/supabaseClient';
-import { getManageNotices } from '../services/noticesApi';
+import { getPublishedNotices } from '../services/noticesApi';
 import { getContactMessages } from '../services/contactApi';
 import ContactMessagesManagement from '../components/ContactMessagesManagement';
 import type { Session } from '@supabase/supabase-js';
@@ -120,13 +120,9 @@ export default function StaffDashboardPage() {
 
         // Load the total number of published notices.
         try {
-          const notices = await getManageNotices(session.access_token);
+          const publishedNotices = await getPublishedNotices();
 
           if (isMounted) {
-            const publishedNotices = notices.filter(
-              (notice) => notice.status === 'published'
-            );
-
             setNoticesCount(publishedNotices.length);
           }
         } catch (error) {
@@ -237,6 +233,9 @@ export default function StaffDashboardPage() {
     );
   }
 
+  const canManageNotices =
+    profile.role === 'admin' || profile.role === 'editor';
+
   return (
     <div className="min-h-screen bg-slate-50 lg:flex">
 
@@ -281,7 +280,9 @@ export default function StaffDashboardPage() {
             Main menu
           </p>
 
-          {navigation.map((item) => (
+          {navigation
+            .filter((item) => item.label !== 'Notices' || canManageNotices)
+            .map((item) => (
             <button
               key={item.label}
               onClick={() => {
@@ -453,12 +454,14 @@ export default function StaffDashboardPage() {
               </p>
 
               <div className="mt-5 flex flex-wrap gap-3">
-                <button
-                  onClick={() => setActiveSection('Notices')}
-                  className="rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
-                >
-                  Manage notices
-                </button>
+                {canManageNotices && (
+                  <button
+                    onClick={() => setActiveSection('Notices')}
+                    className="rounded-lg bg-teal-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-800"
+                  >
+                    Manage notices
+                  </button>
+                )}
 
                 <button
                   onClick={() => navigate('/staff/dashboard/admissions')}
@@ -469,7 +472,7 @@ export default function StaffDashboardPage() {
               </div>
             </section>
           </>
-        ) : activeSection === 'Notices' ? (
+        ) : activeSection === 'Notices' && canManageNotices ? (
           <NoticesManagement
             accessToken={accessToken}
             role={profile.role}

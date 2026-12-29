@@ -21,7 +21,7 @@ const allowedOrigins = [
 app.use(cors({
   origin: allowedOrigins
 }));
-app.use(express.json({ limit: "100kb" }));
+app.use(express.json({ limit: "250kb" }));
 
 app.use("/api/v1/health/db", dbHealthRoutes);
 app.use("/api/v1/health", healthRoutes);

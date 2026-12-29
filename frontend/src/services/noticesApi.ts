@@ -56,12 +56,26 @@ async function request<T>(
     headers.set("Authorization", `Bearer ${accessToken}`);
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
-    ...options,
-    headers,
-  });
+  let response: Response;
 
-  const result: ApiResponse<T> = await response.json();
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      ...options,
+      headers,
+    });
+  } catch {
+    throw new Error(
+      "Unable to reach the server. Please check your connection and try again."
+    );
+  }
+
+  let result: ApiResponse<T> = { success: false };
+
+  try {
+    result = await response.json();
+  } catch {
+    result = { success: false };
+  }
 
   if (!response.ok || !result.success || result.data === undefined) {
     const err: Error & { status?: number } = new Error(
@@ -149,19 +163,37 @@ export async function deleteNotice(
     throw new Error("The API base URL is not configured.");
   }
 
-  const response = await fetch(
-    `${API_BASE_URL}/notices/${encodeURIComponent(id)}`,
-    {
-      method: "DELETE",
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-    }
-  );
+  let response: Response;
 
-  const result: ApiResponse<unknown> = await response.json();
+  try {
+    response = await fetch(
+      `${API_BASE_URL}/notices/${encodeURIComponent(id)}`,
+      {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }
+    );
+  } catch {
+    throw new Error(
+      "Unable to reach the server. Please check your connection and try again."
+    );
+  }
+
+  let result: ApiResponse<unknown> = { success: false };
+
+  try {
+    result = await response.json();
+  } catch {
+    result = { success: false };
+  }
 
   if (!response.ok || !result.success) {
-    throw new Error(result.message || "Unable to delete notice.");
+    const err: Error & { status?: number } = new Error(
+      result.message || "Unable to delete notice."
+    );
+    err.status = response.status;
+    throw err;
   }
 }

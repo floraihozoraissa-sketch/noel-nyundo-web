@@ -61,18 +61,26 @@ export function adaptNotice(apiNotice: ApiNotice): Notice {
         day: 'numeric',
         month: 'long',
         year: 'numeric',
-        timeZone: 'UTC',
       }).format(new Date(apiNotice.published_at))
     : 'Not published';
 
+  const summaryText = apiNotice.summary?.trim();
+  const plainBody = apiNotice.body.replace(/\s+/g, ' ').trim();
+  const summary =
+    summaryText ||
+    (plainBody.length > 180
+      ? `${plainBody.slice(0, 180).trim()}...`
+      : plainBody);
+
   return {
     id: apiNotice.slug,
+    isoDate: apiNotice.published_at ?? undefined,
     category,
     categoryLabel: categoryInfo?.label ?? 'Official Notice',
     categoryColor: categoryInfo?.color ?? 'bg-school-navy',
     date: formattedDate,
     title: apiNotice.title,
-    summary: apiNotice.summary ?? '',
+    summary,
     content: apiNotice.body,
     placeholder: false,
   };

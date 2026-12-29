@@ -8,6 +8,7 @@ export type Notice = {
   categoryLabel: string
   categoryColor: string
   date: string
+  isoDate?: string
   title: string
   summary: string
   content: string

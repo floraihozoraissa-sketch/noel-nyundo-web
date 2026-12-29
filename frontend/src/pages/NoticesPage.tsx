@@ -108,6 +108,18 @@ useEffect(() => {
               </div>
 
               <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleCategoryChange('all')}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                    selectedCategory === 'all'
+                        ? 'bg-school-navy text-white'
+                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }`}
+                  aria-pressed={selectedCategory === 'all'}
+                >
+                  All
+                </button>
                 {noticeCategories.map((cat: { value: string; label: string; color: string }) => (
                   <button
                     key={cat.value}
@@ -123,18 +135,6 @@ useEffect(() => {
                     {cat.label}
                   </button>
                 ))}
-                <button
-                  type="button"
-                  onClick={() => handleCategoryChange('all')}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-                    selectedCategory === 'all'
-                        ? 'bg-school-navy text-white'
-                        : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                    }`}
-                  aria-pressed={selectedCategory === 'all'}
-                >
-                  All
-                </button>
               </div>
             </div>
 
@@ -203,7 +203,7 @@ function NoticeCard({ notice }: { notice: Notice }) {
         <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${notice.categoryColor} text-white`}>
           {notice.categoryLabel}
         </span>
-        <time className="text-xs text-slate-500" dateTime={notice.date}>
+        <time className="text-xs text-slate-500" dateTime={notice.isoDate}>
           {notice.date}
         </time>
       </div>
