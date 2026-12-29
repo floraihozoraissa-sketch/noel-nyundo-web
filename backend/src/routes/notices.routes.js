@@ -38,8 +38,8 @@ function noticeFields(includeCategory) {
 }
 
 async function supportsCategoryColumn() {
-  if (categoryColumnSupported !== null) {
-    return categoryColumnSupported;
+  if (categoryColumnSupported === true) {
+    return true;
   }
 
   const { error } = await supabase
@@ -49,14 +49,16 @@ async function supportsCategoryColumn() {
 
   if (!error) {
     categoryColumnSupported = true;
-  } else if (error.code === "42703") {
+    return true;
+  }
+
+  if (error.code === "42703") {
     categoryColumnSupported = false;
-  } else {
-    console.error("Notice category column lookup failed:", error.message);
     return false;
   }
 
-  return categoryColumnSupported;
+  console.error("Notice category column lookup failed:", error.message);
+  return false;
 }
 
 function createSlug(value) {
@@ -304,6 +306,14 @@ router.post(
     try {
       const includeCategory = await supportsCategoryColumn();
 
+      if (!includeCategory) {
+        return res.status(503).json({
+          success: false,
+          message:
+            "Notice categories are not available yet. Apply the latest database migration and try again.",
+        });
+      }
+
       const notice = {
         title: title.trim(),
         slug,
@@ -315,16 +325,13 @@ router.post(
         updated_by: req.user.id,
         created_at: now,
         updated_at: now,
+        category: category || "OFFICIAL",
       };
-
-      if (includeCategory) {
-        notice.category = category || "OFFICIAL";
-      }
 
       const { data, error } = await supabase
         .from("notices")
         .insert(notice)
-        .select(noticeFields(includeCategory))
+        .select(noticeFields(true))
         .single();
 
       if (error) {
@@ -427,9 +434,15 @@ router.patch(
         });
       }
 
-      if (includeCategory) {
-        updates.category = category;
+      if (!includeCategory) {
+        return res.status(503).json({
+          success: false,
+          message:
+            "Notice categories are not available yet. Apply the latest database migration and try again.",
+        });
       }
+
+      updates.category = category;
     }
 
     if (Object.keys(updates).length === 0) {

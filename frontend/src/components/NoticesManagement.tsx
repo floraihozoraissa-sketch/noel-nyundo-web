@@ -172,7 +172,7 @@ export default function NoticesManagement({ accessToken, role }: Props) {
       title: notice.title,
       summary: notice.summary ?? '',
       body: notice.body,
-      category: 'OFFICIAL',
+      category: notice.category || 'OFFICIAL',
     });
     setErrorMessage('');
     setSuccessMessage('');
@@ -548,6 +548,9 @@ export default function NoticesManagement({ accessToken, role }: Props) {
                     </h4>
                     <span className={`rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${statusStyle(notice.status)}`}>
                       {notice.status}
+                    </span>
+                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-700">
+                      {noticeCategories.find((cat) => cat.value === notice.category)?.label ?? 'Official Notice'}
                     </span>
                   </div>
 
